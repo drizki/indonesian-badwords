@@ -141,3 +141,28 @@ test('the type-retention fixture names every removed term and is compiled by ver
     assert.match(fixture, /const expandedSingle: ExpandedDictionaryWord = 'cibrit'/);
     assert.match(readFileSync(new URL('../scripts/verify-package.mjs', import.meta.url), 'utf8'), /tests\/fixtures\/type-retention\.ts/);
 });
+
+test('guardStatus separates phrase guards, decided guards with no verified phrase, and everything else', () => {
+    const none = ['pecun', 'pelakor', 'koplok', 'pepek', 'heunceut', 'balegug', 'bedegong'];
+    for (const variant of variants) {
+        const guarded = variant.recommendation === 'guard' && variant.recommendationStatus === 'decided';
+        assert.equal(variant.guardStatus, !guarded ? null : variant.guards.length ? 'phrases' : 'none-verified', variant.surface);
+        assert.equal(variant.guardReview, variant.guards.length ? 'supervisor decision delegated by the maintainer (2026-12-07)' : null, variant.surface);
+        assert.ok(!/native-speaker review \(2026-12-07\)/u.test(JSON.stringify(variant)), variant.surface);
+    }
+    for (const surface of none) assert.deepEqual([bySurface.get(surface).guards, bySurface.get(surface).guardStatus], [[], 'none-verified'], surface);
+    for (const surface of ['tai', 'bodoh', 'coli', 'cibay', 'ewe', 'sontoloyo', 'idiot']) assert.equal(bySurface.get(surface).guardStatus, 'phrases', surface);
+    assert.deepEqual(bySurface.get('bodoh').guards, ['bodoh amat']);
+    assert.deepEqual(defaultAllowPhrases, ['bala-bala dan cibay', 'bodoh amat', 'cull ewe', 'e. coli', 'escherichia coli', 'idiot savant', 'tai chi', 'tari sontoloyo']);
+});
+
+test('the validator rejects inconsistent guard status and review records', async () => {
+    const { data: base, registry } = await loadCatalog();
+    const copy = () => structuredClone(base);
+    const find = (data, surface) => data.entries.flatMap(entry => entry.variants).find(variant => variant.surface === surface);
+    const bad = (mutate, pattern) => { const data = copy(); mutate(data); assert.throws(() => validateCatalog(data, registry), pattern); };
+    bad(data => { find(data, 'pecun').guardStatus = null; }, /guardStatus/);
+    bad(data => { find(data, 'tai').guardStatus = 'none-verified'; }, /guardStatus/);
+    bad(data => { find(data, 'tai').guardReview = 'native-speaker review (2026-12-07)'; }, /decision record/);
+    bad(data => { find(data, 'pecun').guardReview = 'supervisor decision delegated by the maintainer (2026-12-07)'; }, /review record/);
+});
