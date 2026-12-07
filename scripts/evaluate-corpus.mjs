@@ -10,7 +10,7 @@ import { boundedEvasion, latinLookalikes } from '../dist/esm/evasion.js';
 import { boundedFuzzy } from '../dist/esm/fuzzy.js';
 import { evaluate } from '../dist/esm/evaluate.js';
 import { reviewedDictionary, reviewedExpandedDictionary } from '../dist/esm/metadata.js';
-import { loadCorpus, runCorpus, splitReport, validateCorpus, writeFileAtomic, QUALIFIED_FLOOR, SALT } from './corpus-eval.mjs';
+import { catalogUrl, loadCorpus, runCorpus, splitReport, validateCorpus, writeFileAtomic, QUALIFIED_FLOOR, SALT } from './corpus-eval.mjs';
 
 export const baselineUrl = new URL('../evaluation/baseline.json', import.meta.url);
 export const pageUrl = new URL('../docs/accuracy.md', import.meta.url);
@@ -41,13 +41,21 @@ export const recipes = [
   { id: 'substring', label: 'Expanded, substring mode', source: 'docs/api.md, "Substring mode"', make: () => new Badwords({ dictionary: expandedDictionary, mode: 'substring' }) },
 ];
 
-/** The terms in #56's keep / guard / remove lists (read from the issue on 2026-10-30), to show which have evidence cases. */
-export const ISSUE_56_TERMS = [
-  ['GUARD', ['cibay', 'coli', 'ewe', 'pecun', 'pelakor', 'sontoloyo', 'bodoh', 'idiot', 'koplok', 'pepek', 'heunceut', 'balegug', 'bedegong', 'tai']],
-  ['REMOVE (default list)', ['bodo', 'kemplu', 'gebleh', 'tolir', 'tiembokne']],
-  ['REMOVE (expanded list)', ['cibrit', 'mukil', 'bengek', 'benges', 'buntal', 'cepu', 'cilaka', 'jambret', 'mewek', 'nggateli']],
-  ['KEEP', ['gebleg', 'cibai', 'ewean', 'bispak', 'sinting', 'nyepong', 'sepong', 'bujug', 'buset', 'ngehe', 'araranjay', 'goblik', 'ngentu', 'ngentd', 'kontil', 'cukimak', 'wancok', 'dyancok', 'colai', 'colay']],
-];
+/** The maintainer-decided #56 terms, read from the catalog `recommendation` field (drafts are not decisions), grouped as the issue groups them. */
+export function issue56Terms(url = catalogUrl) {
+  const groups = { GUARD: [], 'REMOVE (default list)': [], 'REMOVE (expanded list)': [], KEEP: [] };
+  for (const entry of JSON.parse(readFileSync(url, 'utf8')).entries) {
+    for (const variant of entry.variants) {
+      if (variant.recommendationStatus !== 'decided') continue;
+      if (variant.recommendation === 'remove') {
+        const fromDefault = variant.notes.some(note => note.includes('removed from dictionary and expandedDictionary'));
+        groups[fromDefault ? 'REMOVE (default list)' : 'REMOVE (expanded list)'].push(variant.surface);
+      } else groups[variant.recommendation.toUpperCase()].push(variant.surface);
+    }
+  }
+  return Object.entries(groups).map(([decision, terms]) => [decision, terms.sort()]);
+}
+export const ISSUE_56_TERMS = issue56Terms();
 
 function issue56Coverage(corpus) {
   return ISSUE_56_TERMS.flatMap(([decision, terms]) => terms.map(term => {
