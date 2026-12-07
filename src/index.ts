@@ -1,9 +1,7 @@
-import type { FuzzyCompiler } from './fuzzy/types.ts';
-import type { EvasionCompiler } from './evasion/types.ts';
 import type { NativePatterns } from './core/pattern.ts';
 import { collapseWhitespace, maxMatchesMode } from './core/pipeline.ts';
 import type { Engine, EngineOptions } from './core/engine.ts';
-import { Lanes, compiler, spawn, parseItems, type Base } from './core/lanes.ts';
+import { Lanes, resolve, spawn, type Base } from './core/lanes.ts';
 
 declare const __BADWORDS_PRESET_PATTERNS__: NativePatterns | undefined;
 const presetPatterns = typeof __BADWORDS_PRESET_PATTERNS__ === 'undefined' ? undefined : __BADWORDS_PRESET_PATTERNS__;
@@ -29,11 +27,8 @@ export class Badwords {
         if (!options || typeof options !== 'object' || Array.isArray(options)) {
             throw new TypeError('options must be an object');
         }
-        const { mode = 'word', normalization = 'standard', ignoreRepeatedLetters = false } = options;
-        if (mode !== 'word' && mode !== 'substring') throw new TypeError('invalid matching mode');
+        const { normalization = 'standard', maxMatches = 10_000 } = options;
         if (normalization !== 'standard' && normalization !== 'none') throw new TypeError('invalid normalization');
-        if (typeof ignoreRepeatedLetters !== 'boolean') throw new TypeError('ignoreRepeatedLetters must be a boolean');
-        const maxMatches = options.maxMatches === undefined ? 10_000 : options.maxMatches;
         if (maxMatches !== Infinity && (!Number.isSafeInteger(maxMatches) || maxMatches < 1)) {
             throw new TypeError('maxMatches must be a positive safe integer or Infinity');
         }
@@ -41,22 +36,11 @@ export class Badwords {
         if (options.dictionary !== undefined && !Array.isArray(options.dictionary)) {
             throw new TypeError('dictionary must be an array of strings');
         }
-        let evasion: EvasionCompiler | undefined;
-        let fuzzy: FuzzyCompiler | undefined;
-        if (options.evasion !== undefined) {
-            if (ignoreRepeatedLetters) throw new TypeError('bounded evasion cannot use unlimited ignoreRepeatedLetters');
-            evasion = compiler<EvasionCompiler>(options.evasion, 'indonesian-badwords.evasion.v2', 'evasion', 'boundedEvasion');
-        }
-        if (options.fuzzy !== undefined) fuzzy = compiler<FuzzyCompiler>(options.fuzzy, 'indonesian-badwords.fuzzy.v2', 'fuzzy', 'boundedFuzzy');
-        const base: Base = { mode, normalization, repeats: ignoreRepeatedLetters, maxMatches, onMaxMatches, evasion, fuzzy,
-            evasionPolicy: options.evasion, fuzzyPolicy: options.fuzzy, presets: presetPatterns };
-        this.#base = base;
-        if (options.dictionary?.some((word) => typeof word !== 'string')) {
-            // Entry rules: one engine per distinct rule. Without any override this stays one engine and today's code path.
-            const built = Lanes.build(base, options, parseItems(options.dictionary, base));
-            this.#engine = built.engine;
-            if (built.lanes.size > 1) this.#lanes = built.lanes;
-        } else this.#engine = spawn(base, base, options as EngineOptions);
+        this.#base = { ...resolve({ mode: 'word', repeats: false }, options as Record<string, unknown>), normalization, maxMatches, onMaxMatches, presets: presetPatterns };
+        // Entry rules: one engine per distinct rule. Without any override this stays one engine and today's code path.
+        const entries = options.dictionary?.some((word) => typeof word !== 'string');
+        this.#engine = spawn(this.#base, this.#base, entries ? { allowPhrases: options.allowPhrases, dictionary: [] } : options as EngineOptions);
+        if (entries) this.#change((lanes) => lanes.add(options.dictionary));
     }
 
     /** A snapshot of the words, in insertion order; mutating it does not change the checker. */
@@ -74,7 +58,7 @@ export class Badwords {
         else this.#engine.removeWords(words);
     }
     #change(apply: (lanes: Lanes) => void): void {
-        const lanes = this.#lanes ?? Lanes.seed(this.#base, this.#engine);
+        const lanes = this.#lanes ?? new Lanes(this.#base, this.#engine);
         try { apply(lanes); } finally { this.#lanes = lanes.size > 1 ? lanes : undefined; }
     }
 

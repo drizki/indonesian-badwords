@@ -15,11 +15,12 @@ import type { AnalysisReport, AnalyzeOptions, BadwordsOptions, CheckOptions, Det
 const MAX_LANES = 16;
 const KEYS = ['word', 'mode', 'evasion', 'fuzzy', 'ignoreRepeatedLetters'];
 
-export function compiler<T>(policy: unknown, symbol: string, name: string, builder: string): T {
-    if (!policy || typeof policy !== 'object' || !Object.isFrozen(policy)) throw new TypeError(`${name} must be created by ${builder}()`);
-    const found = Reflect.get(policy, Symbol.for(symbol)) as { version: number; compile: unknown; checkDictionary: unknown; budget: unknown } | undefined;
+export function compiler<T>(policy: unknown, kind: 'evasion' | 'fuzzy'): T {
+    const builder = `bounded${kind[0].toUpperCase()}${kind.slice(1)}`;
+    const found = policy && typeof policy === 'object' && Object.isFrozen(policy)
+        ? Reflect.get(policy, Symbol.for(`indonesian-badwords.${kind}.v2`)) as { version: number; compile: unknown; checkDictionary: unknown; budget: unknown } | undefined : undefined;
     if (!found || found.version !== 2 || typeof found.compile !== 'function' || typeof found.checkDictionary !== 'function' || typeof found.budget !== 'function')
-        throw new TypeError(`${name} must be created by ${builder}()`);
+        throw new TypeError(`${kind} must be created by ${builder}()`);
     return found as T;
 }
 
@@ -27,10 +28,8 @@ export function compiler<T>(policy: unknown, symbol: string, name: string, build
 export interface Rule {
     mode: MatchMode;
     repeats: boolean;
-    evasion?: EvasionCompiler;
-    fuzzy?: FuzzyCompiler;
-    evasionPolicy?: EvasionPolicy;
-    fuzzyPolicy?: FuzzyPolicy;
+    evasion?: EvasionPolicy;
+    fuzzy?: FuzzyPolicy;
 }
 /** The checker-level rule plus what every lane shares. */
 export interface Base extends Rule {
@@ -44,8 +43,25 @@ export interface Item { word: string; rule?: Rule }
 
 const same = (a: Rule, b: Rule): boolean => a.mode === b.mode && a.repeats === b.repeats && a.evasion === b.evasion && a.fuzzy === b.fuzzy;
 
+/** `from` with the options `o` (checker options or an entry) applied and validated; an entry may switch a policy off with `false`. */
+export function resolve(from: Rule, o: Record<string, unknown>, entry?: boolean): Rule {
+    const { mode = from.mode, ignoreRepeatedLetters: repeats = from.repeats } = o;
+    if (mode !== 'word' && mode !== 'substring') throw new TypeError('invalid matching mode');
+    if (typeof repeats !== 'boolean') throw new TypeError('ignoreRepeatedLetters must be a boolean');
+    const rule: Rule = { mode, repeats, evasion: from.evasion, fuzzy: from.fuzzy };
+    for (const kind of ['evasion', 'fuzzy'] as const) {
+        const value = o[kind];
+        if (value === undefined) continue;
+        if (entry && value === false) rule[kind] = undefined;
+        else compiler(rule[kind] = value as never, kind);
+    }
+    if (rule.repeats && rule.evasion) throw new TypeError('bounded evasion cannot use unlimited ignoreRepeatedLetters');
+    return rule;
+}
+
 export function spawn(base: Base, rule: Rule, options: EngineOptions): Engine {
-    return new Engine(options, rule.mode, base.normalization, rule.repeats, base.maxMatches, base.onMaxMatches, rule.evasion, rule.fuzzy, base.presets);
+    return new Engine(options, rule.mode, base.normalization, rule.repeats, base.maxMatches, base.onMaxMatches,
+        rule.evasion && compiler<EvasionCompiler>(rule.evasion, 'evasion'), rule.fuzzy && compiler<FuzzyCompiler>(rule.fuzzy, 'fuzzy'), base.presets);
 }
 
 function parseItem(input: unknown, base: Base): Item {
@@ -57,27 +73,11 @@ function parseItem(input: unknown, base: Base): Item {
         if (typeof key !== 'string' || !KEYS.includes(key)) throw new TypeError(`Unknown dictionary entry option: ${String(key)}`);
         entry[key] = Reflect.get(input, key);
     }
-    const { word, mode, evasion, fuzzy, ignoreRepeatedLetters: repeats } = entry;
-    if (typeof word !== 'string') throw new TypeError('dictionary entry word must be a string');
-    if (mode === undefined && evasion === undefined && fuzzy === undefined && repeats === undefined) return { word };
-    if (mode !== undefined && mode !== 'word' && mode !== 'substring') throw new TypeError('invalid matching mode');
-    if (repeats !== undefined && typeof repeats !== 'boolean') throw new TypeError('ignoreRepeatedLetters must be a boolean');
-    const rule: Rule = { ...base };
-    if (mode) rule.mode = mode as MatchMode;
-    if (repeats !== undefined) rule.repeats = repeats;
-    if (evasion !== undefined) {
-        rule.evasion = evasion === false ? undefined : compiler<EvasionCompiler>(evasion, 'indonesian-badwords.evasion.v2', 'evasion', 'boundedEvasion');
-        rule.evasionPolicy = evasion === false ? undefined : evasion as EvasionPolicy;
-    }
-    if (fuzzy !== undefined) {
-        rule.fuzzy = fuzzy === false ? undefined : compiler<FuzzyCompiler>(fuzzy, 'indonesian-badwords.fuzzy.v2', 'fuzzy', 'boundedFuzzy');
-        rule.fuzzyPolicy = fuzzy === false ? undefined : fuzzy as FuzzyPolicy;
-    }
-    if (rule.repeats && rule.evasion) throw new TypeError('bounded evasion cannot use unlimited ignoreRepeatedLetters');
-    return { word, rule };
+    if (typeof entry.word !== 'string') throw new TypeError('dictionary entry word must be a string');
+    return { word: entry.word, ...(KEYS.some((key, at) => at && entry[key] !== undefined) && { rule: resolve(base, entry, true) }) };
 }
 
-export function parseItems(input: unknown, base: Base): Item[] {
+function parseItems(input: unknown, base: Base): Item[] {
     if (typeof input === 'string' || (input && typeof input === 'object' && !Array.isArray(input))) return [parseItem(input, base)];
     if (!Array.isArray(input)) throw new TypeError('dictionary words must be a string, an entry object or an array of them');
     return input.map((item) => parseItem(item, base));
@@ -88,61 +88,16 @@ interface Lane { engine: Engine; rule: Rule; count: number }
 /** A checker whose words use more than one rule: one Engine per rule, merged here in global insertion order. */
 export class Lanes {
     #lanes: Lane[];
-    readonly #owner: Map<string, Lane>;
+    readonly #owner = new Map<string, Lane>();
     readonly #base: Base;
     #ranks: Map<string, number> | undefined;
     #generation = 0;
 
-    /** Lane 0 is the checker's own rule and always exists. `owner` lists every word in global insertion order. */
-    constructor(base: Base, lanes: Lane[], owner: Map<string, Lane>) {
+    /** Lane 0 is the checker's own rule and always exists; `engine` is its Engine. `#owner` lists every word in global insertion order. */
+    constructor(base: Base, engine: Engine) {
         this.#base = base;
-        this.#lanes = lanes;
-        this.#owner = owner;
-    }
-
-    /** One lane holding the whole dictionary of `engine`. */
-    static seed(base: Base, engine: Engine): Lanes {
-        const lane: Lane = { engine, rule: base, count: 0 };
-        const owner = new Map<string, Lane>();
-        for (const word of engine.dict) { owner.set(word, lane); lane.count++; }
-        return new Lanes(base, [lane], owner);
-    }
-
-    /** The words of validated constructor entries, spread over lanes; lane 0 is `engine`, built from the first rule's words. */
-    static build(base: Base, options: BadwordsOptions, items: readonly Item[]): { engine: Engine; lanes: Lanes } {
-        const placed = Lanes.#place(base, items, new Map());
-        const rules: Rule[] = [base];
-        const words: string[][] = [[]];
-        for (const { word, rule } of placed.values()) {
-            let at = rules.findIndex((known) => same(known, rule));
-            if (at < 0) {
-                if (rules.length >= MAX_LANES) throw new RangeError(`A checker supports at most ${MAX_LANES} distinct entry rules`);
-                at = rules.push(rule) - 1;
-                words.push([]);
-            }
-            words[at].push(word);
-        }
-        const lanes = rules.map((rule, at): Lane => ({ engine: undefined as unknown as Engine, rule, count: words[at].length }));
-        lanes[0].engine = spawn(base, base, { allowPhrases: options.allowPhrases, dictionary: words[0] });
-        for (let at = 1; at < lanes.length; at++) lanes[at].engine = spawn(base, rules[at], { dictionary: words[at] });
-        const owner = new Map<string, Lane>();
-        for (const [key, { rule }] of placed) owner.set(key, lanes[rules.findIndex((known) => same(known, rule))]);
-        return { engine: lanes[0].engine, lanes: new Lanes(base, lanes, owner) };
-    }
-
-    /** Canonical word to its first spelling and rule; the same word under two different rules is an error. */
-    static #place(base: Base, items: readonly Item[], known: ReadonlyMap<string, unknown>, specified?: Set<string>): Map<string, { word: string; rule: Rule }> {
-        const placed = new Map<string, { word: string; rule: Rule }>();
-        for (const item of items) {
-            const key = known.has(item.word) ? item.word : canonicalWord(item.word, base.normalization);
-            if (!key) continue;
-            const rule = item.rule ?? base;
-            const prior = placed.get(key);
-            if (prior && !same(prior.rule, rule)) throw new TypeError(`dictionary word "${key}" is listed with different rules`);
-            if (!prior) placed.set(key, { word: item.word, rule });
-            if (item.rule) specified?.add(key);
-        }
-        return placed;
+        this.#lanes = [{ engine, rule: base, count: 0 }];
+        for (const word of engine.dict) { this.#owner.set(word, this.#lanes[0]); this.#lanes[0].count++; }
     }
 
     get size(): number { return this.#lanes.length; }
@@ -152,8 +107,8 @@ export class Lanes {
         return Object.freeze([...this.#owner].map(([word, { rule }]) => Object.freeze({
             word,
             ...(rule.mode !== base.mode && { mode: rule.mode }),
-            ...(rule.evasion !== base.evasion && { evasion: rule.evasionPolicy ?? false }),
-            ...(rule.fuzzy !== base.fuzzy && { fuzzy: rule.fuzzyPolicy ?? false }),
+            ...(rule.evasion !== base.evasion && { evasion: rule.evasion ?? false }),
+            ...(rule.fuzzy !== base.fuzzy && { fuzzy: rule.fuzzy ?? false }),
             ...(rule.repeats !== base.repeats && { ignoreRepeatedLetters: rule.repeats })
         })));
     }
@@ -169,31 +124,34 @@ export class Lanes {
     }
 
     add(input: unknown): void {
-        const items = parseItems(input, this.#base);
-        const specified = new Set<string>();
-        const batch = Lanes.#place(this.#base, items, this.#owner, specified);
+        const batch = new Map<string, { word: string; rule: Rule; set: boolean; lane?: Lane }>();
+        for (const { word, rule } of parseItems(input, this.#base)) {
+            const key = this.#key(word);
+            if (!key) continue;
+            const prior = batch.get(key);
+            if (prior && !same(prior.rule, rule ?? this.#base)) throw new TypeError(`dictionary word "${key}" is listed with different rules`);
+            if (prior) prior.set ||= !!rule;
+            else batch.set(key, { word, rule: rule ?? this.#base, set: !!rule });
+        }
         const lanes = [...this.#lanes];
         const groups = new Map<Lane, string[]>();
         const moves: Array<[string, Lane]> = [];
-        const created: Lane[] = [];
-        for (const [key, { word, rule }] of batch) {
+        for (const [key, item] of batch) {
             const current = this.#owner.get(key);
-            if (current && (!specified.has(key) || same(current.rule, rule))) { batch.delete(key); continue; }
+            if (current && (!item.set || same(current.rule, item.rule))) { batch.delete(key); continue; }
             if (current) moves.push([key, current]);
-            let lane = lanes.find((known) => same(known.rule, rule));
+            let lane = lanes.find((known) => same(known.rule, item.rule));
             if (!lane) {
                 if (lanes.length >= MAX_LANES) throw new RangeError(`A checker supports at most ${MAX_LANES} distinct entry rules`);
-                lanes.push(lane = { engine: undefined as unknown as Engine, rule, count: 0 });
-                created.push(lane);
+                lanes.push(lane = { engine: undefined as unknown as Engine, rule: item.rule, count: 0 });
             }
-            const group = groups.get(lane) ?? [];
-            group.push(word);
-            groups.set(lane, group);
+            item.lane = lane;
+            groups.set(lane, [...groups.get(lane) ?? [], item.word]);
         }
         const done: Array<[Engine, string[]]> = [];
         try {
             for (const [lane, words] of groups) {
-                if (created.includes(lane)) lane.engine = spawn(this.#base, lane.rule, { dictionary: words });
+                if (!lane.engine) lane.engine = spawn(this.#base, lane.rule, { dictionary: words });
                 else {
                     lane.engine.addWords(words);
                     done.push([lane.engine, words.map((word) => this.#key(word))]);
@@ -206,11 +164,7 @@ export class Lanes {
         }
         for (const [key, from] of moves) { from.engine.removeWords(key); from.count--; this.#owner.delete(key); }
         this.#lanes = lanes;
-        for (const [key, { rule }] of batch) {
-            const lane = lanes.find((known) => same(known.rule, rule))!;
-            this.#owner.set(key, lane);
-            lane.count++;
-        }
+        for (const [key, { lane }] of batch) { this.#owner.set(key, lane!); lane!.count++; }
         this.#changed();
     }
 
@@ -296,7 +250,8 @@ export class Lanes {
         return renderSpans(text, spans, replacement, within);
     }
 
-    #censor(text: string, replacement: string | ((context: DetailedCensorContext) => string), accept?: MatchAcceptance, mode?: MaxMatchesMode): string {
+    censor(text: string, replacement: string | ((context: DetailedCensorContext) => string) = '***', options?: CheckOptions,
+        accept = this.#accept(text, options), mode?: MaxMatchesMode): string {
         if (typeof replacement === 'function') return this.#callback(text, replacement, accept, mode);
         validateText(text);
         validateText(replacement);
@@ -309,10 +264,6 @@ export class Lanes {
         return replaceSpans(text, spans, replacement);
     }
 
-    censor(text: string, replacement: string | ((context: DetailedCensorContext) => string) = '***', options?: CheckOptions): string {
-        return this.#censor(text, replacement, this.#accept(text, options));
-    }
-
     analyze(text: string, options?: AnalyzeOptions): AnalysisReport {
         const accept = this.#accept(text, options);
         const mode = maxMatchesMode(options?.onMaxMatches);
@@ -321,7 +272,7 @@ export class Lanes {
         const locations = this.#locate(text, accept, mode);
         const found = new Set(locations.map((location) => location.word));
         const badwords = this.dict.filter((word) => found.has(word));
-        const censored = this.#censor(text, replacement, accept, mode);
+        const censored = this.censor(text, replacement, options, accept, mode);
         const result: AnalysisReport = { text, words: text.match(/\S+/gu)?.length ?? 0, censored,
             badwords, count: badwords.length, occurrenceCount: locations.length, locations: [...locations] };
         return locations.truncated ? { ...result, truncated: true } : result;
