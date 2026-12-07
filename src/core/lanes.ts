@@ -239,7 +239,8 @@ export class Lanes {
             const last = spans[spans.length - 1];
             if (!last || span.start >= last.end) { spans.push(span); continue; }
             last.end = Math.max(last.end, span.end);
-            for (const entry of span.entries) last.entries.push(entry);
+            // Another lane can bridge two clusters of one lane: keep each contributing word once.
+            for (const entry of span.entries) if (!last.entries.some((known) => known.word === entry.word)) last.entries.push(entry);
         }
         if (!spans.length) return text;
         const generation = this.#generation;

@@ -511,3 +511,12 @@ test('the default checker and string-only options behave as before', () => {
         assert.equal(single.censor(input), checker.censor(input));
     }
 });
+
+test('a cluster bridged by another lane lists each contributing word once, as a single matcher does', () => {
+    const lanes = new Badwords({ dictionary: [{ word: 'asu', mode: 'substring' }, { word: 'uas', mode: 'substring', ignoreRepeatedLetters: true }] });
+    const single = new Badwords({ dictionary: ['asu', 'uas'], mode: 'substring' });
+    const clusters = (checker) => { const seen = []; checker.censor('asuasu', (context) => (seen.push([context.index, context.end, context.words]), '#')); return seen; };
+    assert.deepEqual(clusters(lanes), [[0, 6, ['asu', 'uas']]]);
+    assert.deepEqual(clusters(lanes), clusters(single));
+    assert.equal(lanes.analyze('asuasu', { replacement: (context) => context.words.join('+') }).censored, 'asu+uas');
+});
