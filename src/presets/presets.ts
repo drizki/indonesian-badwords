@@ -58,7 +58,7 @@ const chatEvasion: EvasionOptions = {
     confusables: { mappings: latinLookalikes, maxTotal: 2 },
     limits: evasionLimits
 };
-const childFuzzy: FuzzyOptions = { model: 'osa', maxEdits: 1, minLength: 6, limits: fuzzyLimits };
+const childFuzzy: FuzzyOptions = { model: 'osa', maxEdits: 1, minLength: 7, limits: fuzzyLimits };
 const reviewedSelection: DictionarySelection = { profiles: ['reviewed-core'] };
 const expandedSelection: DictionarySelection = { profiles: ['reviewed-core', 'reviewed-contextual'] };
 /** In reviewed-core but not in the default list: left out where the policy must be no broader than the default. */
@@ -92,7 +92,7 @@ const specs: Readonly<Record<PresetName, Spec>> = {
         selection: expandedSelection, excluded: [], evasion: chatEvasion
     },
     'child-safe': {
-        summary: 'The chat policy plus bounded OSA fuzzy matching for words of six or more letters and substring matching for severity-4 words. Gate results with classify() at mild and above.',
+        summary: 'The chat policy plus bounded OSA fuzzy matching for words of seven or more letters and substring matching for severity-4 words. Gate results with classify() at mild and above.',
         selection: expandedSelection, excluded: [], evasion: chatEvasion, fuzzy: childFuzzy,
         substring: { profiles: expandedSelection.profiles, minSeverity: 4 },
         classifyGate: 'Treat a classify() level of mild or above as blocked. unrated and unclassified are not clean: send them to review.'
