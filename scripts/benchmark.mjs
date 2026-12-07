@@ -79,8 +79,8 @@ for (const length of [280, 4_000]) {
         position: 'middle', surface: 'Baju Bodo', terms: [], options: { allowPhrases: ['Baju Bodo'] }
     });
     add(`allow-phrase-outside-${length}-analyze`, 'placed', length, 'analyze', {
-        position: 'middle', surface: 'Baju Bodo goblok bodo', options: { allowPhrases: ['Baju Bodo'] },
-        terms: [{ surface: 'goblok', word: 'goblok', offset: 10 }, { surface: 'bodo', word: 'bodo', offset: 17 }]
+        position: 'middle', surface: 'Baju Bodo goblok kontol', options: { allowPhrases: ['Baju Bodo'] },
+        terms: [{ surface: 'goblok', word: 'goblok', offset: 10 }, { surface: 'kontol', word: 'kontol', offset: 17 }]
     });
     for (const replacement of [undefined, 'callback']) {
         const offset = replacement ? 10 : 0;
@@ -171,6 +171,21 @@ for (const length of [280, 4_000]) add(`fuzzy-substring-clean-${length}-flag`, '
 add('fuzzy-substring-typo-280-flag', 'placed', 280, 'flag', { options: { dictionary: ['goblok'], mode: 'substring' },
     position: 'middle', surface: 'kamugoblox', terms: terms('kamugoblox', 'goblok'), fuzzy: {} });
 add('fuzzy-substring-default-dictionary-clean-280-flag', 'clean', 280, 'flag', { options: { mode: 'substring' }, fuzzy: {} });
+// Mixed per-entry rules (#41): the default words, 20 substring entries and 5 fuzzy long words ('mixed-rules'), without the fuzzy words ('mixed-substring'), and as plain strings in one lane ('one-lane').
+for (const [prefix, dictionary] of [['mixed-rules', 'mixed-rules'], ['mixed-substring', 'mixed-substring'], ['one-lane', 'mixed-flat']]) {
+    for (const method of ['flag', 'censor']) add(`${prefix}-clean-280-${method}`, 'clean', 280, method, { dictionary });
+    add(`${prefix}-clean-4000-flag`, 'clean', 4_000, 'flag', { dictionary });
+    for (const method of ['flag', 'censor', 'analyze']) add(`${prefix}-matched-middle-280-${method}`, 'placed', 280, method,
+        { dictionary, position: 'middle', surface: 'goblok', terms: terms('goblok') });
+    for (const method of ['find', 'censor']) add(`${prefix}-dense-20000-${method}`, 'dense', 20_000, method, { dictionary, chunk: 'kontol goblok ngentot ',
+        terms: [{ surface: 'kontol', word: 'kontol', offset: 0 }, { surface: 'goblok', word: 'goblok', offset: 7 }, { surface: 'ngentot', word: 'ngentot', offset: 14 }] });
+}
+// Named presets (#26): construction (resolve + compile), first query, clean and matched queries, and heap, for each policy.
+const presetNames = ['conservative', 'reviewed', 'expanded', 'chat', 'child-safe', 'strict'];
+for (const preset of presetNames) {
+    for (const length of [280, 4_000]) add(`presets-${preset}-clean-${length}-flag`, 'clean', length, 'flag', { preset });
+    add(`presets-${preset}-matched-middle-280-censor`, 'placed', 280, 'censor', { preset, position: 'middle', surface: 'goblok', terms: terms('goblok') });
+}
 // Long unbroken runs (no spaces, no match) under each scanner.
 add('long-run-letters-64000-censor', 'long', 64_000, 'censor');
 add('long-run-letters-64000-find', 'long', 64_000, 'find');
@@ -310,7 +325,7 @@ async function measure(job) {
     const api = require('../dist/cjs/index.js');
     const importUs = us(performance.now() - start);
     const options = { ...job.options };
-    let optionalSetupUs = 0;
+    let optionalSetupUs = 0, presetApi;
     if (job.evasion) {
         const setupStart = performance.now();
         options.evasion = require('../dist/cjs/evasion.js').boundedEvasion(job.evasion);
@@ -326,8 +341,20 @@ async function measure(job) {
     if (job.dictionary === 'bridge-prefixes') options.dictionary =
         [...Array.from({ length: 128 }, (_, index) => 'a'.repeat(index + 1)), 'x', 'a x a'];
     if (job.dictionary === 'large-custom') options.dictionary = Array.from({ length: 10_000 }, (_, index) => `x${alphabeticId(index)}x`);
+    if (job.dictionary?.startsWith('mixed-')) {
+        const fuzzy = job.dictionary === 'mixed-rules' ? require('../dist/cjs/fuzzy.js').boundedFuzzy({}) : undefined;
+        const extra = [...Array.from({ length: 20 }, (_, index) => `zq${alphabeticId(index)}xq`), ...['zqwertyuiopa', 'zqasdfghjklb', 'zqzxcvbnmqwc', 'zqpoiuytrewd', 'zqlkjhgfdsae']];
+        const rules = job.dictionary === 'mixed-rules' || job.dictionary === 'mixed-substring';
+        options.dictionary = [...api.dictionary, ...extra.map((word, index) => !rules ? word
+            : index < 20 ? { word, mode: 'substring' } : job.dictionary === 'mixed-rules' ? { word, fuzzy } : word)];
+    }
+    if (job.preset) {
+        const setupStart = performance.now();
+        presetApi = require('../dist/cjs/presets.js');
+        optionalSetupUs += us(performance.now() - setupStart);
+    }
     start = performance.now();
-    const detector = new api.Badwords(options);
+    const detector = presetApi ? presetApi.createChecker(job.preset) : new api.Badwords(options);
     const constructionUs = us(performance.now() - start);
     let replacement, helperImportUs = 0, replacementSetupUs = 0, callbackCalls = 0;
     if (job.replacement) {
@@ -399,7 +426,7 @@ async function measure(job) {
     const perCallUs = samples.map((elapsed) => us(elapsed / batchSize));
     globalThis.gc?.();
     return { type: 'measurement', id: job.id, status: job.limited ? 'limited' : 'measured', method: job.method,
-        policy: { dictionary: job.dictionary ?? (options.dictionary ? 'explicit-custom' : 'core'), dictionaryTerms: orders.size, mode: options.mode ?? 'word',
+        policy: { ...(job.preset ? { preset: job.preset } : {}), dictionary: job.dictionary ?? (job.preset ? `preset:${job.preset}` : options.dictionary ? 'explicit-custom' : 'core'), dictionaryTerms: orders.size, mode: options.mode ?? 'word',
             normalization: options.normalization ?? 'standard', ignoreRepeatedLetters: options.ignoreRepeatedLetters ?? false,
             maxMatches: options.maxMatches ?? 10_000, evasion: job.evasion ?? null, fuzzy: job.fuzzy ?? null, allowPhrases: options.allowPhrases ?? [],
             ignoreRanges: first.checkOptions?.ignoreRanges ?? [],
@@ -438,6 +465,14 @@ const coldScenarios = {
         const api = await step('import root (ES module)', () => import('../dist/esm/index.js'));
         await step('first flag, clean chat (shared default instance)', () => assert.equal(api.flag(SMALL_CLEAN), false));
         await step('first censor, one match', () => assert.equal(api.censor('dasar goblok kamu'), 'dasar *** kamu'));
+    },
+    presets: async (step) => {
+        const presets = await step('import presets', () => require('../dist/cjs/presets.js'));
+        for (const preset of presetNames) {
+            const checker = await step(`createChecker('${preset}')`, () => presets.createChecker(preset));
+            await step(`first flag, clean chat (${preset})`, () => assert.equal(checker.flag(SMALL_CLEAN), false));
+        }
+        await step('first find, one match (reviewed)', () => assert.equal(presets.createChecker('reviewed').find('dasar goblok kamu').length, 1));
     },
     metadata: async (step) => {
         const api = require('../dist/cjs/index.js');
@@ -490,6 +525,9 @@ function coldSummary(scenario) {
 // library plus one checker, compared with the same fresh process before anything was loaded; and
 // whole-process peak RSS, which includes Node itself and is reported with the RSS at the same baseline.
 const memoryScenarios = {
+    ...Object.fromEntries(presetNames.map((preset) => [`presets-${preset}`, {
+        description: `presets import and createChecker('${preset}'), 200 unique 4 KB clean checks and 20 censor calls`,
+        build: () => require('../dist/cjs/presets.js').createChecker(preset), operations: 200 }])),
     default: { description: 'root import, one default checker, 2,000 unique 4 KB clean checks and 200 censor calls',
         build: (api) => new api.Badwords(), operations: 2_000 },
     'evasion-fuzzy': { description: 'bounded evasion + fuzzy checker over the default dictionary, 50 unique 4 KB clean checks and 20 censor calls',

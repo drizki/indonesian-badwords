@@ -48,11 +48,14 @@ Memerlukan Node.js 22+ (bundle browser memerlukan ES2022 dan `Intl.Segmenter`). 
 | --- | --- |
 | Pencocokan kata utuh dengan normalisasi Unicode, huruf besar-kecil, lebar karakter, dan karakter tak terlihat, plus leetspeak (`g0bl0k`) | Aktif secara default (`mode: 'word'`, `normalization: 'standard'`) |
 | Daftar default yang konservatif, daftar yang diperluas, dan kata buatan sendiri | `dictionary`, `expandedDictionary`, `new Badwords({ dictionary: [...] })` |
+| Preset bernama, dari `conservative` sampai `strict`, yang lalu Anda sesuaikan kata demi kata | `createChecker('reviewed')` dari `indonesian-badwords/presets` |
 | Daftar yang sudah ditinjau, dipilih menurut kategori, tingkat keparahan, dan wilayah | `selectDictionary()` dari `indonesian-badwords/metadata` |
 | Cara setiap kecocokan ditemukan: `exact`, `normalized`, `leetspeak`, `evasion`, atau `fuzzy` | `via` pada setiap hasil `find()` dan `analyze().locations` |
 | Kategori, tingkat keparahan editorial, wilayah, serta `score` 0-100 dengan `level` | `classify()` dari `indonesian-badwords/metadata` |
-| Pemisah yang disisipkan, huruf yang diulang, dan karakter mirip (opsional, terbatas) | `boundedEvasion()` dari `indonesian-badwords/evasion` |
+| Pemisah yang disisipkan, huruf yang diulang, karakter mirip, dan leetspeak di antara pemisah seperti `g-0-b-l-0-k` (opsional, terbatas) | `boundedEvasion()` dari `indonesian-badwords/evasion` |
 | Salah ketik dan huruf tertukar (opsional, terbatas) | `boundedFuzzy()` dari `indonesian-badwords/fuzzy` |
+| Aturan untuk satu kata: mode, evasion, fuzzy, atau pengaturan huruf berulang miliknya sendiri | Objek entri `{ word, mode, fuzzy, ... }` pada `dictionary` dan `addWords()` |
+| Penjaga bawaan untuk frasa wajar seperti `tai chi` dan `e. coli` | Aktif pada checker default; `defaultAllowPhrases`, `allowPhrases: []` |
 | Pengecualian pada lingkup tersempit: satu frasa, atau satu rentang dalam satu panggilan | opsi `allowPhrases`, opsi panggilan `ignoreRanges` |
 | Sensor dengan `***`, `mask()`, `grawlix()`, atau callback sendiri | `indonesian-badwords/censor` |
 | Offset UTF-16 yang tepat pada teks asli, untuk highlight | `find()`, `analyze()` |
@@ -120,6 +123,24 @@ decide('dasar gebleg'); // => 'review'
 
 [Definisi score dan level](https://github.com/drizki/indonesian-badwords/blob/main/docs/metadata.md#the-score)
 
+### Mulai dari preset, lalu sesuaikan kata demi kata
+
+```ts
+import { createChecker } from 'indonesian-badwords/presets';
+
+const checker = createChecker('reviewed');
+checker.flag('latihan tai chi'); // => false
+checker.addWords('sompret');
+checker.addWords({ word: 'kontol', mode: 'substring' }); // one word with its own rule
+checker.removeWords('goblok');
+checker.flag('dasar sompret'); // => true
+checker.flag('kontolnya'); // => true
+checker.flag('Pantai'); // => false
+checker.flag('dasar goblok'); // => false
+```
+
+`reviewed` adalah titik awal yang disarankan: daftar inti yang sudah ditinjau ditambah penjaga bawaan. Preset lain menambahkan pemisah dan salah ketik, atau perlu disaring dengan `classify()`; masing-masing punya kompromi false positive sendiri. [Panduan preset](https://github.com/drizki/indonesian-badwords/blob/main/docs/guides/presets.md)
+
 ### Pilih kosakata Anda
 
 ```ts
@@ -161,14 +182,14 @@ tolerant.censor('dasar g-o-b-l-o-x!'); // => 'dasar ***!'
 ### Atur tampilan sensor dan pengecualiannya
 
 ```ts
-import { Badwords } from 'indonesian-badwords';
+import { Badwords, dictionary } from 'indonesian-badwords';
 import { mask } from 'indonesian-badwords/censor';
 
 const plain = new Badwords();
 plain.censor('dasar g0bl0k!', mask({ keepFirst: 1, keepLast: 1 })); // => 'dasar g****k!'
 plain.censor('dasar g0bl0k!', ({ words }) => `[${words[0]}]`); // => 'dasar [goblok]!'
 
-const checker = new Badwords({ allowPhrases: ['Baju Bodo'] });
+const checker = new Badwords({ dictionary: [...dictionary, 'bodo'], allowPhrases: ['Baju Bodo'] });
 checker.censor('Baju Bodo goblok bodo'); // => 'Baju Bodo *** ***'
 checker.censor('goblok\nBaju Bodo goblok', '***', { ignoreRanges: [{ index: 0, end: 7 }] }); // => 'goblok\nBaju Bodo ***'
 ```

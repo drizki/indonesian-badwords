@@ -1,4 +1,4 @@
-import type { MatchAcceptance } from '../core/exceptions.ts';
+import type { MatchCheck } from '../core/exceptions.ts';
 import type { Entry, Match, Matcher } from '../core/matcher.ts';
 import { canonicalSearchView, caseWidthStable, foldCandidateText, previousCodePoint,
     sourceBoundaryChecker, wordAt } from './normalize.ts';
@@ -49,7 +49,7 @@ export class UnicodeView {
         readonly first: RegExpExecArray, readonly matcher: () => Matcher) {}
 
     #walk(visit: (entry: Entry, start: number, end: number) => boolean | void,
-        accept?: MatchAcceptance): void {
+        accept?: MatchCheck): void {
         const boundary = sourceBoundaryChecker(this.source);
         this.literal.lastIndex = this.first.index + 1;
         for (let hit: RegExpExecArray | null = this.first; hit !== null; hit = this.literal.exec(this.value)) {
@@ -59,13 +59,13 @@ export class UnicodeView {
             this.literal.lastIndex = start + 1;
             if (wordAt(this.value, previousCodePoint(this.value, start)) || !boundary(start)) continue;
             if (this.matcher().scanAt(this.value, start, (entry, end) => {
-                if (wordAt(this.value, end) || !boundary(end) || (accept && !accept(start, end))) return;
+                if (wordAt(this.value, end) || !boundary(end) || (accept && !accept(start, end, this.source.startsWith(entry.word, start) ? entry.word : undefined))) return;
                 return visit(entry, start, end);
             }) === false) return;
         }
     }
 
-    scan(visit: (match: Match) => boolean | void, accept?: MatchAcceptance): void {
+    scan(visit: (match: Match) => boolean | void, accept?: MatchCheck): void {
         this.#walk(({ word, order }, start, end) => visit({ word, order, start, end, from: start, to: end }), accept);
     }
 

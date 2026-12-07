@@ -8,6 +8,8 @@ export interface CompiledOptions {
     readonly separators: readonly string[]; readonly mappings: readonly (readonly [string, string])[];
     readonly maxGap: number; readonly maxGaps: number; readonly extra: number; readonly maxRepeats: number;
     readonly maxConfusables: number; readonly requireAsciiLetter: boolean;
+    /** Leetspeak source/target tuples and their budget; empty and 0 when the policy does not enable leetspeak. */
+    readonly leet: readonly (readonly [string, string])[]; readonly maxFolds: number;
     readonly maxInputLength: number; readonly maxStates: number; readonly maxSteps: number;
     readonly maxCompileStates: number; readonly maxDictionaryLength: number;
 }
@@ -92,7 +94,7 @@ function contribute(spans: Cluster[], start: number, end: number, entries: Set<E
 
 export function prepareEvasion(config: CompiledOptions, normalization: Normalization,
     canonicalize: (text: string, normalization: Normalization) => string) {
-    const gaps = new Set<number>(), mappings = new Map<number, number>();
+    const gaps = new Set<number>(), mappings = new Map<number, number>(), leet = new Map<number, number>();
     for (const character of config.separators) {
         const canonical = canonicalize(character, normalization);
         if ([...canonical].length !== 1 || !/^[\p{P}\p{Zs}]$/u.test(canonical)
@@ -108,13 +110,22 @@ export function prepareEvasion(config: CompiledOptions, normalization: Normaliza
         if (mappings.has(code) && mappings.get(code) !== replacement) throw new TypeError('conflicting normalized mapping sources');
         mappings.set(code, replacement);
     }
-    return { gaps, mappings };
+    for (const [source, target] of config.leet) {
+        const a = canonicalize(source, normalization), b = canonicalize(target, normalization);
+        if ([...a].length !== 1 || !/^[\p{N}\p{S}\p{P}]$/u.test(a) || !/^[a-z]$/i.test(b))
+            throw new TypeError('leetspeak mapping must remain one digit or symbol and one ASCII letter after normalization');
+        const code = a.codePointAt(0)!, replacement = b.charCodeAt(0);
+        if (leet.has(code) && leet.get(code) !== replacement) throw new TypeError('conflicting normalized leetspeak sources');
+        if (gaps.has(code)) throw new TypeError('leetspeak source must not also be a separator');
+        leet.set(code, replacement);
+    }
+    return { gaps, mappings, leet };
 }
 
 export function compileEvasion(config: CompiledOptions, entries: readonly Entry[], normalization: Normalization,
     canonicalize: (text: string, normalization: Normalization) => string,
     trie: (limit: TrieLimit) => readonly MatcherNode[], candidateText: (text: string) => string | undefined, fail: Fail): EvasionRuntime {
-    const { gaps, mappings } = prepareEvasion(config, normalization, canonicalize);
+    const { gaps, mappings, leet } = prepareEvasion(config, normalization, canonicalize);
     const nodes = trie({ maximum: config.maxCompileStates,
         exceeded: used => fail('compileStates', config.maxCompileStates, used) });
     const expandable = new Uint8Array(nodes.length), eligible = new Uint8Array(entries.length);
@@ -143,13 +154,13 @@ export function compileEvasion(config: CompiledOptions, entries: readonly Entry[
         while (parents.has(at)) at = parents.get(at)!;
         return at;
     };
-    for (const [source, target] of mappings) {
+    for (const [source, target] of [...mappings, ...leet]) {
         const a = root(source), b = root(target);
         if (a !== b) parents.set(a, b);
     }
     const classes = new Map<number, number>();
     for (const source of parents.keys()) classes.set(source, root(source));
-    const mappingChars = [...classes.keys()].map(code => String.fromCodePoint(code)).join('');
+    const mappingChars = [...classes.keys()].map(code => String.fromCodePoint(code).replace(/[\\\]\[\-^]/g, '\\$&')).join('');
     const mappingPattern = mappingChars ? new RegExp(`[${mappingChars}]`, 'gu') : undefined;
     const gapPattern = separatorChars ? new RegExp(`[${separatorChars}]`, 'gu') : undefined;
     function skeleton(text: string): string {
@@ -173,7 +184,10 @@ export function compileEvasion(config: CompiledOptions, entries: readonly Entry[
         }
         if (valid && patterns.size) candidatePattern = new RegExp([...patterns].join('|'), 'u');
     }
+    const leetPattern = leet.size ? new RegExp(`[${[...leet.keys()].map(code => String.fromCodePoint(code).replace(/[\\\]\[\-^]/g, '\\$&')).join('')}]`, 'u') : undefined;
     function trigger(text: string): boolean {
+        // A fold needs a configured source symbol; it may neighbour any separator, so no bigram test applies.
+        if (leetPattern?.test(text)) return true;
         for (const code of mappings.keys()) {
             const character = String.fromCodePoint(code);
             if (text.includes(character) || (normalization === 'standard' && code < 128 && text.includes(character.toUpperCase()))) return true;
@@ -219,36 +233,41 @@ export function compileEvasion(config: CompiledOptions, entries: readonly Entry[
         let active = new Frontier(config.maxStates, fail, meter), next = new Frontier(config.maxStates, fail, meter);
         const unique = selection === 'unique' ? new Uint8Array(entries.length) : undefined;
         const clusters: Cluster[] = [];
+        // `state` packs the ASCII-letter flag (bit 0) and the leetspeak folds (the rest) into one frontier field.
+        const step = (node: number, start: number, totalGaps: number, repeatRun: number, repeats: number, conf: number, state: number,
+            code: number, symbol: number, newConf: number, newFolds: number): void => {
+            const current = nodes[node];
+            let child: number | undefined;
+            if (symbol > 0xffff) {
+                const first = current.next.get(((symbol - 0x10000) >>> 10) + 0xd800);
+                child = first === undefined ? undefined : nodes[first].next.get(((symbol - 0x10000) & 1023) + 0xdc00);
+            } else child = current.next.get(symbol);
+            const packed = ((state & 1) || Number(ascii(code) && newConf === conf && newFolds === state >> 1)) | newFolds << 1;
+            if (child !== undefined && (!(totalGaps || repeats || newConf || newFolds) || expandable[child]))
+                next.add(child, start, 0, totalGaps, 0, repeats, newConf, packed);
+            if (node && expandable[node] && symbol === last[node] && ascii(symbol)
+                && repeatRun < config.extra && repeats < config.maxRepeats)
+                next.add(node, start, 0, totalGaps, repeatRun + 1, repeats + 1, newConf, packed);
+        };
+        const advance = (node: number, start: number, gapRun: number, totalGaps: number,
+            repeatRun: number, repeats: number, conf: number, state: number, code: number): void => {
+            meter.tick();
+            const folds = state >> 1;
+            step(node, start, totalGaps, repeatRun, repeats, conf, state, code, code, conf, folds);
+            if (expandable[node] && mappings.has(code) && conf < config.maxConfusables)
+                step(node, start, totalGaps, repeatRun, repeats, conf, state, code, mappings.get(code)!, conf + 1, folds);
+            if (expandable[node] && folds < config.maxFolds && leet.has(code))
+                step(node, start, totalGaps, repeatRun, repeats, conf, state, code, leet.get(code)!, conf, folds + 1);
+            if (node && expandable[node] && gaps.has(code) && gapRun < config.maxGap && totalGaps < config.maxGaps)
+                next.add(node, start, gapRun + 1, totalGaps + 1, repeatRun, repeats, conf, state);
+        };
         for (let from = 0; from < value.text.length;) {
             const code = value.text.codePointAt(from)!, width = code > 0xffff ? 2 : 1, to = from + width;
             next.clear();
-            const advance = (node: number, start: number, gapRun: number, totalGaps: number,
-                repeatRun: number, repeats: number, conf: number, hasAscii: number): void => {
-                meter.tick();
-                const current = nodes[node];
-                const consume = (symbol: number, newConf: number) => {
-                    let child: number | undefined;
-                    if (symbol > 0xffff) {
-                        const first = current.next.get(((symbol - 0x10000) >>> 10) + 0xd800);
-                        child = first === undefined ? undefined : nodes[first].next.get(((symbol - 0x10000) & 1023) + 0xdc00);
-                    } else child = current.next.get(symbol);
-                    const asciiInput = hasAscii || Number(ascii(code) && newConf === conf);
-                    if (child !== undefined && (!(totalGaps || repeats || newConf) || expandable[child]))
-                        next.add(child, start, 0, totalGaps, 0, repeats, newConf, asciiInput);
-                    if (node && expandable[node] && symbol === last[node] && ascii(symbol)
-                        && repeatRun < config.extra && repeats < config.maxRepeats)
-                        next.add(node, start, 0, totalGaps, repeatRun + 1, repeats + 1, newConf, asciiInput);
-                };
-                consume(code, conf);
-                if (expandable[node] && mappings.has(code) && conf < config.maxConfusables)
-                    consume(mappings.get(code)!, conf + 1);
-                if (node && expandable[node] && gaps.has(code) && gapRun < config.maxGap && totalGaps < config.maxGaps)
-                    next.add(node, start, gapRun + 1, totalGaps + 1, repeatRun, repeats, conf, hasAscii);
-            };
-            if (acceptsStart(value, from, wholeWords)) advance(0, from, 0, 0, 0, 0, 0, 0);
+            if (acceptsStart(value, from, wholeWords)) advance(0, from, 0, 0, 0, 0, 0, 0, code);
             for (let p = 0; p < active.size * FIELDS; p += FIELDS) {
                 const a = active.values;
-                advance(a[p], a[p + 1], a[p + 2], a[p + 3], a[p + 4], a[p + 5], a[p + 6], a[p + 7]);
+                advance(a[p], a[p + 1], a[p + 2], a[p + 3], a[p + 4], a[p + 5], a[p + 6], a[p + 7], code);
             }
             if (acceptsEnd(value, to, wholeWords)) {
                 let longestStart = Infinity, longestOrigin = 0, longestEntry: Entry | undefined;
@@ -258,10 +277,11 @@ export function compileEvasion(config: CompiledOptions, entries: readonly Entry[
                 const accepted = accept ? new Map<number, boolean>() : undefined;
                 for (let p = 0; p < next.size * FIELDS; p += FIELDS) {
                     const a = next.values, node = a[p], origin = a[p + 1];
-                    if (a[p + 2] || (a[p + 6] && config.requireAsciiLetter && !a[p + 7])) continue;
+                    const folded = a[p + 7] >> 1;
+                    if (a[p + 2] || ((folded || (a[p + 6] && config.requireAsciiLetter)) && !(a[p + 7] & 1))) continue;
                     for (const entry of nodes[node].entries) {
                         meter.tick();
-                        if ((a[p + 3] || a[p + 5] || a[p + 6]) && !eligible[entry.order]) continue;
+                        if ((a[p + 3] || a[p + 5] || a[p + 6] || folded) && !eligible[entry.order]) continue;
                         if (unique?.[entry.order]) continue;
                         const start = value.starts[origin], end = value.ends[to - 1];
                         if (accept) {
@@ -281,6 +301,7 @@ export function compileEvasion(config: CompiledOptions, entries: readonly Entry[
                         if (literal) {
                             // Equal spans reached by several paths report the fewest transforms.
                             const trace: Trace = { edits: 0, gaps: a[p + 3], repeats: a[p + 5], maps: a[p + 6] };
+                            if (config.maxFolds) trace.folds = folded;
                             let origins = literal.get(entry.order);
                             if (!origins) literal.set(entry.order, origins = new Map());
                             const old = origins.get(start)?.trace;

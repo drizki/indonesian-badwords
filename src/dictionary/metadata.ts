@@ -1,6 +1,7 @@
 import { categoryIds, profileIds, usageRegions } from './registry.ts';
 import { freezeData } from './freeze.ts';
 import { mergeVariants } from './merge.ts';
+import type { DictionaryEntry } from '../index.ts';
 import type {
     CategoryId, ClassifiableLocation, ClassificationLevel, ClassificationResult, ClassificationSummary,
     ClassifiedOccurrence, ClassifyInput, DictionarySelection, Severity, VariantMetadata,
@@ -70,6 +71,31 @@ export function selectDictionary(options: DictionarySelection = {}): readonly st
         surfaces.add(entry.surface);
     }
     return Object.freeze(Array.from(surfaces));
+}
+
+/** The rule fields of a dictionary entry: everything except the word. */
+export type EntryRule = Omit<DictionaryEntry, 'word'>;
+
+/**
+ * Give each word the same per-entry rule. The result feeds `new Badwords({ dictionary })` directly. Entries are
+ * frozen; nested `evasion` and `fuzzy` policy objects are shared with `rule`, not copied. Words and rule fields
+ * are validated by the checker that receives them, not here.
+ */
+export function entriesFrom(words: readonly string[], rule: EntryRule): readonly DictionaryEntry[] {
+    if (!Array.isArray(words)) throw new TypeError('words must be an array');
+    if (rule === null || typeof rule !== 'object' || Array.isArray(rule) || ![Object.prototype, null].includes(Object.getPrototypeOf(rule))) {
+        throw new TypeError('rule must be a plain object');
+    }
+    if (Object.hasOwn(rule, 'word')) throw new TypeError('rule must not contain word');
+    return Object.freeze(words.map((word) => {
+        if (typeof word !== 'string') throw new TypeError('words must contain strings');
+        return Object.freeze({ ...rule, word });
+    }));
+}
+
+/** `selectDictionary(selection)` with `rule` applied to every word, in the same order. Same catalog data as `classify()`. */
+export function entriesFor(selection: DictionarySelection, rule: EntryRule): readonly DictionaryEntry[] {
+    return entriesFrom(selectDictionary(selection), rule);
 }
 
 /** Explicit opt-in profiles; these do not change the package's legacy defaults. */

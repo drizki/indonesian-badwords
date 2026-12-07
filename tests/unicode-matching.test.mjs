@@ -36,7 +36,8 @@ test('stable Unicode matches use original offsets without constructing source ma
         Intl.Segmenter = class { constructor() { throw new Error('unexpected segmentation'); } };
         const { Badwords } = await import(${JSON.stringify(module)});
         const bare = (list) => list.map(({ via, ...rest }) => rest);
-        const checker = new Badwords();
+        // The default guards need the literal phrase scan for non-ASCII text that matches, and that scan segments; guards off here.
+        const checker = new Badwords({ allowPhrases: [] });
         const text = 'café GOBLOK, g0bl0k!';
         const all = [{ word: 'goblok', index: 5, end: 11, match: 'GOBLOK' },
             { word: 'goblok', index: 13, end: 19, match: 'g0bl0k' }];

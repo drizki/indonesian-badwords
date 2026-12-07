@@ -21,6 +21,9 @@ export function collapseWhitespace(text: string, keepBreaks: boolean): string {
     return text.replace(/\s+/gu, (run) => run.match(LINE_BREAKS)?.join('') ?? ' ').trim();
 }
 
+export function matchLimitError(): RangeError {
+    return new RangeError("Match limit exceeded; increase maxMatches, set onMaxMatches: 'truncate', or use flag(), badwords(), or censor()");
+}
 export const bySource = (a: Match, b: Match): number => a.start - b.start || a.order - b.order || a.end - b.end;
 
 /**
@@ -52,9 +55,7 @@ export class MatchWindow {
     add(match: Match): boolean {
         const { matches, limit } = this;
         if (!this.truncating) {
-            if (matches.length >= limit) {
-                throw new RangeError("Match limit exceeded; increase maxMatches, set onMaxMatches: 'truncate', or use flag(), badwords(), or censor()");
-            }
+            if (matches.length >= limit) throw matchLimitError();
             matches.push(match);
             return true;
         }

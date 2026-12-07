@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { Badwords, dictionary, expandedDictionary } from '../dist/esm/index.js';
 import { metadata, categoryIds, profileIds, usageRegions, selectDictionary,
-    getMetadata, reviewedDictionary, reviewedExpandedDictionary } from '../dist/esm/metadata.js';
+    getMetadata, reviewedDictionary, reviewedExpandedDictionary, entriesFor, entriesFrom } from '../dist/esm/metadata.js';
 import { catalog, sources, catalogReview, severityRubric, getCatalogEntry, getSource } from '../dist/esm/catalog.js';
 import { loadCatalog, registrySource, validateCatalog } from '../scripts/catalog-data.mjs';
 
@@ -56,9 +56,11 @@ test('optional metadata is an exact thin projection, with frozen shared module i
     assert.throws(() => metadata[0].categories.push('changed'), TypeError);
     assert.throws(() => { metadata[0].surface = 'changed'; }, TypeError);
     assert.throws(() => { sources[0].url = 'changed'; }, TypeError);
-    assert.deepEqual(metadata.map(({ surface }) => surface).sort(), [...expandedDictionary].sort());
-    assert.equal(dictionary.length, 227);
-    assert.equal(expandedDictionary.length, 344);
+    // The catalog keeps the 15 variants removed from the lists in 2.8.0, with no profile.
+    const removed = ['bodo', 'kemplu', 'gebleh', 'tolir', 'tiembokne', 'cibrit', 'mukil', 'bengek', 'benges', 'buntal', 'cepu', 'cilaka', 'jambret', 'mewek', 'nggateli'];
+    assert.deepEqual(metadata.map(({ surface }) => surface).sort(), [...expandedDictionary, ...removed].sort());
+    assert.equal(dictionary.length, 222);
+    assert.equal(expandedDictionary.length, 329);
 });
 
 test('exact metadata and stable catalog/source IDs preserve original claim scope', () => {
@@ -231,7 +233,8 @@ test('attestation validation preserves accents, bare-form scope, compound bounda
                 explanation: 'Synthetic fixture.', presetReason: 'Synthetic fixture.', severityRationale: 'Synthetic fixture.',
                 registerRationale: 'Synthetic fixture.', notes: [], literalUseRiskCoverage: 'Synthetic fixture.', literalRiskEvidence: [],
                 literalUseRisks: [], evidence: [claim], abusiveRegions: [], literalSenseEvidence: [], literalSenseRegions: [],
-                lexicalSenseRegions: [], unverifiedRegionLeads: [], derivation: null }] }] };
+                lexicalSenseRegions: [], unverifiedRegionLeads: [], derivation: null,
+                recommendation: null, recommendationStatus: null, recommendationReview: null, guards: [], guardEvidence: [], guardStatus: null, guardReview: null }] }] };
     }
     const accept = (surface, changes) => assert.doesNotThrow(() => validateCatalog(fixture(surface, changes), registry));
     const reject = (surface, changes) => assert.throws(() => validateCatalog(fixture(surface, changes), registry));
@@ -285,4 +288,61 @@ test('attestation validation preserves accents, bare-form scope, compound bounda
     assert.doesNotThrow(() => validateCatalog(linked, registry));
     baseClaim.subjectForms = ['base'];
     assert.throws(() => validateCatalog(linked, registry), /External derivation base/);
+});
+
+test('entriesFor applies one rule to the selectDictionary words, in order, frozen', () => {
+    const rule = { mode: 'substring', evasion: false };
+    for (const selection of [{}, { profiles: profileIds }, { categories: ['insult'], minSeverity: 2 }, { profiles: [] }, { regions: ['javanese'] }]) {
+        const entries = entriesFor(selection, rule);
+        assert.deepEqual(entries.map(entry => entry.word), selectDictionary(selection));
+        assert.ok(Object.isFrozen(entries));
+        for (const entry of entries) {
+            assert.ok(Object.isFrozen(entry));
+            assert.deepEqual({ ...entry }, { word: entry.word, ...rule });
+        }
+    }
+    assert.deepEqual(entriesFor({ profiles: profileIds, minSeverity: 4 }, {}).map(entry => entry.word), selectDictionary({ profiles: profileIds, minSeverity: 4 }));
+    assert.ok(entriesFor({ profiles: profileIds }, {}).length > entriesFor({}, {}).length);
+});
+
+test('entriesFor filters by minSeverity exactly like selectDictionary, for every threshold', () => {
+    for (const minSeverity of [1, 2, 3, 4]) {
+        const selection = { profiles: profileIds, minSeverity };
+        assert.deepEqual(entriesFor(selection, {}).map(entry => entry.word), selectDictionary(selection));
+    }
+    assert.throws(() => entriesFor({ minSeverity: 5 }, {}), RangeError);
+});
+
+test('entriesFrom wraps any word list and validates its input', () => {
+    const entries = entriesFrom(['a', 'b'], { fuzzy: false });
+    assert.deepEqual(entries, [{ word: 'a', fuzzy: false }, { word: 'b', fuzzy: false }]);
+    assert.ok(Object.isFrozen(entries) && Object.isFrozen(entries[0]));
+    assert.deepEqual(entriesFrom([], {}), []);
+    assert.throws(() => entriesFrom('a', {}), TypeError);
+    assert.throws(() => entriesFrom([1], {}), TypeError);
+    assert.throws(() => entriesFrom(['a'], null), TypeError);
+    assert.throws(() => entriesFrom(['a'], []), TypeError);
+    assert.throws(() => entriesFrom(['a'], { word: 'x' }), TypeError);
+    assert.throws(() => entriesFor({ profiles: ['nope'] }, {}), RangeError);
+    assert.throws(() => entriesFor({}, undefined), TypeError);
+});
+
+test('entriesFor output is accepted by Badwords and carries the rule', () => {
+    const checker = new Badwords({ dictionary: entriesFor({ profiles: profileIds }, { mode: 'substring' }) });
+    assert.equal(checker.flag('dasar kontol'), true);
+    assert.equal(checker.flag('halo apa kabar'), false);
+    assert.ok(checker.entries.every(entry => entry.mode === 'substring'));
+    assert.deepEqual(checker.entries.map(entry => entry.word), selectDictionary({ profiles: profileIds }));
+    const mixed = new Badwords({ dictionary: [...entriesFor({}, { evasion: false }), ...entriesFrom(['anjing'], { mode: 'word' })] });
+    assert.equal(mixed.flag('anjing'), true);
+});
+
+test('catalog variants expose recommendation, guards, guard evidence and guard status', () => {
+    const bodoh = catalog.flatMap(entry => entry.variants).find(variant => variant.surface === 'bodoh');
+    assert.deepEqual([bodoh.recommendation, bodoh.recommendationStatus, bodoh.guards, bodoh.guardStatus],
+        ['guard', 'decided', ['bodoh amat'], 'phrases']);
+    assert.equal(bodoh.guardReview, 'supervisor decision delegated by the maintainer (2026-12-07)');
+    assert.equal(bodoh.guardEvidence[0].guard, 'bodoh amat');
+    const pecun = catalog.flatMap(entry => entry.variants).find(variant => variant.surface === 'pecun');
+    assert.deepEqual([pecun.guards, pecun.guardStatus, pecun.guardReview], [[], 'none-verified', null]);
 });

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { test } from 'node:test';
-import { Badwords, flag, find, badwords, censor, filter, analyze } from '../dist/esm/index.js';
+import { Badwords, dictionary, flag, find, badwords, censor, filter, analyze } from '../dist/esm/index.js';
 import { mask } from '../dist/esm/censor.js';
 
 function consistent(checker, text, options, expected) {
@@ -23,7 +23,7 @@ function consistent(checker, text, options, expected) {
 }
 
 test('allow phrases exempt occurrences inside each phrase, with no message-wide immunity', () => {
-    const checker = new Badwords({ allowPhrases: ['Baju Bodo'] });
+    const checker = new Badwords({ dictionary: [...dictionary, 'bodo'], allowPhrases: ['Baju Bodo'] });
     consistent(checker, 'Baju Bodo goblok bodo', undefined, [['goblok', 10, 16], ['bodo', 17, 21]]);
     assert.equal(checker.censor('Baju Bodo goblok bodo'), 'Baju Bodo *** ***');
     assert.equal(checker.flag('Baju Bodo'), false);
@@ -84,6 +84,9 @@ test('overlapping and adjacent allow phrases never combine to exempt a longer oc
     assert.equal(adjacent.flag('foo bar'), true);
     const crossing = new Badwords({ dictionary: ['aju bodo x', 'bodo'], mode: 'substring', allowPhrases: ['baju bodo'] });
     consistent(crossing, 'baju bodo x', undefined, [['aju bodo x', 1, 11]]);
+    // The crossing occurrence's text sits inside another phrase, so only containment, not the literal prefilter, can keep it.
+    const elsewhere = new Badwords({ dictionary: ['laut asin', 'anjing'], allowPhrases: ['anjing laut', 'laut asin enak'] });
+    consistent(elsewhere, 'anjing laut asin', undefined, [['laut asin', 7, 16]]);
 });
 
 test('phrase configuration is copied, deduplicated and independent of dictionary mutation', () => {
@@ -107,7 +110,7 @@ test('invalid allow phrases fail explicitly', () => {
     for (const allowPhrases of [[''], [' \t\r\n '], ['\u200b\u2060']]) {
         assert.throws(() => new Badwords({ allowPhrases }), RangeError);
     }
-    assert.equal(new Badwords({ allowPhrases: [] }).flag('bodo'), true);
+    assert.equal(new Badwords({ allowPhrases: [] }).flag('goblok'), true);
 });
 
 test('ignored ranges use any source intersection, merge their union, and preserve touching edges', () => {
