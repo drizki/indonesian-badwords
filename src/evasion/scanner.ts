@@ -15,13 +15,13 @@ export interface CompiledOptions {
 }
 type Fail = (limit: EvasionLimit, maximum: number, used: number) => never;
 interface Meter { tick(): void }
-const FIELDS = 9;
+const FIELDS = 8;
 function ascii(code: number): boolean { return (code >= 65 && code <= 90) || (code >= 97 && code <= 122); }
-function hash(a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number): number {
+function hash(a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number): number {
     let n = Math.imul(a ^ b, 0x9e3779b1);
     n = Math.imul(n ^ c, 16777619); n = Math.imul(n ^ d, 16777619);
     n = Math.imul(n ^ e, 16777619); n = Math.imul(n ^ f, 16777619);
-    return Math.imul(Math.imul(Math.imul(n ^ g, 16777619) ^ h, 16777619) ^ i, 16777619) >>> 0;
+    return Math.imul(Math.imul(n ^ g, 16777619) ^ h, 16777619) >>> 0;
 }
 
 /** Two bounded frontiers, without per-transition tuple objects or string keys. */
@@ -50,20 +50,20 @@ class Frontier {
         this.#slots = new Uint32Array(slots); this.#stamps = new Uint32Array(slots);
         for (let i = 0; i < this.size; i++) {
             const p = i * FIELDS, v = this.values;
-            let at = hash(v[p], v[p + 1], v[p + 2], v[p + 3], v[p + 4], v[p + 5], v[p + 6], v[p + 7], v[p + 8]) & (slots - 1);
+            let at = hash(v[p], v[p + 1], v[p + 2], v[p + 3], v[p + 4], v[p + 5], v[p + 6], v[p + 7]) & (slots - 1);
             while (this.#stamps[at] === this.#epoch) { this.meter.tick(); at = (at + 1) & (slots - 1); }
             this.#stamps[at] = this.#epoch; this.#slots[at] = i;
         }
     }
-    add(a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number): void {
+    add(a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number): void {
         this.meter.tick();
-        const fingerprint = hash(a, b, c, d, e, f, g, h, i);
+        const fingerprint = hash(a, b, c, d, e, f, g, h);
         let at = fingerprint & (this.#slots.length - 1);
         while (this.#stamps[at] === this.#epoch) {
             this.meter.tick();
             const p = this.#slots[at] * FIELDS, v = this.values;
             if (v[p] === a && v[p + 1] === b && v[p + 2] === c && v[p + 3] === d
-                && v[p + 4] === e && v[p + 5] === f && v[p + 6] === g && v[p + 7] === h && v[p + 8] === i) return;
+                && v[p + 4] === e && v[p + 5] === f && v[p + 6] === g && v[p + 7] === h) return;
             at = (at + 1) & (this.#slots.length - 1);
         }
         if (this.size >= this.maximum) this.fail('states', this.maximum, this.size + 1);
@@ -73,7 +73,7 @@ class Frontier {
         }
         const p = this.size * FIELDS, v = this.values;
         v[p] = a; v[p + 1] = b; v[p + 2] = c; v[p + 3] = d;
-        v[p + 4] = e; v[p + 5] = f; v[p + 6] = g; v[p + 7] = h; v[p + 8] = i;
+        v[p + 4] = e; v[p + 5] = f; v[p + 6] = g; v[p + 7] = h;
         this.#stamps[at] = this.#epoch; this.#slots[at] = this.size++;
     }
 }
@@ -233,37 +233,41 @@ export function compileEvasion(config: CompiledOptions, entries: readonly Entry[
         let active = new Frontier(config.maxStates, fail, meter), next = new Frontier(config.maxStates, fail, meter);
         const unique = selection === 'unique' ? new Uint8Array(entries.length) : undefined;
         const clusters: Cluster[] = [];
+        // `state` packs the ASCII-letter flag (bit 0) and the leetspeak folds (the rest) into one frontier field.
+        const step = (node: number, start: number, totalGaps: number, repeatRun: number, repeats: number, conf: number, state: number,
+            code: number, symbol: number, newConf: number, newFolds: number): void => {
+            const current = nodes[node];
+            let child: number | undefined;
+            if (symbol > 0xffff) {
+                const first = current.next.get(((symbol - 0x10000) >>> 10) + 0xd800);
+                child = first === undefined ? undefined : nodes[first].next.get(((symbol - 0x10000) & 1023) + 0xdc00);
+            } else child = current.next.get(symbol);
+            const packed = ((state & 1) || Number(ascii(code) && newConf === conf && newFolds === state >> 1)) | newFolds << 1;
+            if (child !== undefined && (!(totalGaps || repeats || newConf || newFolds) || expandable[child]))
+                next.add(child, start, 0, totalGaps, 0, repeats, newConf, packed);
+            if (node && expandable[node] && symbol === last[node] && ascii(symbol)
+                && repeatRun < config.extra && repeats < config.maxRepeats)
+                next.add(node, start, 0, totalGaps, repeatRun + 1, repeats + 1, newConf, packed);
+        };
+        const advance = (node: number, start: number, gapRun: number, totalGaps: number,
+            repeatRun: number, repeats: number, conf: number, state: number, code: number): void => {
+            meter.tick();
+            const folds = state >> 1;
+            step(node, start, totalGaps, repeatRun, repeats, conf, state, code, code, conf, folds);
+            if (expandable[node] && mappings.has(code) && conf < config.maxConfusables)
+                step(node, start, totalGaps, repeatRun, repeats, conf, state, code, mappings.get(code)!, conf + 1, folds);
+            if (expandable[node] && folds < config.maxFolds && leet.has(code))
+                step(node, start, totalGaps, repeatRun, repeats, conf, state, code, leet.get(code)!, conf, folds + 1);
+            if (node && expandable[node] && gaps.has(code) && gapRun < config.maxGap && totalGaps < config.maxGaps)
+                next.add(node, start, gapRun + 1, totalGaps + 1, repeatRun, repeats, conf, state);
+        };
         for (let from = 0; from < value.text.length;) {
             const code = value.text.codePointAt(from)!, width = code > 0xffff ? 2 : 1, to = from + width;
             next.clear();
-            const advance = (node: number, start: number, gapRun: number, totalGaps: number,
-                repeatRun: number, repeats: number, conf: number, hasAscii: number, folds: number): void => {
-                meter.tick();
-                const current = nodes[node];
-                const consume = (symbol: number, newConf: number, newFolds: number) => {
-                    let child: number | undefined;
-                    if (symbol > 0xffff) {
-                        const first = current.next.get(((symbol - 0x10000) >>> 10) + 0xd800);
-                        child = first === undefined ? undefined : nodes[first].next.get(((symbol - 0x10000) & 1023) + 0xdc00);
-                    } else child = current.next.get(symbol);
-                    const asciiInput = hasAscii || Number(ascii(code) && newConf === conf && newFolds === folds);
-                    if (child !== undefined && (!(totalGaps || repeats || newConf || newFolds) || expandable[child]))
-                        next.add(child, start, 0, totalGaps, 0, repeats, newConf, asciiInput, newFolds);
-                    if (node && expandable[node] && symbol === last[node] && ascii(symbol)
-                        && repeatRun < config.extra && repeats < config.maxRepeats)
-                        next.add(node, start, 0, totalGaps, repeatRun + 1, repeats + 1, newConf, asciiInput, newFolds);
-                };
-                consume(code, conf, folds);
-                if (expandable[node] && mappings.has(code) && conf < config.maxConfusables)
-                    consume(mappings.get(code)!, conf + 1, folds);
-                if (expandable[node] && folds < config.maxFolds && leet.has(code)) consume(leet.get(code)!, conf, folds + 1);
-                if (node && expandable[node] && gaps.has(code) && gapRun < config.maxGap && totalGaps < config.maxGaps)
-                    next.add(node, start, gapRun + 1, totalGaps + 1, repeatRun, repeats, conf, hasAscii, folds);
-            };
-            if (acceptsStart(value, from, wholeWords)) advance(0, from, 0, 0, 0, 0, 0, 0, 0);
+            if (acceptsStart(value, from, wholeWords)) advance(0, from, 0, 0, 0, 0, 0, 0, code);
             for (let p = 0; p < active.size * FIELDS; p += FIELDS) {
                 const a = active.values;
-                advance(a[p], a[p + 1], a[p + 2], a[p + 3], a[p + 4], a[p + 5], a[p + 6], a[p + 7], a[p + 8]);
+                advance(a[p], a[p + 1], a[p + 2], a[p + 3], a[p + 4], a[p + 5], a[p + 6], a[p + 7], code);
             }
             if (acceptsEnd(value, to, wholeWords)) {
                 let longestStart = Infinity, longestOrigin = 0, longestEntry: Entry | undefined;
@@ -273,10 +277,11 @@ export function compileEvasion(config: CompiledOptions, entries: readonly Entry[
                 const accepted = accept ? new Map<number, boolean>() : undefined;
                 for (let p = 0; p < next.size * FIELDS; p += FIELDS) {
                     const a = next.values, node = a[p], origin = a[p + 1];
-                    if (a[p + 2] || ((a[p + 8] || (a[p + 6] && config.requireAsciiLetter)) && !a[p + 7])) continue;
+                    const folded = a[p + 7] >> 1;
+                    if (a[p + 2] || ((folded || (a[p + 6] && config.requireAsciiLetter)) && !(a[p + 7] & 1))) continue;
                     for (const entry of nodes[node].entries) {
                         meter.tick();
-                        if ((a[p + 3] || a[p + 5] || a[p + 6] || a[p + 8]) && !eligible[entry.order]) continue;
+                        if ((a[p + 3] || a[p + 5] || a[p + 6] || folded) && !eligible[entry.order]) continue;
                         if (unique?.[entry.order]) continue;
                         const start = value.starts[origin], end = value.ends[to - 1];
                         if (accept) {
@@ -296,7 +301,7 @@ export function compileEvasion(config: CompiledOptions, entries: readonly Entry[
                         if (literal) {
                             // Equal spans reached by several paths report the fewest transforms.
                             const trace: Trace = { edits: 0, gaps: a[p + 3], repeats: a[p + 5], maps: a[p + 6] };
-                            if (config.maxFolds) trace.folds = a[p + 8];
+                            if (config.maxFolds) trace.folds = folded;
                             let origins = literal.get(entry.order);
                             if (!origins) literal.set(entry.order, origins = new Map());
                             const old = origins.get(start)?.trace;
