@@ -148,7 +148,7 @@ export function compileFuzzy(config: FuzzyConfig, entries: readonly Entry[], nor
                 if (!origins) matches.set(entry.order, origins = new Map());
                 if (defer) {
                     // Equal spans reached by several paths report the most literal one.
-                    const trace: Trace & { folds?: number } = { edits: key && text ? editCost(key, text, config) : 0, model: config.model, gaps, repeats, maps };
+                    const trace: Trace = { edits: key && text ? editCost(key, text, config) : 0, model: config.model, gaps, repeats, maps };
                     if (plan?.maxFolds) trace.folds = folds;
                     const old = origins.get(start);
                     if (!old || moreLiteral(trace, old.trace!))

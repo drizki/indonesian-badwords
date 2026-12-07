@@ -295,7 +295,7 @@ export function compileEvasion(config: CompiledOptions, entries: readonly Entry[
                         }
                         if (literal) {
                             // Equal spans reached by several paths report the fewest transforms.
-                            const trace: Trace & { folds?: number } = { edits: 0, gaps: a[p + 3], repeats: a[p + 5], maps: a[p + 6] };
+                            const trace: Trace = { edits: 0, gaps: a[p + 3], repeats: a[p + 5], maps: a[p + 6] };
                             if (config.maxFolds) trace.folds = a[p + 8];
                             let origins = literal.get(entry.order);
                             if (!origins) literal.set(entry.order, origins = new Map());
