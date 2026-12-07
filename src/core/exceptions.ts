@@ -1,12 +1,17 @@
 import type { CheckOptions, IgnoreRange } from '../index.ts';
 import { Matcher } from './matcher.ts';
+import { defaultAllowPhrases } from '../dictionary/guards.ts';
 import { normalizeLiteral, sourceBoundaryChecker, trimDictionaryWord, type Normalization } from '../text/normalize.ts';
 
+const ASCII = /^[\x00-\x7f]*$/;
+/** ASCII plus the bare pictographs that normalize to themselves: letters keep their source positions around them. */
+const PLAIN = /^[\x00-\x7f\u{1f300}-\u{1f3fa}\u{1f400}-\u{1f64f}]*$/u;
 export type MatchAcceptance = (start: number, end: number) => boolean;
 
 /** Literal allow phrases have their own immutable, dictionary-independent matcher. */
 export class AllowedPhrases {
     readonly #matcher: Matcher;
+    readonly #keys: string;
     readonly #normalization: Normalization;
 
     constructor(phrases: readonly string[], normalization: Normalization) {
@@ -18,8 +23,12 @@ export class AllowedPhrases {
             keys.add(key);
         }
         this.#normalization = normalization;
+        this.#keys = [...keys].join('\0');
         this.#matcher = new Matcher([...keys].map((key, order) => ({ key, word: key, order })));
     }
+
+    /** False only when a source span of plain text (ASCII and bare pictographs) cannot lie inside any phrase, so the whole-text containment scan can be skipped. */
+    covers(span: string): boolean { return this.#keys.includes(this.#normalization === 'standard' ? span.toLowerCase() : span); }
 
     containment(text: string): MatchAcceptance {
         const spans: IgnoreRange[] = [];
@@ -40,6 +49,11 @@ export class AllowedPhrases {
             return low > 0 && spans[low - 1].end >= end;
         };
     }
+}
+
+/** The built-in guards: the default dictionary's literal phrases. */
+export function guardPhrases(normalization: Normalization): AllowedPhrases {
+    return new AllowedPhrases(defaultAllowPhrases, normalization);
 }
 
 export function compileAllowedPhrases(phrases: readonly string[] | undefined,
@@ -96,6 +110,7 @@ export function matchAcceptance(text: string, options: CheckOptions | undefined,
     const ranges = ignoredRanges(text, options);
     if (!ranges && !allowed) return;
     let contained: MatchAcceptance | undefined;
+    let plain: boolean | undefined;
     return (start, end) => {
         if (ranges) {
             let low = 0;
@@ -107,7 +122,7 @@ export function matchAcceptance(text: string, options: CheckOptions | undefined,
             }
             if (low < ranges.length && ranges[low].index < end) return false;
         }
-        if (allowed) {
+        if (allowed && (!(plain ??= ASCII.test(text) || PLAIN.test(text)) || allowed.covers(text.slice(start, end)))) {
             contained ??= allowed.containment(text);
             if (contained(start, end)) return false;
         }

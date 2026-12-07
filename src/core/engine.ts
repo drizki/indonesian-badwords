@@ -3,7 +3,7 @@ import { Matcher, type CensorSpan, type Match } from './matcher.ts';
 import { occurrencesWithin, type MatchVia, type ProvenanceSettings } from './provenance.ts';
 import type { FuzzyCompiler } from '../fuzzy/types.ts';
 import type { EvasionCompiler, EvasionRuntime } from '../evasion/types.ts';
-import { compileAllowedPhrases, matchAcceptance, type AllowedPhrases, type MatchAcceptance } from './exceptions.ts';
+import { compileAllowedPhrases, guardPhrases, matchAcceptance, type AllowedPhrases, type MatchAcceptance } from './exceptions.ts';
 import { canonicalSearchView, foldCandidateText, isSimpleUnicodeAtom, normalize, normalizeKey, trimDictionaryWord,
     type Normalization, type NormalizedText } from '../text/normalize.ts';
 import { bangCandidates, prepareNativePatterns, potentialPattern, type NativePatterns } from './pattern.ts';
@@ -88,7 +88,9 @@ export class Engine {
     readonly #onMaxMatches: MaxMatchesMode;
     #stale = false;
     #budget: DictionaryBudget | undefined;
-    readonly #allowed: AllowedPhrases | undefined;
+    #allowed: AllowedPhrases | undefined;
+    /** Built-in guards, compiled at the first call that needs them. */
+    #guarded = false;
     #matcher: Matcher | undefined;
     #maxKeyLength = 0;
     #maxWordLength = 0;
@@ -114,6 +116,7 @@ export class Engine {
         this.#maxMatches = maxMatches;
         this.#allowed = compileAllowedPhrases(options.allowPhrases, normalization);
         if (options.dictionary === undefined || options.dictionary === defaultDictionary) {
+            this.#guarded = options.allowPhrases === undefined;
             // The bundled, frozen lexicon is already canonical. Copy its values
             // without allocating normalization maps for every term at import.
             this.#preset = true;
@@ -132,7 +135,10 @@ export class Engine {
     /** A snapshot; mutating it does not change the checker. */
     get dict(): string[] { return [...this.#dictionary]; }
     /** The compiled allow phrases; the default lane owns them for every lane. */
-    get allowed(): AllowedPhrases | undefined { return this.#allowed; }
+    get allowed(): AllowedPhrases | undefined {
+        if (this.#guarded) { this.#allowed = guardPhrases(this.#normalization); this.#guarded = false; }
+        return this.#allowed;
+    }
     /** Invalidates in-flight censor callbacks after the owning facade restructured its lanes. */
     bump(): void { this.#version++; }
 
@@ -380,9 +386,10 @@ export class Engine {
 
     #acceptance(text: string, options?: CheckOptions): MatchAcceptance | undefined {
         this.prepare(text);
-        if (options === undefined && !this.#allowed) return;
+        const allowed = this.allowed;
+        if (options === undefined && !allowed) return;
         validateText(text);
-        return matchAcceptance(text, options, this.#allowed);
+        return matchAcceptance(text, options, allowed);
     }
 
     /** Visits every occurrence; `window` receives the scanner's ordering hints. */
@@ -494,7 +501,7 @@ export class Engine {
     }
     /** flag() with the call's acceptance already prepared. */
     test(text: string, accept?: MatchAcceptance): boolean {
-        if (accept || this.#evasion) {
+        if (this.#evasion) {
             let found = false;
             this.scan(text, () => { found = true; return false; }, false, false, accept);
             return found;
@@ -507,10 +514,16 @@ export class Engine {
         if (native === CLEAN) return false;
         if (native instanceof UnicodeView) {
             let found = false;
-            native.scan(() => { found = true; return false; });
+            native.scan(() => { found = true; return false; }, accept);
             return found;
         }
         if (native) {
+            if (accept) {
+                const pattern = native.censorPattern ?? this.#pattern(native);
+                pattern.lastIndex = 0;
+                for (let hit = pattern.exec(text); hit; hit = pattern.exec(text)) if (accept(hit.index, hit.index + hit[0].length)) { pattern.lastIndex = 0; return true; }
+                return false;
+            }
             if (warm) {
                 return (native.censorPattern ?? this.#pattern(native)).test(text);
             }
@@ -523,7 +536,7 @@ export class Engine {
             return false;
         }
         let found = false;
-        this.scan(text, () => { found = true; return false; }, false, true);
+        this.scan(text, () => { found = true; return false; }, false, !accept, accept);
         return found;
     }
     locate(text: string, accept?: MatchAcceptance, mode?: MaxMatchesMode): FindResult {
@@ -602,7 +615,16 @@ export class Engine {
             pattern.lastIndex = 0;
             for (let found = pattern.exec(text); found; found = pattern.exec(text)) spans.push({ start: found.index, end: found.index + found[0].length });
         } else if (native) native.scan((match) => { mergeSpan(spans, match); });
-        else this.scan(text, (match) => { mergeSpan(spans, match); }, true, !accept, accept, false, advanced);
+        else if (accept && !advanced && !this.#longWord(text)) {
+            // The native censor pattern with the call's exceptions applied to each occurrence.
+            const found = this.#nativeFor(text, true);
+            if (found === CLEAN) return spans;
+            if (found && !(found instanceof UnicodeView)) {
+                const pattern = found.censorPattern ?? this.#pattern(found);
+                pattern.lastIndex = 0;
+                for (let hit = pattern.exec(text); hit; hit = pattern.exec(text)) if (accept(hit.index, hit.index + hit[0].length)) spans.push({ start: hit.index, end: hit.index + hit[0].length });
+            } else this.scan(text, (match) => { mergeSpan(spans, match); }, true, false, accept);
+        } else this.scan(text, (match) => { mergeSpan(spans, match); }, true, !accept, accept, false, advanced);
         return spans;
     }
 

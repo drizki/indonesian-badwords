@@ -7,6 +7,7 @@ declare const __BADWORDS_PRESET_PATTERNS__: NativePatterns | undefined;
 const presetPatterns = typeof __BADWORDS_PRESET_PATTERNS__ === 'undefined' ? undefined : __BADWORDS_PRESET_PATTERNS__;
 
 export { dictionary, contextualDictionary, expandedDictionary } from './dictionary/presets.ts';
+export { defaultAllowPhrases } from './dictionary/guards.ts';
 export type { DictionaryWord, ContextualDictionaryWord, ExpandedDictionaryWord } from './dictionary/presets.ts';
 export type { Normalization } from './text/normalize.ts';
 export type { FuzzyPolicy } from './fuzzy/types.ts';

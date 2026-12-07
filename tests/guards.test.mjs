@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { Badwords, dictionary, contextualDictionary, expandedDictionary } from '../dist/esm/index.js';
+import { Badwords, dictionary, contextualDictionary, expandedDictionary, defaultAllowPhrases } from '../dist/esm/index.js';
 import { catalog } from '../dist/esm/catalog.js';
 import { metadata, reviewedDictionary, reviewedExpandedDictionary } from '../dist/esm/metadata.js';
-import { defaultAllowPhrases } from '../dist/cjs/dictionary/guards.js';
 import { loadCatalog, validateCatalog } from '../scripts/catalog-data.mjs';
 
 // The maintainer's native-speaker review of 2026-10-29, as listed in #56.
@@ -126,8 +125,10 @@ test('defaultAllowPhrases is the frozen, sorted, deduplicated union of the catal
     assert.equal(new Set(defaultAllowPhrases).size, defaultAllowPhrases.length);
     assert.ok(defaultAllowPhrases.length > 0);
     for (const phrase of defaultAllowPhrases) assert.ok(variants.some(variant => variant.guards.includes(phrase) && whole(phrase, variant.surface)), phrase);
-    // Guards are data only for now: nothing wires them into the checker yet.
-    assert.equal(new Badwords().flag('latihan tai chi'), true);
+    // Wired into the default checker (tests/guards-wiring.test.mjs): inside a phrase the surface is not flagged, outside it still is.
+    for (const phrase of defaultAllowPhrases) assert.equal(new Badwords().flag(phrase), false, phrase);
+    assert.equal(new Badwords().flag('latihan tai chi'), false);
+    assert.equal(new Badwords().flag('latihan tai chi, dasar tai'), true);
 });
 
 test('guarded surfaces are in the default or contextual list', () => {

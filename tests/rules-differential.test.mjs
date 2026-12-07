@@ -16,12 +16,12 @@ import { pathToFileURL } from 'node:url';
 // only for the cases declared in `allowedDifferences`: a package that changes the default list adds its own entries
 // there ({ configName: { cases: [indexes], reason } }) and nothing else.
 const removedFromDefault = ['bodo', 'kemplu', 'gebleh', 'tolir', 'tiembokne'];
-const reason = 'the default list no longer holds bodo, kemplu, gebleh, tolir and tiembokne (2026-10-29 review, #56); the "default-list differences" tests prove nothing else changed';
+const reason = 'the default list no longer holds bodo, kemplu, gebleh, tolir and tiembokne, and the built-in guard phrases exempt occurrences inside tai chi, e. coli and the other defaultAllowPhrases (2026-10-29 review, #56); the "default-list differences" tests prove nothing else changed and that every guard-only difference has a guard phrase in its input';
 const allowedDifferences = {
-    default: { cases: [37, 143, 144, 145, 159], reason },
-    defaultSubstring: { cases: [0, 3, 6, 49, 55, 62, 63, 73, 75, 76, 81, 88, 93, 98, 130, 135, 137, 141, 143, 150, 157], reason },
-    defaultEvasion: { cases: [13, 14, 23, 101, 104, 119, 133, 149, 155, 157, 158], reason },
-    defaultFuzzy: { cases: [30, 61, 72, 88, 151, 158], reason }
+    default: { cases: [1, 21, 31, 37, 45, 57, 66, 71, 82, 104, 115, 143, 144, 145, 159], reason },
+    defaultSubstring: { cases: [0, 3, 6, 49, 55, 62, 63, 73, 75, 76, 77, 81, 88, 93, 94, 98, 115, 130, 135, 137, 141, 143, 145, 149, 150, 157], reason },
+    defaultEvasion: { cases: [13, 14, 23, 34, 62, 64, 69, 73, 75, 101, 104, 117, 119, 122, 124, 133, 149, 153, 155, 157, 158], reason },
+    defaultFuzzy: { cases: [30, 41, 52, 61, 72, 84, 85, 88, 119, 146, 150, 151, 158], reason }
 };
 
 const load = async (directory) => {
@@ -148,8 +148,17 @@ function observeAll(module) {
     return detail;
 }
 const result = observeAll(current);
-// Reference for the allowed differences: the same configuration over the 2.7.0 default list minus the removed words.
+// Reference for the allowed differences: the same configuration over the 2.7.0 default list minus the removed words, with the built-in guards.
 const reference = (() => {
+    const detail = {};
+    for (const [name, config] of Object.entries(configs(current))) if (config.defaultList) {
+        const checker = new current.Badwords({ ...config.options, dictionary: frozenDefault.filter((word) => !removedFromDefault.includes(word)), allowPhrases: current.defaultAllowPhrases });
+        detail[name] = sample(name).map(({ input, range }) => observations(current, checker, input, range));
+    }
+    return detail;
+})();
+// The same without guards: a difference from this reference exists only where the input holds a guard phrase.
+const unguarded = (() => {
     const detail = {};
     for (const [name, config] of Object.entries(configs(current))) if (config.defaultList) {
         const checker = new current.Badwords({ ...config.options, dictionary: frozenDefault.filter((word) => !removedFromDefault.includes(word)) });
@@ -183,6 +192,8 @@ if (writing) {
             assert.ok(removedFromDefault.every((word) => frozenDefault.includes(word) && !current.dictionary.includes(word)));
             assert.deepEqual(frozenDefault.filter((word) => !current.dictionary.includes(word)).sort(), [...removedFromDefault].sort());
             for (const [at, observed] of result[name].entries()) assert.deepEqual(observed, reference[name][at], `${name} #${at} ${JSON.stringify(cases[at].input)}`);
+            const holdsPhrase = (input) => { const text = input.normalize('NFKC').toLowerCase().replace(/[\u00ad\u200b-\u200d\ufeff]/g, ''); return current.defaultAllowPhrases.some((phrase) => text.includes(phrase)); };
+            for (const [at, observed] of result[name].entries()) if (JSON.stringify(observed) !== JSON.stringify(unguarded[name][at])) assert.ok(holdsPhrase(cases[at].input), `${name} #${at} differs without a guard phrase in ${JSON.stringify(cases[at].input)}`);
             // Every case that differs from 2.7.0 must be listed, and every listed case must really differ.
             const differing = digests[name].flatMap((value, at) => (value === expected[name][at] ? [] : [at]));
             assert.deepEqual(differing, allowedDifferences[name]?.cases ?? []);

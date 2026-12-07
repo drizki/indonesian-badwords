@@ -118,7 +118,9 @@ export interface BadwordsOptions {
     /** Explicit bounded edits from the optional /fuzzy module. */
     fuzzy?: FuzzyPolicy;
     dictionary?: readonly DictionaryInput[];
-    /** Literal whole-word phrases exempt only occurrences fully contained inside them. */
+    /**
+     * Literal whole-word phrases exempt only occurrences fully contained inside them. Left undefined, the default list (omitted or the exported `dictionary`) uses the built-in `defaultAllowPhrases`; `[]` turns them off; a custom or copied dictionary gets none.
+     */
     allowPhrases?: readonly string[];
     /** Defaults to whole-word matching. */
     mode?: MatchMode;
