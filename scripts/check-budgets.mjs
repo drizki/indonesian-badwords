@@ -20,7 +20,7 @@ const measureOnly = process.argv.includes('--measure');
 const strip = (list) => list.map(({ via, ...rest }) => rest);
 const checker = (policy = {}) => createChecker(join(root, 'dist/cjs'), policy);
 function run(entry) {
-    const instance = checker(entry.policy);
+    const instance = entry.preset ? require('../dist/cjs/presets.js').createChecker(entry.preset) : checker(entry.policy);
     switch (entry.op) {
         case 'flag': case 'censor': case 'badwords': case 'find': return instance[entry.op](entry.input);
         case 'analyze': { const { locations, ...rest } = instance.analyze(entry.input); return { ...rest, locations }; }
@@ -51,7 +51,7 @@ const importSpecifier = (entry) => `export * from ${JSON.stringify(fileURLToPath
 const sizes = [];
 for (const entry of budgets.sizes) {
     const contents = entry.entries.map((file) => importSpecifier({ file })).join('\n');
-    const { minifiedBytes, gzipBytes } = await bundleSize(contents, root);
+    const { minifiedBytes, gzipBytes } = await bundleSize(contents, root, entry.external);
     sizes.push({ id: entry.id, minified: minifiedBytes, gzip: gzipBytes, entry });
 }
 if (measureOnly) {
