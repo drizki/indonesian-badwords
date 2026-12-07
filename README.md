@@ -131,10 +131,11 @@ import { createChecker } from 'indonesian-badwords/presets';
 const checker = createChecker('reviewed');
 checker.flag('latihan tai chi'); // => false
 checker.addWords('sompret');
-checker.addWords({ word: 'tai', mode: 'substring' }); // one word with its own rule
+checker.addWords({ word: 'kontol', mode: 'substring' }); // one word with its own rule
 checker.removeWords('goblok');
 checker.flag('dasar sompret'); // => true
-checker.flag('Pantai'); // => true
+checker.flag('kontolnya'); // => true
+checker.flag('Pantai'); // => false (whole words stay whole)
 checker.flag('dasar goblok'); // => false
 ```
 

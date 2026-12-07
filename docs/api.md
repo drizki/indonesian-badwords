@@ -83,8 +83,9 @@ matching options for one word. A field left out inherits the checker option.
 import { Badwords } from 'indonesian-badwords';
 
 const checker = new Badwords();
-checker.addWords({ word: 'tai', mode: 'substring' }); // replaces the default rule of 'tai'
-checker.flag('Pantai'); // => true
+checker.addWords({ word: 'kontol', mode: 'substring' }); // replaces the default rule of 'kontol'
+checker.flag('kontolnya'); // => true
+checker.flag('Pantai'); // => false: 'tai' keeps whole-word matching
 ```
 
 Words that share a rule share one matcher (a "lane"); a checker without any

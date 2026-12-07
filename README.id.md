@@ -131,14 +131,15 @@ import { createChecker } from 'indonesian-badwords/presets';
 const checker = createChecker('reviewed');
 checker.flag('latihan tai chi'); // => false
 checker.addWords('sompret');
-checker.addWords({ word: 'tai', mode: 'substring' }); // one word with its own rule
+checker.addWords({ word: 'kontol', mode: 'substring' }); // one word with its own rule
 checker.removeWords('goblok');
 checker.flag('dasar sompret'); // => true
-checker.flag('Pantai'); // => true
+checker.flag('kontolnya'); // => true
+checker.flag('Pantai'); // => false (whole words stay whole)
 checker.flag('dasar goblok'); // => false
 ```
 
-`reviewed` adalah titik awal yang disarankan: daftar inti yang sudah ditinjau ditambah penjaga bawaan. Preset lain menambahkan pemisah dan salah ketik, atau perlu disaring dengan `classify()`; masing-masing punya imbalan false positive sendiri. [Panduan preset](https://github.com/drizki/indonesian-badwords/blob/main/docs/guides/presets.md)
+`reviewed` adalah titik awal yang disarankan: daftar inti yang sudah ditinjau ditambah penjaga bawaan. Preset lain menambahkan pemisah dan salah ketik, atau perlu disaring dengan `classify()`; masing-masing punya kompromi false positive sendiri. [Panduan preset](https://github.com/drizki/indonesian-badwords/blob/main/docs/guides/presets.md)
 
 ### Pilih kosakata Anda
 
