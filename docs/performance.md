@@ -45,6 +45,30 @@ Measure the imports and configuration your application actually uses. The
 checked size budgets for each entrypoint are in
 [`benchmarks/budgets.json`](../benchmarks/budgets.json).
 
+### Presets
+
+`indonesian-badwords/presets` is 6,047 B minified (2,465 B gzip) on its own; it
+requires the root, evasion, fuzzy and metadata modules, which a bundler
+shares with your own imports. Presets plus those modules measure 164,458 B
+minified (36,223 B gzip), of which the metadata module is the largest part. It
+is a separate entrypoint: the root import does not include it, and a browser
+bundle of only `flag` from the root contains none of it (checked by
+`npm run test:package`).
+
+Construction, first query, clean query and heap are workloads of
+`scripts/benchmark.mjs` (`presets-<name>-clean-280-flag`, `-clean-4000-flag`,
+`-matched-middle-280-censor`, the `cold-presets` scenario and one `memory-presets-<name>` scenario per
+preset). On the maintainer workstation (Node.js 26): `createChecker` takes 0.7
+to 0.8 ms for `conservative`, `reviewed` and `expanded`, about 10 ms for `chat` and 13
+to 14 ms for `child-safe` and `strict`; a clean 280-character `flag()` takes
+0.6 µs, 4 µs, and 0.7 to 0.8 ms; first queries take 1.4 to 2.5 ms, 2.7 ms and 7 ms.
+The fuzzy presets cost most because OSA matching runs over the composed
+evasion paths of a 265-word dictionary; giving words shorter than seven letters
+the per-entry rule `fuzzy: false` makes it 2.4 times faster than a `minLength`
+alone. Importing the subpath takes about 6 ms in a fresh process, mostly loading the metadata
+module. The resolved lists are computed once and cached; every `createChecker` call
+pays the construction time again, so build a checker once and reuse it.
+
 ## Run the benchmarks
 
 From a repository checkout with Node.js 22 or newer:

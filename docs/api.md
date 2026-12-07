@@ -177,6 +177,35 @@ Entries are trimmed, normalized using the configured settings, and deduplicated.
 Blank entries are ignored. Invalid types throw `TypeError` before any mutation.
 `addWords` and `removeWords` are also named exports that change the shared default.
 
+## Presets
+
+`indonesian-badwords/presets` returns named, documented policies; the
+[presets guide](guides/presets.md) has the settings of each.
+
+| Export | Description |
+| --- | --- |
+| `createChecker(name, options?)` | A new isolated `Badwords` for `'conservative'`, `'reviewed'`, `'expanded'`, `'chat'`, `'child-safe'` or `'strict'`. `options` accepts only `maxMatches` and `onMaxMatches`. An unknown name or option throws a `TypeError`. |
+| `presetNames` | The frozen list of names, in the order above. |
+| `describePreset(name)` | The frozen settings of a preset: dictionary selection, normalization, `evasion` and `fuzzy` settings or `null`, `allowPhrases`, budgets, `classifyGate`, the frozen `entries` and ready-to-spread `options`. The same object on every call. |
+| `commonFalsePositives` | The frozen guard-phrase array of the default checker (the same array, not a copy). |
+| `PresetName`, `PresetDescription`, `PresetCheckerOptions` | Types. A name that is not a `PresetName` is a type error. |
+
+```ts
+import { createChecker, describePreset } from 'indonesian-badwords/presets';
+
+const checker = createChecker('chat', { maxMatches: 50, onMaxMatches: 'truncate' });
+checker.censor('dasar g-o-b-l-o-k'); // => 'dasar ***'
+checker.addWords('sompret'); // this checker only
+describePreset('chat').dictionary.words; // => 265
+```
+
+Every call builds a new checker from fresh options; the resolved entry lists are
+computed once per process, frozen, and shared, so one checker's `addWords()` never
+changes another checker, the root default instance or a later call. Tune a
+returned checker with `addWords` and `removeWords`, or build your own from
+`describePreset(name).options`. A preset changes only in a minor release (see
+[policy evolution](guides/presets.md#semver-and-policy-evolution)).
+
 ## Classifying matches
 
 `classify(input)` is exported from the optional `indonesian-badwords/metadata`
