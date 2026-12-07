@@ -10,7 +10,7 @@ type Fail = (limit: FuzzyLimit, maximum: number, used: number) => never;
 const ascii = (code: number) => (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
 interface Projection {
     origin: number; text: string; length: number; last: number; repeatRun: number; repeats: number;
-    gap: number; gaps: number; maps: number; ascii: boolean; cuts: string; front?: Int32Array;
+    gap: number; gaps: number; maps: number; folds: number; ascii: boolean; cuts: string; front?: Int32Array;
 }
 interface Cluster { start: number; end: number; entries: Set<Entry> }
 function contribute(spans: Cluster[], start: number, end: number, entries: Set<Entry>): void {
@@ -93,7 +93,8 @@ export function compileFuzzy(config: FuzzyConfig, entries: readonly Entry[], nor
     const gate = plan && plan.prefilter !== false ? [
         plan.gaps.size ? new RegExp(`[\\p{L}\\p{N}\\p{M}][${escape(plan.gaps)}]+[\\p{L}\\p{N}\\p{M}]`, 'u') : undefined,
         plan.extra ? /([A-Za-z])\1/ : undefined,
-        plan.mappings.size ? new RegExp(`[${escape(plan.mappings.keys())}]`, 'u') : undefined
+        plan.mappings.size ? new RegExp(`[${escape(plan.mappings.keys())}]`, 'u') : undefined,
+        plan.leet.size ? new RegExp(`[${escape(plan.leet.keys())}]`, 'u') : undefined
     ].filter((pattern): pattern is RegExp => Boolean(pattern)) : undefined;
     // Edit distance to some key prefix, bounded by T, is necessary for any extension of a projection
     // to match. An OSA swap costs two Levenshtein edits. Astral keys keep exhaustive projection.
@@ -138,7 +139,7 @@ export function compileFuzzy(config: FuzzyConfig, entries: readonly Entry[], nor
             const matches = new Map<number, Map<number, Match>>(); let stopped = false;
             const defer = detail && selection === 'all';
             const add = (entry: Entry, origin: number, key?: readonly number[], text?: readonly number[],
-                gaps = 0, repeats = 0, maps = 0): void => {
+                gaps = 0, repeats = 0, maps = 0, folds = 0): void => {
                 work.tick();
                 if (unique?.[entry.order] || !acceptsStart(value, origin, wholeWords)) return;
                 const start = value.starts[origin], end = value.ends[to - 1];
@@ -147,7 +148,8 @@ export function compileFuzzy(config: FuzzyConfig, entries: readonly Entry[], nor
                 if (!origins) matches.set(entry.order, origins = new Map());
                 if (defer) {
                     // Equal spans reached by several paths report the most literal one.
-                    const trace: Trace = { edits: key && text ? editCost(key, text, config) : 0, model: config.model, gaps, repeats, maps };
+                    const trace: Trace & { folds?: number } = { edits: key && text ? editCost(key, text, config) : 0, model: config.model, gaps, repeats, maps };
+                    if (plan?.maxFolds) trace.folds = folds;
                     const old = origins.get(start);
                     if (!old || moreLiteral(trace, old.trace!))
                         origins.set(start, { word: entry.word, order: entry.order, start, end, from: origin, to, trace });
@@ -191,7 +193,7 @@ export function compileFuzzy(config: FuzzyConfig, entries: readonly Entry[], nor
                 const store = (state: Projection) => {
                     work.tick(state.text.length + 1);
                     if (state.length > maximum) return;
-                    const key = `${state.cuts}|${state.origin}|${state.repeatRun}|${state.repeats}|${state.gap}|${state.gaps}|${state.maps}|${+state.ascii}|${state.text}`;
+                    const key = `${state.cuts}|${state.origin}|${state.repeatRun}|${state.repeats}|${state.gap}|${state.gaps}|${state.maps}|${state.folds}|${+state.ascii}|${state.text}`;
                     if (next.has(key)) return;
                     bounded('states', config.maxStates, plan.maxStates, next.size + 1);
                     cells += state.text.length + state.cuts.length + 9; work.cells(index.workspaceCells + activeCells + cells); next.set(key, state);
@@ -205,9 +207,9 @@ export function compileFuzzy(config: FuzzyConfig, entries: readonly Entry[], nor
                         return;
                     }
                     if (!lexical) return;
-                    const consume = (symbol: number, mapped: boolean) => {
-                        work.tick(); const maps = state.maps + Number(mapped), hasAscii = state.ascii || (!mapped && ascii(code));
-                        const base = { ...state, gap: 0, maps, ascii: hasAscii }, text = state.text + String.fromCodePoint(symbol);
+                    const consume = (symbol: number, mapped: boolean, fold = false) => {
+                        work.tick(); const maps = state.maps + Number(mapped), folds = state.folds + Number(fold), hasAscii = state.ascii || (!mapped && !fold && ascii(code));
+                        const base = { ...state, gap: 0, maps, folds, ascii: hasAscii }, text = state.text + String.fromCodePoint(symbol);
                         let front = state.front;
                         if (front) {
                             let known = fronts.get(text);
@@ -221,23 +223,25 @@ export function compileFuzzy(config: FuzzyConfig, entries: readonly Entry[], nor
                     consume(code, false);
                     const mapped = plan.mappings.get(code);
                     if (mapped !== undefined && state.maps < plan.maxConfusables) consume(mapped, true);
+                    const letter = plan.leet.get(code);
+                    if (letter !== undefined && state.folds < plan.maxFolds) consume(letter, false, true);
                 };
-                if (lexical && acceptsStart(value, from, wholeWords)) advance({ origin: from, text: '', length: 0, last: -1, repeatRun: 0, repeats: 0, gap: 0, gaps: 0, maps: 0, ascii: false, cuts: '', front: start });
+                if (lexical && acceptsStart(value, from, wholeWords)) advance({ origin: from, text: '', length: 0, last: -1, repeatRun: 0, repeats: 0, gap: 0, gaps: 0, maps: 0, folds: 0, ascii: false, cuts: '', front: start });
                 for (const state of active) advance(state);
                 active = [...next.values()]; activeCells = cells;
                 if (endOK) {
                     const queried = new Set<string>();
                     for (const state of active) {
-                        if (state.gap || !(state.gaps || state.repeats || state.maps) || (state.maps && plan.requireAsciiLetter && !state.ascii)) continue;
+                        if (state.gap || !(state.gaps || state.repeats || state.maps || state.folds) || ((state.folds || (state.maps && plan.requireAsciiLetter)) && !state.ascii)) continue;
                         const key = `${state.origin}|${state.cuts}|${state.text}`;
                         if (queried.has(key)) continue; queried.add(key);
-                        for (const entry of evasionWords.get(state.text) ?? []) { add(entry, state.origin, undefined, undefined, state.gaps, state.repeats, state.maps); if (stopped) return []; }
+                        for (const entry of evasionWords.get(state.text) ?? []) { add(entry, state.origin, undefined, undefined, state.gaps, state.repeats, state.maps, state.folds); if (stopped) return []; }
                         const units = Array.from(state.text, character => character.codePointAt(0)!);
                         // An insertion edit must not absorb a neighbouring word delimited by a separator.
                         const cuts = state.cuts ? state.cuts.slice(1).split(',').map(Number).filter(cut => cut < units.length) : [];
                         index.query(units, work, group => {
                             if (cuts.length && !anchored(group.units, units, cuts[0], cuts[cuts.length - 1], config, work)) return;
-                            for (const entry of group.entries) { add(entry, state.origin, group.units, units, state.gaps, state.repeats, state.maps); if (stopped) return false; }
+                            for (const entry of group.entries) { add(entry, state.origin, group.units, units, state.gaps, state.repeats, state.maps, state.folds); if (stopped) return false; }
                         }, true);
                         if (stopped) return [];
                     }

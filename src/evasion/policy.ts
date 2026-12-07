@@ -35,6 +35,12 @@ export interface EvasionOptions {
         /** Require one unmapped canonical ASCII input letter. Defaults to true. */
         readonly requireAsciiLetter?: boolean;
     };
+    readonly leetspeak?: {
+        /** Maximum folded digits or symbols in the entire occurrence, including those between separators. */
+        readonly maxTotal: number;
+        /** `[symbol, asciiLetter]` tuples replacing the defaults: digits plus `@ $ (`. Add `!` or `|` here. */
+        readonly mappings?: readonly (readonly [string, string])[];
+    };
     readonly limits?: {
         /** Original UTF-16 length. Defaults to 1,000,000. */
         readonly maxInputLength?: number;
@@ -55,6 +61,8 @@ export const latinLookalikes: readonly (readonly [string, string])[] = Object.fr
     ['х', 'x'], ['і', 'i'], ['ј', 'j'], ['ѕ', 's'], ['ο', 'o'], ['ρ', 'p']
 ].map(pair => Object.freeze(pair as [string, string])));
 
+const LEETSPEAK: readonly (readonly [string, string])[] = Object.freeze(
+    ['4a', '@a', '8b', '(c', '3e', '6g', '9g', '1i', '0o', '5s', '$s', '7t', '2z'].map(pair => Object.freeze([pair[0], pair[1]] as [string, string])));
 const UINT32 = 0xffff_ffff;
 function object(value: unknown, keys: readonly string[], name: string): Record<string, unknown> {
     if (!value || typeof value !== 'object' || Array.isArray(value)
@@ -77,11 +85,12 @@ function scalar(value: unknown): value is string {
 
 /** Compile explicit bounded transformations; omitted transformation families are disabled. */
 export function boundedEvasion(options: EvasionOptions): EvasionPolicy {
-    const input = object(options, ['minLength', 'maxLength', 'separators', 'repetitions', 'confusables', 'limits'], 'evasion');
+    const input = object(options, ['minLength', 'maxLength', 'separators', 'repetitions', 'confusables', 'leetspeak', 'limits'], 'evasion');
     const minLength = integer(input.minLength === undefined ? 4 : input.minLength, 'minLength', 1);
     const maxLength = integer(input.maxLength === undefined ? 64 : input.maxLength, 'maxLength', minLength);
     let separators: string[] = [], maxGap = 0, maxGaps = 0, extra = 0, maxRepeats = 0;
     let mappings: Array<readonly [string, string]> = [], maxConfusables = 0, requireAsciiLetter = true;
+    let leet: ReadonlyArray<readonly [string, string]> = [], maxFolds = 0;
     if (input.separators !== undefined) {
         const item = object(input.separators, ['characters', 'maxGap', 'maxTotal'], 'separators');
         if (!Array.isArray(item.characters) || !item.characters.length) throw new TypeError('characters must be a nonempty array');
@@ -115,12 +124,29 @@ export function boundedEvasion(options: EvasionOptions): EvasionPolicy {
             throw new TypeError('requireAsciiLetter must be a boolean');
         requireAsciiLetter = item.requireAsciiLetter === undefined ? true : item.requireAsciiLetter;
     }
-    if (!maxGap && !extra && !maxConfusables) throw new TypeError('Select at least one bounded transformation');
+    if (input.leetspeak !== undefined) {
+        const item = object(input.leetspeak, ['maxTotal', 'mappings'], 'leetspeak');
+        maxFolds = integer(item.maxTotal, 'leetspeak.maxTotal', 1);
+        if (item.mappings === undefined) leet = LEETSPEAK;
+        else {
+            if (!Array.isArray(item.mappings) || !item.mappings.length) throw new TypeError('leetspeak mappings must be a nonempty tuple array');
+            const list: Array<readonly [string, string]> = [];
+            for (const candidate of item.mappings) {
+                if (!Array.isArray(candidate) || candidate.length !== 2) throw new TypeError('each leetspeak mapping must be a tuple');
+                const [source, target] = candidate;
+                if (!scalar(source) || !/^[\p{N}\p{S}\p{P}]$/u.test(source) || typeof target !== 'string' || !/^[a-z]$/i.test(target))
+                    throw new TypeError('each leetspeak mapping must contain one digit or symbol and one ASCII Latin target letter');
+                list.push(Object.freeze([source, target]));
+            }
+            leet = Object.freeze(list);
+        }
+    }
+    if (!maxGap && !extra && !maxConfusables && !maxFolds) throw new TypeError('Select at least one bounded transformation');
     const limits = input.limits === undefined ? {} : object(input.limits,
         ['maxInputLength', 'maxStates', 'maxSteps', 'maxCompileStates', 'maxDictionaryLength'], 'limits');
     const config: CompiledOptions = Object.freeze({ minLength, maxLength,
         separators: Object.freeze(separators), mappings: Object.freeze(mappings), maxGap, maxGaps,
-        extra, maxRepeats, maxConfusables, requireAsciiLetter,
+        extra, maxRepeats, maxConfusables, requireAsciiLetter, leet, maxFolds,
         maxInputLength: integer(limits.maxInputLength === undefined ? 1_000_000 : limits.maxInputLength, 'maxInputLength', 1),
         maxStates: integer(limits.maxStates === undefined ? 4096 : limits.maxStates, 'maxStates', 1, 1_048_576),
         maxSteps: integer(limits.maxSteps === undefined ? 10_000_000 : limits.maxSteps, 'maxSteps', 1, Number.MAX_SAFE_INTEGER),
