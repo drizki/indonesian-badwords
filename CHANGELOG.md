@@ -7,6 +7,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+- `boundedEvasion({ leetspeak: { maxTotal, mappings? } })` opts in to folding leetspeak digits and symbols across inserted separators, so `g-0-b-l-0-k`, `g-o-b-l-0-k` and `g.0.b.l.0.k` match (#39). Folds have their own budget beside the separator budget; the default mappings are digits plus `@ $ (` (`!` and `|` only via explicit `mappings`); an occurrence needs at least one unfolded ASCII letter, so numeric-only runs, dates, prices and codes such as `RT-01` never match. `via` reports `kind: 'evasion'` with `transforms.folds`, present only when the policy enables `leetspeak` (all other `via` shapes and results are unchanged). Fuzzy composes with it.
+
 ## [2.7.0] - 2026-10-31
 
 - `filter(text, { preserveLineBreaks: true })` keeps line breaks: a whitespace run containing LF, CR, CRLF, U+2028 or U+2029 collapses to exactly those breaks (blank lines kept, trailing and leading spaces on a line dropped, CRLF kept as one unit). The default still collapses everything to one space. New `FilterOptions` type.

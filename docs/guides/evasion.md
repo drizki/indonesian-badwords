@@ -43,6 +43,8 @@ selected transformations, not intent detection or fuzzy spelling correction.
 | `confusables.mappings` | Nonempty readonly array of `[sourceLetter, asciiTargetLetter]` tuples. |
 | `confusables.maxTotal` | Maximum mapped source letters, including mapped repeated copies. |
 | `confusables.requireAsciiLetter` | Require at least one unmapped canonical ASCII input letter; defaults to `true`. |
+| `leetspeak.maxTotal` | Maximum digits or symbols folded into letters by the scanner, including those between separators. Positive integer; independent of the separator budget. |
+| `leetspeak.mappings` | Optional nonempty readonly array of `[symbol, asciiLetter]` tuples that replaces the defaults: `0→o 1→i 2→z 3→e 4→a 5→s 6→g 7→t 8→b 9→g @→a $→s (→c`. Add `!→i` or `|→i` here only if you accept their higher false-positive rate. |
 
 Transformation budgets are positive integers no greater than 4,294,967,295.
 Minimum and maximum key lengths have the same integer range and must be ordered.
@@ -86,10 +88,62 @@ overlapping source spans remain separate occurrences: `goblok-k` can
 contain the exact `goblok` span and its longer repeat-enabled span. Censorship
 merges that coverage once; callbacks receive the merged span and unique terms.
 
-Leetspeak folding does not currently cross inserted separators: `g0blok` and
-`g0-blok` match through the checker's ordinary folding, but `g-0-b-l-0-k` does
-not. Opt-in support is tracked in
-[#39](https://github.com/drizki/indonesian-badwords/issues/39).
+### Leetspeak across separators
+
+The checker's ordinary leetspeak folding needs a neighbouring letter, so an
+inserted separator disables it: `g0blok` and `g0-blok` match, but
+`g-0-b-l-0-k`, `g-o-b-l-0-k` and `g.0.b.l.0.k` do not. Opt in with
+`leetspeak`:
+
+```ts
+const evasion = boundedEvasion({
+  separators: { characters: [' ', '.', '_', '-'], maxGap: 1, maxTotal: 8 },
+  leetspeak: { maxTotal: 3 }
+});
+new Badwords({ evasion }).censor('wah g-0-b-l-0-k lu'); // => 'wah *** lu'
+```
+
+Folds have their own `maxTotal`, independent of the separator and repetition
+budgets: `g-0-b-l-0-k` needs 5 separators and 2 folds. `leetspeak` may be used
+without `separators`; with `normalization: 'none'` it also folds adjacent
+leetspeak such as `g0bl0k`. Only dictionary keys that are ASCII letters within
+`minLength` and `maxLength` are folded, like every other transformation.
+
+An occurrence needs at least one unfolded ASCII letter, so numeric-only runs
+such as `2024.10.31`, `Rp 1.000` or `1-0-0-0` can never match, and neither can
+codes like `A1-B2` or `RT-01` unless their letters spell a dictionary word.
+`!` and `|` are not folded by default because they are ordinary punctuation;
+supply them in `mappings` if you want them. A mapping source may not also be a
+separator.
+
+`via` reports these occurrences as `kind: 'evasion'`; when the policy enables
+`leetspeak`, `transforms` gains a `folds` count (`{ separators: 5, repetitions: 0,
+confusables: 0, folds: 2 }`). Policies without `leetspeak` produce exactly the
+shapes they did before. Folds the checker's normalizer performs before
+scanning, such as `g0-bl0k`, are not scanner folds: they keep being reported
+as the separators alone (`folds: 0` when the policy enables the setting), and
+adjacent folds without separators keep `kind: 'leetspeak'`.
+
+#### False-positive tradeoff
+
+Folding digits across separators gives numeric text more ways to resemble a
+word, so enable it where obfuscated profanity matters more than the extra
+risk, and evaluate it on your own text first. On the repository's evaluation
+corpus (152 cases: 85 flag, 62 benign, 5 uncertain), with the first recipe on
+this page (separators, repetitions and `latinLookalikes`) and `leetspeak: { maxTotal: 3 }`:
+
+| Dictionary | Benign flagged without / with | Flag cases caught without / with |
+| --- | ---: | ---: |
+| Default | 16 / 16 | 61 / 65 |
+| Expanded | 36 / 36 | 74 / 78 |
+
+The four additional catches are the corpus's `g-0-b-l-0-k`, `g.0.b.l.0.k`,
+`k-0-n-t-0-l` and `4.n.j.1.n.g` cases, and no benign case, including the six
+price, date, code, phone and score cases, changed. The sample is small and
+constructed: ten of these cases are `proposed`, awaiting maintainer review, so
+read the numbers as "no regression observed", not as a false-positive rate.
+Dictionary terms that are short or match common words stay the main source of
+benign matches, with or without folding.
 
 ### Resource limits
 
