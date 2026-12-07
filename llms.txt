@@ -1,6 +1,6 @@
 # Indonesian Badwords
 
-> Indonesian Badwords (npm: `indonesian-badwords`) is an Indonesian (Bahasa Indonesia) profanity filter for chat, comments and usernames. It matches whole words with Unicode, case, width and invisible-character normalization plus leetspeak (`g0bl0k`); offers a conservative default dictionary, an expanded one and reviewed lists selectable by category, severity and region (`indonesian-badwords/metadata`, `selectDictionary`); reports how each occurrence matched through `via` (exact, normalized, leetspeak, evasion, fuzzy); classifies matches with category, editorial severity, region and a 0-100 score with a level (`classify`; a null score or level `unrated` means matched but unrated, never clean); adds optional bounded evasion (`indonesian-badwords/evasion`) and fuzzy matching (`indonesian-badwords/fuzzy`); supports scoped exceptions (`allowPhrases`, `ignoreRanges`) and censor strategies (`indonesian-badwords/censor`: `mask`, `grawlix`, callbacks); returns exact UTF-16 source offsets; has zero runtime dependencies, ESM and CommonJS builds, and TypeScript types. It does not infer context or intent: the application decides what to do with what matched. Requires Node.js 22+.
+> Indonesian Badwords (npm: `indonesian-badwords`) is an Indonesian (Bahasa Indonesia) profanity filter for chat, comments and usernames. It matches whole words with Unicode, case, width and invisible-character normalization plus leetspeak (`g0bl0k`); offers a conservative default dictionary, an expanded one and reviewed lists selectable by category, severity and region (`indonesian-badwords/metadata`, `selectDictionary`); reports how each occurrence matched through `via` (exact, normalized, leetspeak, evasion, fuzzy); classifies matches with category, editorial severity, region and a 0-100 score with a level (`classify`; a null score or level `unrated` means matched but unrated, never clean); offers named presets (`indonesian-badwords/presets`: `conservative`, `reviewed`, `expanded`, `chat`, `child-safe`, `strict`) and per-entry rules (`{ word, mode, fuzzy }`); applies built-in guard phrases such as `tai chi` to the default checker (`defaultAllowPhrases`); adds optional bounded evasion, including leetspeak across separators (`indonesian-badwords/evasion`) and fuzzy matching (`indonesian-badwords/fuzzy`); supports scoped exceptions (`allowPhrases`, `ignoreRanges`) and censor strategies (`indonesian-badwords/censor`: `mask`, `grawlix`, callbacks); returns exact UTF-16 source offsets; has zero runtime dependencies, ESM and CommonJS builds, and TypeScript types. It does not infer context or intent: the application decides what to do with what matched. Requires Node.js 22+.
 
 Defaults: `mode: 'word'`, `normalization: 'standard'`, conservative `dictionary` (words with common literal uses such as `anjing` and `babi` are left out; `expandedDictionary` includes them), evasion and fuzzy disabled until a policy is passed, `maxMatches: 10_000` for `find` and `analyze`. Methods: `flag`, `find`, `badwords`, `censor`, `filter`, `analyze`.
 
@@ -40,6 +40,21 @@ output; // => '*** *** goblox'
 review; // => ['goblox']
 ```
 
+Start from a preset, then tune one word at a time (`reviewed` is the suggested starting point):
+
+```ts
+import { createChecker } from 'indonesian-badwords/presets';
+
+const checker = createChecker('reviewed');
+checker.flag('latihan tai chi'); // => false
+checker.addWords('sompret');
+checker.addWords({ word: 'tai', mode: 'substring' }); // one word with its own rule
+checker.removeWords('goblok');
+checker.flag('dasar sompret'); // => true
+checker.flag('Pantai'); // => true
+checker.flag('dasar goblok'); // => false
+```
+
 Classify a message and gate on `level`:
 
 ```ts
@@ -66,6 +81,7 @@ decide('dasar gebleg'); // => 'review'
 - [Documentation index](https://raw.githubusercontent.com/drizki/indonesian-badwords/main/docs/README.md): where to start.
 - [Get started](https://raw.githubusercontent.com/drizki/indonesian-badwords/main/docs/getting-started.md): install and first check.
 - [Moderate chat and comments](https://raw.githubusercontent.com/drizki/indonesian-badwords/main/docs/guides/chat-moderation.md): vocabulary, exceptions, `via`, incomplete checks.
+- [Presets](https://raw.githubusercontent.com/drizki/indonesian-badwords/main/docs/guides/presets.md): named policies, one-word overrides, gating with `classify()`.
 - [Dictionaries](https://raw.githubusercontent.com/drizki/indonesian-badwords/main/docs/guides/dictionaries.md): default, expanded, reviewed and custom words.
 - [Censoring](https://raw.githubusercontent.com/drizki/indonesian-badwords/main/docs/guides/censoring.md): mask, grawlix and callbacks.
 - [Exceptions](https://raw.githubusercontent.com/drizki/indonesian-badwords/main/docs/guides/exceptions.md): `allowPhrases` and `ignoreRanges`.

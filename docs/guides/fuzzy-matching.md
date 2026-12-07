@@ -48,6 +48,32 @@ are retained, including overlaps. Exceptions apply before occurrence limits
 and censorship; callbacks receive unioned coverage and unique contributing
 words in dictionary order. Callback execution starts after the scan succeeds.
 
+### Switch fuzzy matching on or off for one word
+
+A checker-level policy applies to every eligible word. A dictionary entry object
+can switch it off for one word with `fuzzy: false`, or give that word its own
+policy, without touching the rest of the list. Fuzzy matching is also length-based:
+a key shorter than `minLength` (5 scalars by default) keeps exact matching, and
+`minLength` can be raised to keep fuzzy matching away from short words, where one
+edit reaches everyday words.
+
+```ts
+import { Badwords } from 'indonesian-badwords';
+import { boundedFuzzy } from 'indonesian-badwords/fuzzy';
+
+const checker = new Badwords({
+  dictionary: ['goblok', { word: 'bangsat', fuzzy: false }],
+  fuzzy: boundedFuzzy({ maxEdits: 1 }),
+});
+checker.flag('goblox'); // => true
+checker.flag('bangsot'); // => false
+checker.flag('bangsat'); // => true
+```
+
+See [per-entry rules](../api.md#per-entry-rules) for the other fields and the limit on
+distinct rules. The `strict` [preset](presets.md) uses this: fuzzy matching with a
+`minLength` of 7 and `fuzzy: false` for shorter words.
+
 ### Combining fuzzy matching and evasion
 
 Passing both `fuzzy` and `evasion` applies **shared normalization → bounded

@@ -63,6 +63,27 @@ removed.removeWords('anjing');
 compare(before, evaluate(removed, cases)).broken.map(({ id }) => id); // => ['insult']
 ```
 
+The same loop compares a preset with your tuned copy of it, which is how to tell
+whether a change to a preset helped on your own text:
+
+```ts
+import { evaluate, compare, type EvaluateCase } from 'indonesian-badwords/evaluate';
+import { createChecker } from 'indonesian-badwords/presets';
+
+const examples: EvaluateCase[] = [
+  { id: 'insult', text: 'Dasar goblok!', expected: true },
+  { id: 'friendly', text: 'Goblok banget aku lupa kunci', expected: false },
+  { id: 'polite', text: 'Terima kasih', expected: false },
+];
+
+const base = evaluate(createChecker('reviewed'), examples);
+const tuned = createChecker('reviewed');
+tuned.removeWords('goblok');
+const after = evaluate(tuned, examples);
+compare(base, after).fixed.map(({ id }) => id); // => ['friendly']
+compare(base, after).broken.map(({ id }) => id); // => ['insult']
+```
+
 Keep the change that fixes cases without breaking others. `compare()` lists:
 
 - `fixed`: incorrect before, correct after;

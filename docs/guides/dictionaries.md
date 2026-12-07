@@ -35,6 +35,13 @@ a checker whose `dictionary` is the exported `dictionary` array itself with
 (`[...dictionary, 'bodo']`) or `expandedDictionary`, gets no guards unless you pass
 `allowPhrases: defaultAllowPhrases`. Disable them with `allowPhrases: []`.
 
+Guarded terms and their phrases: `tai` (`tai chi`), `coli` (`e. coli`,
+`escherichia coli`), `ewe` (`cull ewe`), `idiot` (`idiot savant`), `sontoloyo`
+(`tari sontoloyo`), `cibay` (`bala-bala dan cibay`) and `bodoh` (`bodoh amat`).
+Other terms reviewed as GUARD have no verified harmless phrase yet and stay flagged
+everywhere, as in 2.7.0. To drop or change one guard, filter the exported list:
+`allowPhrases: defaultAllowPhrases.filter((phrase) => phrase !== 'tai chi')`.
+
 2.8.0 removed five terms from `dictionary` and `expandedDictionary` (`bodo`,
 `kemplu`, `gebleh`, `tolir`, `tiembokne`) and ten from `expandedDictionary`
 (`cibrit`, `mukil`, `bengek`, `benges`, `buntal`, `cepu`, `cilaka`, `jambret`,
@@ -52,6 +59,13 @@ restored.addWords('bodo');
 const copied = new Badwords({ dictionary: [...dictionary, 'bodo'], allowPhrases: defaultAllowPhrases });
 const expandedAgain = new Badwords({ dictionary: [...expandedDictionary, 'cibrit'], allowPhrases: defaultAllowPhrases });
 ```
+
+## Start from a preset
+
+Instead of choosing a list and every option yourself, [start from a
+preset](presets.md) (`createChecker('reviewed')` is the suggested one) and adjust it
+one word at a time with `addWords` and `removeWords`. Measure each change with
+[`evaluate()` and `compare()`](evaluation.md) before keeping it.
 
 ## Select reviewed words
 

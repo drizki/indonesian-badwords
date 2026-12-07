@@ -67,6 +67,13 @@ instance. Anything else gets no guards implicitly:
   evasion or fuzzy policy matches. The exact phrase is exempt in any case and in
   compatibility forms such as fullwidth letters or with zero-width characters,
   which standard normalization removes from both sides.
+- A guard covers exactly its own spelling: `E.coli` (no space after the period) is
+  not `e. coli`, so it is flagged. Add the spelling your users write with `allowPhrases: [...defaultAllowPhrases, 'e.coli']`.
+- The presets use the same list under another name: `commonFalsePositives` from
+  `indonesian-badwords/presets` is the identical frozen array as
+  `defaultAllowPhrases`, so a preset checker and the default checker exempt the
+  same phrases. A term with no verified harmless phrase has no guard; it stays
+  flagged everywhere.
 - Guards also apply to evasion and fuzzy matches and to per-entry lanes, and they
   combine with `ignoreRanges` and `maxMatches` like any `allowPhrases` entry:
   exempt occurrences count for nothing.
