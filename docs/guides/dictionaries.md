@@ -80,6 +80,34 @@ the policy's limit error (for example `maxCompileStates`) from the call that wou
 exceed it, and leave the dictionary unchanged, so loading words one at a time and
 skipping the rejected ones works. The matcher itself is built once, on the next scan.
 
+## Tune one word at a time
+
+A string is matched with the checker's options. To change that for a single word,
+use an entry object instead of the string; the rest of the list is untouched.
+
+```ts
+import { Badwords } from 'indonesian-badwords';
+import { boundedFuzzy } from 'indonesian-badwords/fuzzy';
+
+const checker = new Badwords();
+checker.addWords([
+  { word: 'tai', mode: 'substring' }, // also inside other words
+  { word: 'bangsat', fuzzy: boundedFuzzy({ maxEdits: 1 }) }, // tolerate a typo for this word only
+]);
+checker.flag('Pantai'); // => true
+checker.flag('bangzat'); // => true
+console.log(checker.entries.filter((entry) => Object.keys(entry).length > 1)); // only the words with rules
+```
+
+Fields are `mode`, `evasion`, `fuzzy` (both accept `false` to switch the checker-level
+policy off for that word) and `ignoreRepeatedLetters`; see
+[per-entry rules](../api.md#per-entry-rules) for merging, limits and the 16-rule cap.
+`checker.entries` is the snapshot that keeps rules (`dict` stays a string array), and
+passing it to a new `Badwords` or to `addWords` reproduces the checker. A word has one
+rule: the same word twice with different rules in one array throws (so
+start from `addWords` when extending the default list), while `addWords` with a
+different explicit rule replaces the earlier one.
+
 ## Inspect why a term is included
 
 Look up `getMetadata(hit.word)` after matching. Use `/catalog` to inspect source

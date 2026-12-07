@@ -389,7 +389,7 @@ import instance, { Badwords, flag, find, analyze, dictionary, contextualDictiona
     type AnalysisResult, type BadwordLocation, type MatchedLocation, type MatchVia, type DetailedCensorContext, type BadwordsOptions, type MatchMode,
     type Normalization, type DictionaryWord, type ContextualDictionaryWord,
     type ExpandedDictionaryWord, type CensorContext, type CensorCallback,
-    type CensorReplacement, type CheckOptions, type IgnoreRange } from 'indonesian-badwords';
+    type CensorReplacement, type CheckOptions, type IgnoreRange, type DictionaryEntry, type DictionaryInput } from 'indonesian-badwords';
 import { mask, grawlix, type MaskOptions, type GrawlixOptions,
     type CensorContext as StrategyContext } from 'indonesian-badwords/censor';
 import { metadata, reviewedDictionary, reviewedExpandedDictionary, selectDictionary, getMetadata,
@@ -481,6 +481,15 @@ const normalization: Normalization = 'standard';
 const options: BadwordsOptions = { dictionary: ['customterm'] as const, mode,
     normalization, ignoreRepeatedLetters: true, maxMatches: 1_000, allowPhrases: ['Baju Bodo'] as const };
 const checker = new Badwords(options);
+const entry: DictionaryEntry = { word: 'tai', mode: 'substring', evasion: false, fuzzy: false, ignoreRepeatedLetters: true };
+const inputs: readonly DictionaryInput[] = ['goblok', entry];
+const ruled = new Badwords({ dictionary: inputs });
+ruled.addWords(entry);
+ruled.addWords(inputs);
+const snapshot: readonly DictionaryEntry[] = ruled.entries;
+const words: string[] = ruled.dict;
+// @ts-expect-error entries are options-only strings or objects
+new Badwords({ dictionary: [5] });
 new Badwords({ normalization: 'none', dictionary: expandedDictionary });
 new Badwords({ maxMatches: Infinity });
 const evalCases: readonly EvaluateCase[] = [

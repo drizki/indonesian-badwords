@@ -7,6 +7,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+- Per-entry matching rules (#41): `dictionary` and `addWords()` accept entry objects `{ word, mode, evasion, fuzzy, ignoreRepeatedLetters }` next to strings; omitted fields inherit the checker options and `evasion: false`/`fuzzy: false` switch a checker-level policy off for one word. New `DictionaryEntry`/`DictionaryInput` types and an `entries` snapshot that round-trips rules through the constructor and `addWords()` (`dict` stays `string[]`). Words with the same rule share one matcher (at most 16 distinct rules); string-only dictionaries behave exactly as before. The default import grows by 7.9 KB minified (2.7.0: 40,709 B; now 48,637 B).
+
 ## [2.7.0] - 2026-10-31
 
 - `filter(text, { preserveLineBreaks: true })` keeps line breaks: a whitespace run containing LF, CR, CRLF, U+2028 or U+2029 collapses to exactly those breaks (blank lines kept, trailing and leading spaces on a line dropped, CRLF kept as one unit). The default still collapses everything to one space. New `FilterOptions` type.

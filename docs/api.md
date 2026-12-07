@@ -28,7 +28,7 @@ checker.flag('dasar g0bl0k!'); // => true
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `dictionary` | `dictionary` export | Readonly string array of terms to match. An empty array detects nothing. |
+| `dictionary` | `dictionary` export | Readonly array of terms to match: strings, or [entry objects](#per-entry-rules) with their own matching options. An empty array detects nothing. |
 | `allowPhrases` | No exceptions | Readonly string array of literal phrases whose contained matches are exempt. See [scoped exceptions](#scoped-exceptions). |
 | `mode` | `'word'` | `'word'` checks whole words; `'substring'` also checks fragments. |
 | `normalization` | `'standard'` | Unicode normalization and substitutions. `'none'` keeps exact spelling and case. |
@@ -56,14 +56,63 @@ per-call `ignoreRanges`; `filter`, `find` and `analyze` accept extensions of it
 | `censor(text, replacement?, options?)` | `string` | Replace matching spans; default replacement is `'***'`. |
 | `filter(text, options?)` | `string` | Remove matching spans, collapse whitespace, and trim. `options.preserveLineBreaks` keeps [line breaks](#filter-and-line-breaks). |
 | `analyze(text, options?)` | `AnalysisReport` | Original text, censorship (`options.replacement`), counts, unique terms, and locations. An `AnalysisResult` plus an optional `truncated`. |
-| `addWords(words)` | `void` | Add a string or readonly string array to this checker. Enforces every limit now; [builds the matcher on the next scan](#dictionary-updates). |
+| `addWords(words)` | `void` | Add a string, an entry object or a readonly array of them to this checker. Enforces every limit now; [builds the matcher on the next scan](#dictionary-updates). |
 | `removeWords(words)` | `void` | Remove a string or readonly string array from this checker. Enforces every limit now; [builds the matcher on the next scan](#dictionary-updates). |
-| `dict` | `string[]` | A normalized dictionary snapshot; changing the array does not change the checker. |
+| `dict` | `string[]` | A normalized dictionary snapshot (words only, in insertion order); changing the array does not change the checker. |
+| `entries` | `readonly DictionaryEntry[]` | A frozen snapshot of every word with the [rules](#per-entry-rules) that differ from the checker's options. |
 
 All methods above are also named exports except the `dict` property. Named
 functions and the default export use the same instance. The module-level
 `addWords` and `removeWords` are deprecated (see below). See
 [instance ownership](#instances-and-dictionaries) before changing its dictionary.
+
+## Per-entry rules
+
+A dictionary item is a string, or a `DictionaryEntry` that overrides the checker's
+matching options for one word. A field left out inherits the checker option.
+
+| Field | Meaning |
+| --- | --- |
+| `word` | The term, required. Normalized like a string item. |
+| `mode` | `'word'` or `'substring'` for this word only. |
+| `evasion` | A `boundedEvasion()` policy for this word, or `false` to never apply the checker's evasion to it. |
+| `fuzzy` | A `boundedFuzzy()` policy for this word, or `false` to never apply the checker's fuzzy matching to it. |
+| `ignoreRepeatedLetters` | Collapse repeated letters for this word. Cannot be combined with an evasion policy, as at checker level. |
+
+```ts
+import { Badwords } from 'indonesian-badwords';
+
+const checker = new Badwords();
+checker.addWords({ word: 'tai', mode: 'substring' }); // replaces the default rule of 'tai'
+checker.flag('Pantai'); // => true
+```
+
+Words that share a rule share one matcher (a "lane"); a checker without any
+override has exactly one lane and behaves as in 2.7.0. Results of all lanes are
+merged: occurrences in source order with dictionary insertion order breaking ties,
+one shared `allowPhrases`/`ignoreRanges` decision per occurrence, one `maxMatches`
+limit over the merged total (`'throw'` or `'truncate'`), and one merged censor span
+per overlapping group (`context.words` and `context.occurrences()` cover every lane).
+`via` stays accurate: a word with `fuzzy: false` never reports `kind: 'fuzzy'`, and a
+word with `evasion: false` never reports `kind: 'evasion'`.
+
+Rules and limits:
+
+- Entries accept only the fields above; an unknown key, a wrong type or a policy not
+  created by `boundedEvasion()`/`boundedFuzzy()` throws a `TypeError`.
+- At most 16 distinct rules (the checker's own included) may be in use at once;
+  policy objects count by identity, so build a policy once and share it. More throws a `RangeError`.
+- A word has one rule. Listing the same word twice with different rules in one array
+  throws a `TypeError`; `addWords` of an existing word with an explicit, different
+  rule replaces its rule, and `addWords('word')` or an entry without options keeps it.
+  `removeWords(word)` removes the word from whichever lane holds it.
+- Each lane enforces its own policy limits (`maxInputLength`, `maxDictionaryLength`,
+  `maxCompileStates`, step budgets) with the same typed errors; step budgets apply per
+  lane per call, so a call with several evasion or fuzzy lanes can do up to that many steps in each.
+- `checker.entries` lists every word, with only the fields that differ from the
+  checker's options; `new Badwords({ ...options, dictionary: checker.entries })`
+  rebuilds an equivalent checker, and `addWords(checker.entries)` restores rules on another one.
+  `dict` stays a plain `string[]`.
 
 ## Instances and dictionaries
 
