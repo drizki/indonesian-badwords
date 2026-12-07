@@ -61,6 +61,7 @@ export interface CatalogRegion {
 export type Recommendation = 'keep' | 'guard' | 'remove';
 /** `decided` is a maintainer decision; `draft` is an unreviewed agent suggestion that changes nothing. */
 export type RecommendationStatus = 'decided' | 'draft';
+export type GuardStatus = 'phrases' | 'none-verified';
 export interface GuardEvidence {
     /** One entry of `guards`. */
     readonly guard: string;
@@ -75,6 +76,10 @@ export interface CatalogVariant extends VariantMetadata {
     /** Literal lowercase phrases that exempt this surface in the default checker; only for decided `guard` variants. */
     readonly guards: readonly string[];
     readonly guardEvidence: readonly GuardEvidence[];
+    /** `phrases`: the guard list is populated; `none-verified`: a decided guard with no verified harmless phrase yet; null otherwise. */
+    readonly guardStatus: GuardStatus | null;
+    /** Who chose the guard phrases, for example `supervisor decision delegated by the maintainer (2026-12-07)`; not a language review. Null without phrases. */
+    readonly guardReview: string | null;
     readonly explanation: string;
     readonly presetReason: string;
     readonly severityRationale: string;

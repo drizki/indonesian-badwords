@@ -173,7 +173,7 @@ export function validateCatalog(data, registry) {
             keys(variant, [...metadataKeys, 'explanation', 'presetReason', 'severityRationale', 'literalUseRisks',
                 'registerRationale', 'notes', 'literalUseRiskCoverage', 'literalRiskEvidence', 'evidence', 'abusiveRegions',
                 'literalSenseEvidence', 'literalSenseRegions', 'lexicalSenseRegions', 'unverifiedRegionLeads', 'derivation',
-                'recommendation', 'recommendationStatus', 'recommendationReview', 'guards', 'guardEvidence'], 'variant');
+                'recommendation', 'recommendationStatus', 'recommendationReview', 'guards', 'guardEvidence', 'guardStatus', 'guardReview'], 'variant');
             for (const field of ['id', 'surface', 'explanation', 'presetReason', 'severityRationale', 'registerRationale',
                 'literalUseRiskCoverage']) text(variant[field], `variant.${field}`);
             assert.equal(variant.senseId, entry.id, `Mismatched sense ID for ${variant.surface}`);
@@ -218,6 +218,13 @@ export function validateCatalog(data, registry) {
                 assert.ok(!/\s{2}/u.test(guard), `Guards use single spaces: ${guard}`);
                 assert.ok(wholeWord(guard, variant.surface.normalize('NFKC').toLowerCase()), `A guard must contain its surface as a whole word: ${guard}`);
             }
+            const guarded = variant.recommendation === 'guard' && variant.recommendationStatus === 'decided';
+            assert.equal(variant.guardStatus, !guarded ? null : variant.guards.length ? 'phrases' : 'none-verified',
+                `guardStatus is phrases, none-verified (a decided guard without a verified phrase) or null: ${variant.surface}`);
+            if (variant.guardStatus === 'phrases') {
+                text(variant.guardReview, 'guardReview');
+                assert.match(variant.guardReview, /^supervisor decision delegated by the maintainer \(\d{4}-\d{2}-\d{2}\)$/u, 'Guard phrases name their decision record');
+            } else assert.equal(variant.guardReview, null, 'Only phrase guards have a guard review record');
             assert.deepEqual(variant.guardEvidence.map(item => item.guard), variant.guards, 'Every guard has exactly one evidence record, in order');
             for (const item of variant.guardEvidence) {
                 keys(item, ['guard', 'claims'], 'guardEvidence');

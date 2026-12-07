@@ -77,7 +77,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0002",
@@ -132,7 +134,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0003",
@@ -186,7 +190,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0004",
@@ -240,7 +246,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0005",
@@ -295,7 +303,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0006",
@@ -350,7 +360,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0007",
@@ -405,7 +417,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0008",
@@ -484,7 +498,9 @@
           "recommendationStatus": "draft",
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0009",
@@ -539,7 +555,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0010",
@@ -593,7 +611,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0011",
@@ -648,7 +668,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0012",
@@ -703,7 +725,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0013",
@@ -758,7 +782,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0014",
@@ -813,7 +839,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0015",
@@ -868,7 +896,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0016",
@@ -923,7 +953,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0017",
@@ -1028,7 +1060,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0018",
@@ -1083,7 +1117,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0019",
@@ -1138,7 +1174,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0020",
@@ -1193,7 +1231,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0021",
@@ -1248,7 +1288,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0022",
@@ -1303,7 +1345,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0023",
@@ -1358,7 +1402,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0024",
@@ -1413,7 +1459,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0025",
@@ -1468,7 +1516,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0026",
@@ -1523,7 +1573,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0027",
@@ -1578,7 +1630,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0028",
@@ -1633,7 +1687,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0029",
@@ -1687,7 +1743,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0030",
@@ -1742,7 +1800,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0031",
@@ -1800,7 +1860,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0032",
@@ -1902,7 +1964,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0033",
@@ -1957,7 +2021,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0034",
@@ -2012,7 +2078,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -2091,7 +2159,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0036",
@@ -2187,7 +2257,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -2248,7 +2320,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0038",
@@ -2306,7 +2380,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -2412,7 +2488,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0040",
@@ -2488,7 +2566,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0041",
@@ -2541,7 +2621,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0042",
@@ -2617,7 +2699,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0043",
@@ -2693,7 +2777,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0044",
@@ -2746,7 +2832,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -2808,7 +2896,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0046",
@@ -2862,7 +2952,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -2945,7 +3037,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -2978,7 +3072,8 @@
           "literalUseRiskCoverage": "Empty risk arrays mean no risk documented in this review, not proof that benign names, compounds, senses or quotations do not exist.",
           "registerRationale": "The attached exact-form or explicitly scoped compound claims document coarse use; this does not assess a new message.",
           "notes": [
-            "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: Ordinary adjective with neutral descriptive and colloquial \"up to you\" senses; insulting use is context-dependent. Guard: keep the term, with built-in exceptions for the known harmless use. Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards."
+            "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: Ordinary adjective with neutral descriptive and colloquial \"up to you\" senses; insulting use is context-dependent. Guard: keep the term, with built-in exceptions for the known harmless use. Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards.",
+            "Guard phrases (bodoh amat) were chosen by supervisor decision delegated by the maintainer (2026-12-07), from the sources in guardEvidence."
           ],
           "literalRiskEvidence": [
             {
@@ -3033,8 +3128,50 @@
           "recommendation": "guard",
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
-          "guards": [],
-          "guardEvidence": []
+          "guards": [
+            "bodoh amat"
+          ],
+          "guardEvidence": [
+            {
+              "guard": "bodoh amat",
+              "claims": [
+                {
+                  "sourceId": "wiktionary-bodoh",
+                  "url": "https://en.wiktionary.org/wiki/bodoh",
+                  "locator": "Interjection sense and Derived terms",
+                  "supports": [
+                    "literal-use"
+                  ],
+                  "statement": "Lists the informal interjection \"whatever\" and bodoh amat as a derived term; the page gives no gloss for the phrase itself.",
+                  "verification": "read",
+                  "subjectForms": [
+                    "bodoh amat"
+                  ],
+                  "subjectSense": "informal dismissive interjection",
+                  "usageScope": "literal-use",
+                  "scope": "compound"
+                },
+                {
+                  "sourceId": "kbbi-bodoh",
+                  "url": "https://kbbi.kemendikdasmen.go.id/entri/bodoh",
+                  "locator": "Entry bodoh, sense 3 (label cak)",
+                  "supports": [
+                    "literal-use"
+                  ],
+                  "statement": "Records the colloquial \"up to you\" sense of bodoh; the entry does not print the phrase bodoh amat.",
+                  "verification": "read",
+                  "subjectForms": [
+                    "bodoh amat"
+                  ],
+                  "subjectSense": "informal dismissive interjection",
+                  "usageScope": "literal-use",
+                  "scope": "related-form"
+                }
+              ]
+            }
+          ],
+          "guardStatus": "phrases",
+          "guardReview": "supervisor decision delegated by the maintainer (2026-12-07)"
         },
         {
           "id": "ibwv-0049",
@@ -3180,7 +3317,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -3241,7 +3380,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -3354,7 +3495,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -3485,7 +3628,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -3567,7 +3712,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0054",
@@ -3591,7 +3738,8 @@
           "registerRationale": "Coarse register and level set by maintainer native-speaker review (2026-10-29), recorded as editorial-inference rather than a cited source. Current read claims do not verify coarse use of this exact spelling.",
           "notes": [
             "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: Recorded as a Sundanese snack name in a food-name study. Guard: keep the term, with built-in exceptions for the known harmless use. Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards.",
-            "Covered by maintainer native-speaker review (2026-10-29): severity 3, categories [sexual-vulgarity]."
+            "Covered by maintainer native-speaker review (2026-10-29): severity 3, categories [sexual-vulgarity].",
+            "Guard phrases (bala-bala dan cibay) were chosen by supervisor decision delegated by the maintainer (2026-12-07), from the sources in guardEvidence."
           ],
           "literalRiskEvidence": [
             {
@@ -3691,7 +3839,9 @@
                 }
               ]
             }
-          ]
+          ],
+          "guardStatus": "phrases",
+          "guardReview": "supervisor decision delegated by the maintainer (2026-12-07)"
         }
       ]
     },
@@ -3725,7 +3875,8 @@
           "registerRationale": "The attached exact-form or explicitly scoped compound claims document coarse use; this does not assess a new message.",
           "notes": [
             "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: Collides with E. coli and other scientific names (documented in a ministry health article). Guard: keep the term, with built-in exceptions for the known harmless use. Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards.",
-            "Covered by maintainer native-speaker review (2026-10-29): severity 3, categories [sexual-vulgarity]."
+            "Covered by maintainer native-speaker review (2026-10-29): severity 3, categories [sexual-vulgarity].",
+            "Guard phrases (e. coli, escherichia coli) were chosen by supervisor decision delegated by the maintainer (2026-12-07), from the sources in guardEvidence."
           ],
           "literalRiskEvidence": [
             {
@@ -3884,7 +4035,9 @@
                 }
               ]
             }
-          ]
+          ],
+          "guardStatus": "phrases",
+          "guardReview": "supervisor decision delegated by the maintainer (2026-12-07)"
         }
       ]
     },
@@ -3991,7 +4144,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0059",
@@ -4050,7 +4205,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -4129,7 +4286,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -4190,7 +4349,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0062",
@@ -4248,7 +4409,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0063",
@@ -4306,7 +4469,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0064",
@@ -4377,7 +4542,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0065",
@@ -4435,7 +4602,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0067",
@@ -4493,7 +4662,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0069",
@@ -4547,7 +4718,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -4609,7 +4782,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -4671,7 +4846,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0072",
@@ -4768,7 +4945,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0073",
@@ -4827,7 +5006,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0075",
@@ -4881,7 +5062,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0076",
@@ -4940,7 +5123,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -5141,7 +5326,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -5182,7 +5369,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -5245,7 +5434,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0080",
@@ -5342,7 +5533,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -5386,7 +5579,9 @@
           "recommendationStatus": "draft",
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -5465,7 +5660,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -5509,7 +5706,9 @@
           "recommendationStatus": "draft",
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -5601,7 +5800,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -5715,7 +5916,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -5794,7 +5997,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -5857,7 +6062,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0088",
@@ -5917,7 +6124,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0090",
@@ -5977,7 +6186,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0091",
@@ -6037,7 +6248,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0092",
@@ -6092,7 +6305,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -6154,7 +6369,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -6216,7 +6433,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -6345,7 +6564,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -6425,7 +6646,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0097",
@@ -6484,7 +6707,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0098",
@@ -6539,7 +6764,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0099",
@@ -6594,7 +6821,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -6673,7 +6902,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -6735,7 +6966,9 @@
           "recommendationStatus": "draft",
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -6797,7 +7030,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -6860,7 +7095,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0104",
@@ -6920,7 +7157,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -6954,7 +7193,8 @@
           "literalUseRiskCoverage": "Empty risk arrays mean no risk documented in this review, not proof that benign names, compounds, senses or quotations do not exist.",
           "registerRationale": "The attached exact-form or explicitly scoped compound claims document coarse use; this does not assess a new message.",
           "notes": [
-            "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: Excrement-reference insult attested for the standard family; the rare regional dried-rice noun is the only verified literal homonym. Guard: keep the term, with a built-in exception for the known harmless use \"tai chi\". Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards."
+            "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: Excrement-reference insult attested for the standard family; the rare regional dried-rice noun is the only verified literal homonym. Guard: keep the term, with a built-in exception for the known harmless use \"tai chi\". Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards.",
+            "Guard phrases (tai chi) were chosen by supervisor decision delegated by the maintainer (2026-12-07), from the sources in guardEvidence."
           ],
           "literalRiskEvidence": [
             {
@@ -7053,7 +7293,9 @@
                 }
               ]
             }
-          ]
+          ],
+          "guardStatus": "phrases",
+          "guardReview": "supervisor decision delegated by the maintainer (2026-12-07)"
         },
         {
           "id": "ibwv-0106",
@@ -7126,7 +7368,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0107",
@@ -7204,7 +7448,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-0108",
@@ -7301,7 +7547,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -7363,7 +7611,9 @@
           "recommendationStatus": "draft",
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -7407,7 +7657,9 @@
           "recommendationStatus": "draft",
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -7486,7 +7738,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -7583,7 +7837,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -7627,7 +7883,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -7671,7 +7929,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -7715,7 +7975,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -7759,7 +8021,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -7830,7 +8094,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -7875,7 +8141,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -7973,7 +8241,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1001-v02",
@@ -8065,7 +8335,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1001-v03",
@@ -8155,7 +8427,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1001-v04",
@@ -8265,7 +8539,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1001-v05",
@@ -8375,7 +8651,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1001-v06",
@@ -8467,7 +8745,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1001-v07",
@@ -8559,7 +8839,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1001-v08",
@@ -8651,7 +8933,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1001-v09",
@@ -8761,7 +9045,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1001-v10",
@@ -8873,7 +9159,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1001-v11",
@@ -8961,7 +9249,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1001-v12",
@@ -9086,7 +9376,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1001-v13",
@@ -9193,7 +9485,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1001-v14",
@@ -9333,7 +9627,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1001-v15",
@@ -9459,7 +9755,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1001-v16",
@@ -9553,7 +9851,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1001-v17",
@@ -9628,7 +9928,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1001-v18",
@@ -9685,7 +9987,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1001-v19",
@@ -9762,7 +10066,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1001-v20",
@@ -9821,7 +10127,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1001-v21",
@@ -9916,7 +10224,9 @@
           "recommendationStatus": "draft",
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -9962,7 +10272,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -10008,7 +10320,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -10049,7 +10363,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -10196,7 +10512,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1005-v02",
@@ -10279,7 +10597,9 @@
           "recommendationStatus": "draft",
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1005-v03",
@@ -10375,7 +10695,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -10471,7 +10793,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -10570,7 +10894,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1007-v02",
@@ -10665,7 +10991,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -10759,7 +11087,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -10857,7 +11187,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -11015,7 +11347,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -11082,7 +11416,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1011-v02",
@@ -11141,7 +11477,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1011-v03",
@@ -11224,7 +11562,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -11321,7 +11661,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -11440,7 +11782,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1013-v02",
@@ -11535,7 +11879,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -11600,7 +11946,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -11699,7 +12047,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -11765,7 +12115,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1016-v02",
@@ -11828,7 +12180,9 @@
           "recommendationStatus": "draft",
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -12008,7 +12362,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -12107,7 +12463,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1018-v02",
@@ -12198,7 +12556,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -12345,7 +12705,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -12411,7 +12773,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1020-v02",
@@ -12486,7 +12850,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -12601,7 +12967,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -12748,7 +13116,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -12814,7 +13184,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -12880,7 +13252,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -13027,7 +13401,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -13128,7 +13504,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1026-v02",
@@ -13221,7 +13599,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -13286,7 +13666,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1027-v02",
@@ -13346,7 +13728,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -13443,7 +13827,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -13541,7 +13927,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -13686,7 +14074,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -13806,7 +14196,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -13942,7 +14334,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -13972,7 +14366,8 @@
           "registerRationale": "Exact source-spelled form is used or explicitly classified as coarse. The evidence method distinguishes utterance, taxonomy, review and nomination.",
           "notes": [
             "The source nominates this form as coarse but does not establish a specific insulting or exclamatory sense. The literal dictionary meaning does not fill that gap.",
-            "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: The recommendation rests on missing evidence: the survey nominates the form as coarse without a sense, its relation to belegug is unestablished, and no literal-use risk is documented. Guard: keep the term, with built-in exceptions for the known harmless use. Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards."
+            "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: The recommendation rests on missing evidence: the survey nominates the form as coarse without a sense, its relation to belegug is unestablished, and no literal-use risk is documented. Guard: keep the term, with built-in exceptions for the known harmless use. Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards.",
+            "No verified harmless phrase yet: guards stay empty and the term is flagged as in 2.7.0 until a phrase with a read source is added."
           ],
           "literalRiskEvidence": [],
           "evidence": [
@@ -14034,7 +14429,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": "none-verified",
+          "guardReview": null
         }
       ]
     },
@@ -14178,7 +14575,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -14273,7 +14672,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -14368,7 +14769,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -14471,7 +14874,9 @@
           "recommendationStatus": "draft",
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1037-v02",
@@ -14566,7 +14971,9 @@
           "recommendationStatus": "draft",
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -14599,7 +15006,8 @@
           "notes": [
             "Categories confirmed by maintainer native-speaker review (2026-10-29). Source context: a community glossary labels it Sundanese female-genital slang; its coarse register is not independently verified.",
             "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: Community glossary gives a female-genital slang sense; anatomical or sexual-health mentions need not attack anyone. Guard: keep the term, with built-in exceptions for the known harmless use. Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards.",
-            "Covered by maintainer native-speaker review (2026-10-29): severity 3, categories [sexual-vulgarity]."
+            "Covered by maintainer native-speaker review (2026-10-29): severity 3, categories [sexual-vulgarity].",
+            "No verified harmless phrase yet: guards stay empty and the term is flagged as in 2.7.0 until a phrase with a read source is added."
           ],
           "literalRiskEvidence": [],
           "evidence": [
@@ -14661,7 +15069,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": "none-verified",
+          "guardReview": null
         },
         {
           "id": "ibw-1038-v02",
@@ -14749,7 +15159,9 @@
           "recommendationStatus": "draft",
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1038-v03",
@@ -14837,7 +15249,9 @@
           "recommendationStatus": "draft",
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -14974,7 +15388,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -15009,7 +15425,8 @@
           "literalUseRiskCoverage": "Empty risk arrays mean no risk documented in this review, not proof that benign names, compounds, senses or quotations do not exist.",
           "registerRationale": "Exact source-spelled form is used or explicitly classified as coarse. The evidence method distinguishes utterance, taxonomy, review and nomination.",
           "notes": [
-            "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: Also a literal Sundanese descriptor for drooping animal ears. Guard: keep the term, with built-in exceptions for the known harmless use. Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards."
+            "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: Also a literal Sundanese descriptor for drooping animal ears. Guard: keep the term, with built-in exceptions for the known harmless use. Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards.",
+            "No verified harmless phrase yet: guards stay empty and the term is flagged as in 2.7.0 until a phrase with a read source is added."
           ],
           "literalRiskEvidence": [],
           "evidence": [
@@ -15122,7 +15539,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": "none-verified",
+          "guardReview": null
         }
       ]
     },
@@ -15265,7 +15684,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -15396,7 +15817,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -15540,7 +15963,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -15690,7 +16115,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1044-v02",
@@ -15783,7 +16210,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -15929,7 +16358,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -16041,7 +16472,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1046-v02",
@@ -16102,7 +16535,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -16197,7 +16632,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -16293,7 +16730,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -16440,7 +16879,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -16577,7 +17018,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -16763,7 +17206,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -16860,7 +17305,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1501-v02",
@@ -16949,7 +17396,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -16985,7 +17434,8 @@
           "registerRationale": "Exact Ewe and its coarse sexual-action role are directly classified in the publisher PDF table; the English animal sense and accented Betawi dictionary forms remain separate claims.",
           "notes": [
             "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: English ewe (female sheep) is an ordinary word; the Indonesian coarse clipping of ngewe is documented separately. Guard: keep the term, with built-in exceptions for the known harmless use. Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards.",
-            "Covered by maintainer native-speaker review (2026-10-29): severity 3, categories [sexual-vulgarity]."
+            "Covered by maintainer native-speaker review (2026-10-29): severity 3, categories [sexual-vulgarity].",
+            "Guard phrases (cull ewe) were chosen by supervisor decision delegated by the maintainer (2026-12-07), from the sources in guardEvidence."
           ],
           "literalRiskEvidence": [],
           "evidence": [
@@ -17122,7 +17572,9 @@
                 }
               ]
             }
-          ]
+          ],
+          "guardStatus": "phrases",
+          "guardReview": "supervisor decision delegated by the maintainer (2026-12-07)"
         },
         {
           "id": "ibw-1502-v02",
@@ -17206,7 +17658,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -17288,7 +17742,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -17354,7 +17810,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1504-v02",
@@ -17417,7 +17875,9 @@
           "recommendationStatus": "draft",
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -17499,7 +17959,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -17618,7 +18080,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -17706,7 +18170,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1507-v02",
@@ -17786,7 +18252,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -17820,7 +18288,8 @@
           "literalUseRiskCoverage": "Empty risk arrays mean no risk documented in this review, not proof that benign names, compounds, senses or quotations do not exist.",
           "registerRationale": "Exact source-spelled form is used or explicitly classified as coarse. The evidence method distinguishes utterance, taxonomy, review and nomination.",
           "notes": [
-            "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: Sex-worker label that reports or discussion can mention without attacking; accented Betawi pecun (boat festival) is distinct only when diacritics are kept. Guard: keep the term, with built-in exceptions for the known harmless use. Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards."
+            "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: Sex-worker label that reports or discussion can mention without attacking; accented Betawi pecun (boat festival) is distinct only when diacritics are kept. Guard: keep the term, with built-in exceptions for the known harmless use. Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards.",
+            "No verified harmless phrase yet: guards stay empty and the term is flagged as in 2.7.0 until a phrase with a read source is added."
           ],
           "literalRiskEvidence": [],
           "evidence": [
@@ -17921,7 +18390,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": "none-verified",
+          "guardReview": null
         }
       ]
     },
@@ -18018,7 +18489,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1509-v02",
@@ -18081,7 +18554,9 @@
           "recommendationStatus": "draft",
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -18114,7 +18589,8 @@
           "literalUseRiskCoverage": "Empty risk arrays mean no risk documented in this review, not proof that benign names, compounds, senses or quotations do not exist.",
           "registerRationale": "Exact source-spelled form is used or explicitly classified as coarse. The evidence method distinguishes utterance, taxonomy, review and nomination.",
           "notes": [
-            "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: Colloquial KBBI-listed acronym that journalism and research mention descriptively; insulting use is context-dependent. Guard: keep the term, with built-in exceptions for the known harmless use. Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards."
+            "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: Colloquial KBBI-listed acronym that journalism and research mention descriptively; insulting use is context-dependent. Guard: keep the term, with built-in exceptions for the known harmless use. Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards.",
+            "No verified harmless phrase yet: guards stay empty and the term is flagged as in 2.7.0 until a phrase with a read source is added."
           ],
           "literalRiskEvidence": [],
           "evidence": [
@@ -18181,7 +18657,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": "none-verified",
+          "guardReview": null
         }
       ]
     },
@@ -18299,7 +18777,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibw-1511-v02",
@@ -18411,7 +18891,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -18447,7 +18929,8 @@
           "literalUseRiskCoverage": "Empty risk arrays mean no risk documented in this review, not proof that benign names, compounds, senses or quotations do not exist.",
           "registerRationale": "Exact source-spelled form is used or explicitly classified as coarse. The evidence method distinguishes utterance, taxonomy, review and nomination.",
           "notes": [
-            "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: Ordinary Sundanese word for completeness shares the spelling; the genital swear is documented for Jambi Malay. Guard: keep the term, with built-in exceptions for the known harmless use. Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards."
+            "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: Ordinary Sundanese word for completeness shares the spelling; the genital swear is documented for Jambi Malay. Guard: keep the term, with built-in exceptions for the known harmless use. Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards.",
+            "No verified harmless phrase yet: guards stay empty and the term is flagged as in 2.7.0 until a phrase with a read source is added."
           ],
           "literalRiskEvidence": [],
           "evidence": [
@@ -18579,7 +19062,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": "none-verified",
+          "guardReview": null
         }
       ]
     },
@@ -18663,7 +19148,9 @@
           "recommendationStatus": "draft",
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -18761,7 +19248,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -18859,7 +19348,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -18957,7 +19448,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -19099,7 +19592,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2005",
@@ -19233,7 +19728,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2006",
@@ -19367,7 +19864,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2007",
@@ -19501,7 +20000,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2008",
@@ -19635,7 +20136,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -19803,7 +20306,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2010",
@@ -19963,7 +20468,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2011",
@@ -20123,7 +20630,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -20260,7 +20769,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2013",
@@ -20389,7 +20900,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2014",
@@ -20518,7 +21031,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2015",
@@ -20646,7 +21161,9 @@
           "recommendationStatus": "draft",
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -20826,7 +21343,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2017",
@@ -20941,7 +21460,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2018",
@@ -21027,7 +21548,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2019",
@@ -21113,7 +21636,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2020",
@@ -21200,7 +21725,9 @@
           "recommendationStatus": "draft",
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -21299,7 +21826,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -21414,7 +21943,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -21565,7 +22096,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2024",
@@ -21708,7 +22241,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2025",
@@ -21851,7 +22386,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2026",
@@ -21994,7 +22531,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2027",
@@ -22137,7 +22676,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2028",
@@ -22280,7 +22821,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2029",
@@ -22423,7 +22966,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2030",
@@ -22566,7 +23111,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -22738,7 +23285,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -22835,7 +23384,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -23053,7 +23604,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -23224,7 +23777,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -23394,7 +23949,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -23502,7 +24059,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -23618,7 +24177,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -23778,7 +24339,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -23894,7 +24457,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -24010,7 +24575,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -24126,7 +24693,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -24243,7 +24812,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2043",
@@ -24406,7 +24977,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2044",
@@ -24514,7 +25087,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2045",
@@ -24622,7 +25197,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -24770,7 +25347,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -24934,7 +25513,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -25026,7 +25607,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -25090,7 +25673,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -25156,7 +25741,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -25186,7 +25773,8 @@
           "registerRationale": "Current read claims do not verify coarse use of this exact spelling.",
           "notes": [
             "Editorial interpretation caution: a lexical match alone does not establish the speaker’s intent; quoted or reported material requires context. This is not an unrelated benign sense.",
-            "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: Sundanese negative-character adjective with no coarse-register label in the dictionary. Guard: keep the term, with built-in exceptions for the known harmless use. Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards."
+            "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: Sundanese negative-character adjective with no coarse-register label in the dictionary. Guard: keep the term, with built-in exceptions for the known harmless use. Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards.",
+            "No verified harmless phrase yet: guards stay empty and the term is flagged as in 2.7.0 until a phrase with a read source is added."
           ],
           "literalRiskEvidence": [
             {
@@ -25290,7 +25878,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": "none-verified",
+          "guardReview": null
         }
       ]
     },
@@ -25392,7 +25982,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2505",
@@ -25506,7 +26098,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -25609,7 +26203,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2507",
@@ -25704,7 +26300,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2508",
@@ -25799,7 +26397,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -25902,7 +26502,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2510",
@@ -26024,7 +26626,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -26126,7 +26730,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2512",
@@ -26240,7 +26846,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -26305,7 +26913,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -26340,7 +26950,8 @@
           "registerRationale": "The scoped evidence attests coarse register for this form or the explicitly identified compound use; it is not an intent inference.",
           "notes": [
             "Editorial interpretation caution: a lexical match alone does not establish the speaker’s intent; quoted or reported material requires context. This is not an unrelated benign sense.",
-            "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: KBBI lists a clinical-descriptive sense and the paper documents a scientific register alongside insulting address. Guard: keep the term, with built-in exceptions for the known harmless use. Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards."
+            "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: KBBI lists a clinical-descriptive sense and the paper documents a scientific register alongside insulting address. Guard: keep the term, with built-in exceptions for the known harmless use. Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards.",
+            "Guard phrases (idiot savant) were chosen by supervisor decision delegated by the maintainer (2026-12-07), from the sources in guardEvidence."
           ],
           "literalRiskEvidence": [
             {
@@ -26481,7 +27092,9 @@
                 }
               ]
             }
-          ]
+          ],
+          "guardStatus": "phrases",
+          "guardReview": "supervisor decision delegated by the maintainer (2026-12-07)"
         }
       ]
     },
@@ -26619,7 +27232,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -26654,7 +27269,8 @@
           "registerRationale": "The scoped evidence attests coarse register for this form or the explicitly identified compound use; it is not an intent inference.",
           "notes": [
             "Editorial interpretation caution: a lexical match alone does not establish the speaker’s intent; quoted or reported material requires context. This is not an unrelated benign sense.",
-            "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: Complete traditional dance name Tari Sontoloyo contains the token; the dictionary labels the bare word an insult. Guard: keep the term, with built-in exceptions for the known harmless use. Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards."
+            "Default-list review for #35: recommendation GUARD, set by maintainer native-speaker review (2026-10-29). Literal-use risk: Complete traditional dance name Tari Sontoloyo contains the token; the dictionary labels the bare word an insult. Guard: keep the term, with built-in exceptions for the known harmless use. Applied in 2.8.0: kept in the default list; its built-in harmless-use phrases are stored in guards.",
+            "Guard phrases (tari sontoloyo) were chosen by supervisor decision delegated by the maintainer (2026-12-07), from the sources in guardEvidence."
           ],
           "literalRiskEvidence": [
             {
@@ -26778,7 +27394,9 @@
                 }
               ]
             }
-          ]
+          ],
+          "guardStatus": "phrases",
+          "guardReview": "supervisor decision delegated by the maintainer (2026-12-07)"
         }
       ]
     },
@@ -26862,7 +27480,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2518",
@@ -26945,7 +27565,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         },
         {
           "id": "ibwv-2519",
@@ -27028,7 +27650,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -27090,7 +27714,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -27152,7 +27778,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -27255,7 +27883,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -27335,7 +27965,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -27399,7 +28031,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -27462,7 +28096,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -27527,7 +28163,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -27592,7 +28230,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -27669,7 +28309,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -27748,7 +28390,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -27811,7 +28455,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -27873,7 +28519,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -27936,7 +28584,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -28030,7 +28680,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -28093,7 +28745,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -28155,7 +28809,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -28196,7 +28852,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -28258,7 +28916,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -28318,7 +28978,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -28376,7 +29038,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -28474,7 +29138,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -28551,7 +29217,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -28631,7 +29299,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -28759,7 +29429,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -28839,7 +29511,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -28900,7 +29574,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -28978,7 +29654,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -29042,7 +29720,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -29147,7 +29827,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -29211,7 +29893,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -29287,7 +29971,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -29351,7 +30037,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -29431,7 +30119,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -29492,7 +30182,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -29555,7 +30247,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -29620,7 +30314,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -29686,7 +30382,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -29749,7 +30447,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -29812,7 +30512,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -29892,7 +30594,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -29955,7 +30659,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -29998,7 +30704,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -30078,7 +30786,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -30121,7 +30831,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -30183,7 +30895,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -30299,7 +31013,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -30428,7 +31144,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -30469,7 +31187,9 @@
           "recommendationStatus": "decided",
           "recommendationReview": "native-speaker review (2026-10-29)",
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -30533,7 +31253,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -30596,7 +31318,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -30658,7 +31382,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -30721,7 +31447,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -30784,7 +31512,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -30848,7 +31578,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -30912,7 +31644,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -30970,7 +31704,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -31069,7 +31805,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -31186,7 +31924,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     },
@@ -31249,7 +31989,9 @@
           "recommendationStatus": null,
           "recommendationReview": null,
           "guards": [],
-          "guardEvidence": []
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
         }
       ]
     }
@@ -32187,6 +32929,15 @@
       "type": "open-encyclopedia",
       "license": "CC BY-SA 4.0",
       "rightsNote": "Only the exact historical term idiot savant is used as neutral lexical evidence; no article prose is imported. Isolated lexical facts, spellings, exact claim locators and original explanations only."
+    },
+    {
+      "id": "wiktionary-bodoh",
+      "title": "Wiktionary, bodoh (Indonesian)",
+      "url": "https://en.wiktionary.org/wiki/bodoh",
+      "alternateUrls": [],
+      "type": "open-dictionary",
+      "license": "CC BY-SA 4.0",
+      "rightsNote": "Only the exact phrase bodoh amat and the informal interjection gloss are cited as neutral lexical evidence; no page prose is imported. Isolated lexical facts, spellings, exact claim locators and original explanations only."
     }
   ]
 }
