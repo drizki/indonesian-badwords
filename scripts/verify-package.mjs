@@ -40,8 +40,8 @@ verifyTargets(manifest.exports);
 for (const field of ['main', 'module', 'types']) verifyTargets(manifest[field]);
 assert.equal(JSON.parse(run('tar', ['-xOf', archivePath, 'package/dist/cjs/package.json'])).type, 'commonjs');
 assert.deepEqual([...files].filter(path => path.endsWith('.js')).sort(),
-    ['dist/cjs/catalog.js', 'dist/cjs/censor.js', 'dist/cjs/evaluate.js', 'dist/cjs/evasion.js', 'dist/cjs/fuzzy.js', 'dist/cjs/index.js', 'dist/cjs/metadata.js',
-        'dist/esm/catalog.js', 'dist/esm/censor.js', 'dist/esm/evaluate.js', 'dist/esm/evasion.js', 'dist/esm/fuzzy.js', 'dist/esm/index.js', 'dist/esm/metadata.js'],
+    ['dist/cjs/catalog.js', 'dist/cjs/censor.js', 'dist/cjs/evaluate.js', 'dist/cjs/evasion.js', 'dist/cjs/fuzzy.js', 'dist/cjs/index.js', 'dist/cjs/metadata.js', 'dist/cjs/presets.js',
+        'dist/esm/catalog.js', 'dist/esm/censor.js', 'dist/esm/evaluate.js', 'dist/esm/evasion.js', 'dist/esm/fuzzy.js', 'dist/esm/index.js', 'dist/esm/metadata.js', 'dist/esm/presets.js'],
     'Publish each optional runtime with its ESM facade');
 const evasionSource = run('tar', ['-xOf', archivePath, 'package/dist/cjs/evasion.js']);
 assert.ok(!evasionSource.includes('kontol') && !evasionSource.includes('defaultDictionary'), 'Evasion must share the supplied dictionary');
@@ -50,6 +50,9 @@ assert.ok(!fuzzySource.includes('kontol') && !fuzzySource.includes('defaultDicti
 const evaluateSource = run('tar', ['-xOf', archivePath, 'package/dist/cjs/evaluate.js']);
 assert.ok(!evaluateSource.includes('kontol') && !evaluateSource.includes('defaultDictionary') && !evaluateSource.includes('reviewedDictionary'),
     'Evaluate must not embed the dictionary or catalog data');
+const presetsSource = run('tar', ['-xOf', archivePath, 'package/dist/cjs/presets.js']);
+assert.ok(!presetsSource.includes('kontol') && !presetsSource.includes('maxConfusables') && !presetsSource.includes('rightsNote') && presetsSource.length < 20_000,
+    'Presets must reuse the root, evasion and fuzzy runtimes and the metadata catalog, not copy them');
 const rootSource = run('tar', ['-xOf', archivePath, 'package/dist/cjs/index.js']);
 assert.ok(!rootSource.includes('maxExtraPerLetter') && !rootSource.includes('maxConfusables') && !rootSource.includes('maxIndexPostings'), 'Root must not embed the optional scanner or config');
 const strategySource = run('tar', ['-xOf', archivePath, 'package/dist/cjs/censor.js']);
@@ -70,6 +73,7 @@ import { boundedFuzzy, FuzzyLimitError } from 'indonesian-badwords/fuzzy';
 import * as metadataApi from 'indonesian-badwords/metadata';
 import * as catalogApi from 'indonesian-badwords/catalog';
 import { evaluate, compare } from 'indonesian-badwords/evaluate';
+import * as presetsApi from 'indonesian-badwords/presets';
 const require = createRequire(import.meta.url);
 const cjs = require('indonesian-badwords');
 const strategies = require('indonesian-badwords/censor');
@@ -77,6 +81,19 @@ const cjsMetadata = require('indonesian-badwords/metadata');
 const cjsCatalog = require('indonesian-badwords/catalog');
 const cjsEvaluate = require('indonesian-badwords/evaluate');
 assert.equal(evaluate, cjsEvaluate.evaluate);
+const cjsPresets = require('indonesian-badwords/presets');
+assert.equal(presetsApi.createChecker, cjsPresets.createChecker);
+assert.equal(presetsApi.commonFalsePositives, cjsPresets.commonFalsePositives);
+assert.equal(presetsApi.describePreset('chat'), cjsPresets.describePreset('chat'));
+if ('defaultAllowPhrases' in api) assert.equal(presetsApi.commonFalsePositives, api.defaultAllowPhrases);
+assert.ok(presetsApi.createChecker('reviewed') instanceof api.Badwords, 'ESM presets build ESM Badwords');
+assert.ok(presetsApi.createChecker('reviewed') instanceof cjs.Badwords, 'ESM presets build CommonJS Badwords');
+assert.ok(cjsPresets.createChecker('strict') instanceof api.Badwords, 'CommonJS presets build ESM Badwords');
+assert.ok(cjsPresets.createChecker('strict') instanceof cjs.Badwords, 'CommonJS presets build CommonJS Badwords');
+assert.deepEqual(presetsApi.presetNames, ['conservative', 'reviewed', 'expanded', 'chat', 'child-safe', 'strict']);
+assert.equal(presetsApi.createChecker('chat').censor('dasar g-o-b-l-o-k'), 'dasar ***');
+assert.equal(presetsApi.createChecker('reviewed').flag('dasar goblok'), true);
+assert.throws(() => presetsApi.createChecker('loose'), TypeError);
 assert.equal(compare, cjsEvaluate.compare);
 {
     const cases = [{ id: 'a', text: 'dasar goblok', expected: ['goblok'] }, { id: 'b', text: 'terima kasih', expected: false }];
@@ -210,6 +227,9 @@ const evaluation = require('indonesian-badwords/evaluate');
 assert.deepEqual(evaluation.evaluate(api, [{ text: 'dasar goblok', expected: true }, { text: 'halo', expected: true }]).counts, { tp: 1, fp: 0, fn: 1, tn: 0 });
 assert.equal(new api.Badwords({ fuzzy: boundedFuzzy() }).flag('goblox'), true);
 assert.equal(new api.Badwords({ evasion: boundedEvasion({ separators: { characters: ['-'], maxGap: 1, maxTotal: 8 } }) }).flag('g-o-b-l-o-k'), true);
+const presets = require('indonesian-badwords/presets');
+assert.ok(presets.createChecker('expanded') instanceof api.Badwords);
+assert.equal(presets.createChecker('chat').flag('g-o-b-l-o-k'), true);
 const metadataApi = require('indonesian-badwords/metadata');
 const catalogApi = require('indonesian-badwords/catalog');
 assert.equal(metadataApi.getMetadata('kontol')[0].surface, 'kontol');
@@ -335,8 +355,19 @@ globalThis.browserResults = {
         bundle: true, platform: 'browser', target: 'es2022', format: 'esm',
         write: false, metafile: true, logLevel: 'silent'
     });
-    assert.ok(Object.keys(rootOnly.metafile.inputs).every(path => !/[/\\](?:censor|evasion|fuzzy|metadata|catalog|evaluate)\.js$/.test(path)),
-        'Default imports must not load optional strategies, evasion, metadata, or rich sources');
+    assert.ok(Object.keys(rootOnly.metafile.inputs).every(path => !/[/\\](?:censor|evasion|fuzzy|metadata|catalog|evaluate|presets)\.js$/.test(path)),
+        'Default imports must not load optional strategies, evasion, metadata, rich sources, or presets');
+    const presetsOnly = await build({
+        stdin: { contents: "export { createChecker } from 'indonesian-badwords/presets';", resolveDir: workspace },
+        bundle: true, platform: 'browser', target: 'es2022', format: 'esm', write: false, metafile: true, logLevel: 'silent'
+    });
+    const presetInputs = Object.keys(presetsOnly.metafile.inputs);
+    assert.ok(presetInputs.every(path => !/[/\\](?:censor|catalog|evaluate)\.js$/.test(path)),
+        'Presets must not load censor strategies, rich catalog sources, or evaluate');
+    for (const needed of ['presets', 'index', 'evasion', 'fuzzy', 'metadata']) {
+        assert.ok(presetInputs.some(path => path.endsWith(`${needed}.js`)), `Presets reuse the ${needed} runtime`);
+    }
+    for (const output of Object.values(presetsOnly.metafile.outputs)) assert.deepEqual(output.imports, []);
     const strategyOnly = await build({
         stdin: { contents: "export { mask, grawlix } from 'indonesian-badwords/censor';", resolveDir: workspace },
         bundle: true, platform: 'browser', target: 'es2022', format: 'esm',
@@ -516,6 +547,24 @@ evaluate({}, []);
 evaluate(checker, [{ text: 'a', expected: 1 }]);
 // @ts-expect-error case text is required
 evaluate(checker, [{ expected: true }]);
+import { createChecker, presetNames, describePreset, commonFalsePositives, type PresetName, type PresetDescription,
+    type PresetCheckerOptions } from 'indonesian-badwords/presets';
+const presetName: PresetName = 'child-safe';
+const presetChecker: Badwords = createChecker(presetName, { maxMatches: 5, onMaxMatches: 'truncate' });
+const presetRules: PresetDescription = describePreset('strict');
+const presetOptions: PresetCheckerOptions = { maxMatches: 1 };
+const presetAllow: readonly string[] = commonFalsePositives;
+const presetList: readonly PresetName[] = presetNames;
+new Badwords({ ...presetRules.options, maxMatches: 50 });
+presetChecker.addWords({ word: 'xyz', mode: 'substring' });
+// @ts-expect-error a wrong preset name is a type error
+createChecker('chatty');
+// @ts-expect-error only maxMatches and onMaxMatches are options
+createChecker('chat', { dictionary: [] });
+// @ts-expect-error the frozen settings are read-only
+presetRules.name = 'chat';
+// @ts-expect-error the allow phrases are read-only
+commonFalsePositives.push('x');
 const defaultPreset: readonly string[] = dictionary;
 const contextualPreset: readonly string[] = contextualDictionary;
 const expandedPreset: readonly string[] = expandedDictionary;
