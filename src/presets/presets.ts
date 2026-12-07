@@ -2,7 +2,7 @@ import { Badwords } from '../index.ts';
 import type { BadwordsOptions, DictionaryInput, MaxMatchesMode } from '../index.ts';
 import { boundedEvasion, latinLookalikes, type EvasionOptions } from '../evasion/policy.ts';
 import { boundedFuzzy, type FuzzyOptions } from '../fuzzy/policy.ts';
-import { entriesFor, selectDictionary, type DictionarySelection, type Severity } from '../dictionary/metadata.ts';
+import { entriesFor, entriesFrom, selectDictionary, type DictionarySelection, type Severity } from '../dictionary/metadata.ts';
 import { defaultAllowPhrases } from '../dictionary/guards.ts';
 
 export type { MaxMatchesMode } from '../index.ts';
@@ -30,6 +30,8 @@ export interface PresetDescription {
         readonly words: number;
         /** Words matched inside longer text (a per-entry rule); every other word matches whole words. */
         readonly substringWords: readonly string[];
+        /** Words with fewer letters than this carry the per-entry rule `fuzzy: false`; null when the preset has no fuzzy matching. */
+        readonly fuzzyOffBelow: number | null;
     };
     readonly mode: 'word';
     readonly normalization: 'standard';
@@ -59,6 +61,7 @@ const chatEvasion: EvasionOptions = {
     limits: evasionLimits
 };
 const childFuzzy: FuzzyOptions = { model: 'osa', maxEdits: 1, minLength: 7, limits: fuzzyLimits };
+const fuzzyOffBelow = 7;
 const reviewedSelection: DictionarySelection = { profiles: ['reviewed-core'] };
 const expandedSelection: DictionarySelection = { profiles: ['reviewed-core', 'reviewed-contextual'] };
 /** In reviewed-core but not in the default list: left out where the policy must be no broader than the default. */
@@ -72,6 +75,8 @@ interface Spec {
     readonly fuzzy?: FuzzyOptions;
     /** Words of this selection matched in substring mode, with the fuzzy policy off. */
     readonly substring?: DictionarySelection;
+    /** Words shorter than this get the per-entry rule `fuzzy: false`, which is also faster than a minLength alone. */
+    readonly fuzzyOffBelow?: number;
     readonly classifyGate?: string;
 }
 const specs: Readonly<Record<PresetName, Spec>> = {
@@ -92,15 +97,15 @@ const specs: Readonly<Record<PresetName, Spec>> = {
         selection: expandedSelection, excluded: [], evasion: chatEvasion
     },
     'child-safe': {
-        summary: 'The chat policy plus bounded OSA fuzzy matching for words of seven or more letters and substring matching for severity-4 words. Gate results with classify() at mild and above.',
+        summary: 'The chat policy plus bounded OSA fuzzy matching for words of seven or more letters (shorter words carry fuzzy: false) and substring matching for severity-4 words. Gate results with classify() at mild and above.',
         selection: expandedSelection, excluded: [], evasion: chatEvasion, fuzzy: childFuzzy,
-        substring: { profiles: expandedSelection.profiles, minSeverity: 4 },
+        substring: { profiles: expandedSelection.profiles, minSeverity: 4 }, fuzzyOffBelow,
         classifyGate: 'Treat a classify() level of mild or above as blocked. unrated and unclassified are not clean: send them to review.'
     },
     strict: {
         summary: 'The child-safe policy plus leetspeak folding across separators (g-0-b-l-0-k). More matches, and a higher chance of false positives; not a more correct policy.',
         selection: expandedSelection, excluded: [], evasion: { ...chatEvasion, leetspeak: { maxTotal: 3 } }, fuzzy: childFuzzy,
-        substring: { profiles: expandedSelection.profiles, minSeverity: 4 },
+        substring: { profiles: expandedSelection.profiles, minSeverity: 4 }, fuzzyOffBelow,
         classifyGate: 'Treat a classify() level of mild or above as blocked. unrated and unclassified are not clean: send them to review.'
     }
 };
@@ -128,7 +133,9 @@ function resolve(name: PresetName): PresetDescription {
     const words = selectDictionary(spec.selection).filter((word) => !skip.has(word));
     const substring = spec.substring ? entriesFor(spec.substring, { mode: 'substring', fuzzy: false }).filter(({ word }) => !skip.has(word)) : [];
     const substringByWord = new Map(substring.map((entry) => [entry.word, entry]));
-    const entries = Object.freeze(words.map((word): DictionaryInput => substringByWord.get(word) ?? word));
+    const short = spec.fuzzyOffBelow === undefined ? new Map<string, DictionaryInput>()
+        : new Map(entriesFrom(words.filter((word) => [...word].length < spec.fuzzyOffBelow!), { fuzzy: false }).map((entry) => [entry.word, entry]));
+    const entries = Object.freeze(words.map((word): DictionaryInput => substringByWord.get(word) ?? short.get(word) ?? word));
     const evasion = spec.evasion && boundedEvasion(spec.evasion);
     const fuzzy = spec.fuzzy && boundedFuzzy(spec.fuzzy);
     const options: BadwordsOptions = {
@@ -137,7 +144,7 @@ function resolve(name: PresetName): PresetDescription {
     };
     const settings = deepFreeze({
         name, summary: spec.summary,
-        dictionary: { selection: copy(spec.selection), excluded: [...spec.excluded], words: entries.length, substringWords: substring.map(({ word }) => word) },
+        dictionary: { selection: copy(spec.selection), excluded: [...spec.excluded], words: entries.length, substringWords: substring.map(({ word }) => word), fuzzyOffBelow: spec.fuzzyOffBelow ?? null },
         mode: 'word' as const, normalization: 'standard' as const,
         evasion: spec.evasion ? copy(spec.evasion) : null, fuzzy: spec.fuzzy ? copy(spec.fuzzy) : null,
         allowPhrases: commonFalsePositives, maxMatches: 10_000, onMaxMatches: 'throw' as const,

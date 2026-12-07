@@ -197,6 +197,29 @@ test('dictionary selection per policy, and why a preset is no broader than the d
     assert.deepEqual([...rated4].sort(), [...substring].sort(), 'every severity-4 word is a substring word');
 });
 
+test('child-safe and strict give words shorter than seven letters the rule fuzzy: false, and no other preset has per-entry rules besides', () => {
+    for (const name of names) {
+        const description = describePreset(name);
+        const rules = description.entries.filter((entry) => typeof entry !== 'string');
+        if (!fuzzy.includes(name)) {
+            assert.deepEqual(rules, [], name);
+            assert.equal(description.dictionary.fuzzyOffBelow, null);
+            continue;
+        }
+        assert.equal(description.dictionary.fuzzyOffBelow, 7);
+        for (const entry of description.entries) {
+            const word = typeof entry === 'string' ? entry : entry.word;
+            const substring = description.dictionary.substringWords.includes(word);
+            if (substring) assert.deepEqual({ ...entry }, { word, mode: 'substring', fuzzy: false });
+            else if ([...word].length < 7) assert.deepEqual({ ...entry }, { word, fuzzy: false }, word);
+            else assert.equal(typeof entry, 'string', word);
+        }
+        const checker = createChecker(name);
+        assert.deepEqual(checker.entries.filter(({ word }) => word === 'goblok'), [{ word: 'goblok', fuzzy: false }]);
+        assert.deepEqual(checker.entries.filter(({ word }) => word === 'bajingan'), [{ word: 'bajingan' }]);
+    }
+});
+
 test('golden examples per policy', () => {
     const cases = {
         conservative: [
