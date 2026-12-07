@@ -303,11 +303,10 @@ export class Lanes {
         validateText(text);
         validateText(replacement);
         if (!text.length) return text;
-        const all: Array<{ start: number; end: number }> = [];
-        for (const { engine } of this.#lanes) for (const span of engine.spans(text, accept)) all.push(span);
-        all.sort((a, b) => a.end - b.end || a.start - b.start);
+        const found = this.#lanes.map(({ engine }) => engine.spans(text, accept)).filter((list) => list.length);
+        if (found.length < 2) return replaceSpans(text, found[0] ?? [], replacement);
         const spans: Array<{ start: number; end: number }> = [];
-        for (const span of all) mergeSpan(spans, span);
+        for (const span of found.flat().sort((a, b) => a.end - b.end || a.start - b.start)) mergeSpan(spans, span);
         return replaceSpans(text, spans, replacement);
     }
 

@@ -589,7 +589,11 @@ export class Engine {
         const native = accept || advanced ? undefined : this.#nativeFor(text, true);
         if (native === CLEAN) return [];
         if (native && !(native instanceof UnicodeView)) {
-            return Array.from(text.matchAll(native.censorPattern ?? this.#pattern(native)), (m) => ({ start: m.index, end: m.index + m[0].length }));
+            const pattern = native.censorPattern ?? this.#pattern(native);
+            const spans: Array<{ start: number; end: number }> = [];
+            pattern.lastIndex = 0;
+            for (let found = pattern.exec(text); found; found = pattern.exec(text)) spans.push({ start: found.index, end: found.index + found[0].length });
+            return spans;
         }
         return this.#spanList(text, accept, advanced, native);
     }

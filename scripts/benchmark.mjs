@@ -171,6 +171,15 @@ for (const length of [280, 4_000]) add(`fuzzy-substring-clean-${length}-flag`, '
 add('fuzzy-substring-typo-280-flag', 'placed', 280, 'flag', { options: { dictionary: ['goblok'], mode: 'substring' },
     position: 'middle', surface: 'kamugoblox', terms: terms('kamugoblox', 'goblok'), fuzzy: {} });
 add('fuzzy-substring-default-dictionary-clean-280-flag', 'clean', 280, 'flag', { options: { mode: 'substring' }, fuzzy: {} });
+// Mixed per-entry rules (#41): the default words, 20 substring entries and 5 fuzzy long words ('mixed-rules'), without the fuzzy words ('mixed-substring'), and as plain strings in one lane ('one-lane').
+for (const [prefix, dictionary] of [['mixed-rules', 'mixed-rules'], ['mixed-substring', 'mixed-substring'], ['one-lane', 'mixed-flat']]) {
+    for (const method of ['flag', 'censor']) add(`${prefix}-clean-280-${method}`, 'clean', 280, method, { dictionary });
+    add(`${prefix}-clean-4000-flag`, 'clean', 4_000, 'flag', { dictionary });
+    for (const method of ['flag', 'censor', 'analyze']) add(`${prefix}-matched-middle-280-${method}`, 'placed', 280, method,
+        { dictionary, position: 'middle', surface: 'goblok', terms: terms('goblok') });
+    for (const method of ['find', 'censor']) add(`${prefix}-dense-20000-${method}`, 'dense', 20_000, method, { dictionary, chunk: 'kontol goblok ngentot ',
+        terms: [{ surface: 'kontol', word: 'kontol', offset: 0 }, { surface: 'goblok', word: 'goblok', offset: 7 }, { surface: 'ngentot', word: 'ngentot', offset: 14 }] });
+}
 // Long unbroken runs (no spaces, no match) under each scanner.
 add('long-run-letters-64000-censor', 'long', 64_000, 'censor');
 add('long-run-letters-64000-find', 'long', 64_000, 'find');
@@ -326,6 +335,13 @@ async function measure(job) {
     if (job.dictionary === 'bridge-prefixes') options.dictionary =
         [...Array.from({ length: 128 }, (_, index) => 'a'.repeat(index + 1)), 'x', 'a x a'];
     if (job.dictionary === 'large-custom') options.dictionary = Array.from({ length: 10_000 }, (_, index) => `x${alphabeticId(index)}x`);
+    if (job.dictionary?.startsWith('mixed-')) {
+        const fuzzy = job.dictionary === 'mixed-rules' ? require('../dist/cjs/fuzzy.js').boundedFuzzy({}) : undefined;
+        const extra = [...Array.from({ length: 20 }, (_, index) => `zq${alphabeticId(index)}xq`), ...['zqwertyuiopa', 'zqasdfghjklb', 'zqzxcvbnmqwc', 'zqpoiuytrewd', 'zqlkjhgfdsae']];
+        const rules = job.dictionary === 'mixed-rules' || job.dictionary === 'mixed-substring';
+        options.dictionary = [...api.dictionary, ...extra.map((word, index) => !rules ? word
+            : index < 20 ? { word, mode: 'substring' } : job.dictionary === 'mixed-rules' ? { word, fuzzy } : word)];
+    }
     start = performance.now();
     const detector = new api.Badwords(options);
     const constructionUs = us(performance.now() - start);
