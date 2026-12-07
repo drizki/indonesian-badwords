@@ -15,8 +15,22 @@ choosing a policy.
 | Flag ambiguous vocabulary too | `dictionary: expandedDictionary` | Also flags literal uses such as `anjing peliharaan`. |
 | Select source-reviewed vocabulary | `dictionary: selectDictionary(...)` | Explicit profiles, categories, documented usage regions, and editorial severity. |
 
-These are choices you configure, rather than built-in light/moderate/strict
-presets. A severity threshold describes a dictionary sense, not the toxicity or
+For a ready-made combination, [start from a preset](presets.md) and tune it one
+word at a time:
+
+```ts
+import { createChecker } from 'indonesian-badwords/presets';
+
+const checker = createChecker('reviewed');
+checker.removeWords('goblok'); // your community uses it affectionately
+checker.addWords('sompret');
+checker.flag('dasar sompret'); // => true
+checker.flag('dasar goblok'); // => false
+```
+
+Change one word or one category, run [`evaluate()` and `compare()`](evaluation.md)
+on your own examples, and keep the change only if it fixes cases without breaking
+others. A severity threshold describes a dictionary sense, not the toxicity or
 intent of a message. [Dictionary selection](dictionaries.md) explains the tradeoffs.
 
 ## Keep exceptions local

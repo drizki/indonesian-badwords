@@ -20,13 +20,39 @@ use an original or anonymized example that preserves the behavior.
 `getMetadata` performs exact spelling lookup; it is not a detector. Use a text
 method to detect first, then look up the returned dictionary `word`.
 
+## A term is missing, or not flagged inside a phrase
+
+Since 2.8.0 some terms are gone from the default list, and a few are exempt inside
+known harmless phrases. Check the [list changes](../api.md#upgrading-to-28): a
+removed term such as `bodo` is not flagged at all, and a guarded term such as `tai`
+is not flagged inside `tai chi`, `coli` inside `e. coli`, and so on. Guards are
+literal, so `tai  chi` with two spaces or `E.coli` is still flagged. To restore:
+
+```ts
+import { Badwords, defaultAllowPhrases } from 'indonesian-badwords';
+
+const restored = new Badwords();
+restored.addWords('bodo'); // a removed term, keeping the guards
+restored.flag('dasar bodo'); // => true
+
+const unguarded = new Badwords({ allowPhrases: [] }); // all guards off
+unguarded.flag('latihan tai chi'); // => true
+
+const oneGuard = new Badwords({
+  allowPhrases: defaultAllowPhrases.filter((phrase) => phrase !== 'tai chi'),
+});
+oneGuard.flag('latihan tai chi'); // => true
+oneGuard.flag('escherichia coli'); // => false
+```
+
 ## Ordinary text was flagged
 
 Expanded dictionaries include literal terms such as `anjing`. Substring mode
 can match `asu` inside `asusila`. Fuzzy matching can match `kontrol` against
 `kontol`. Narrow the dictionary, use word mode, or reduce explicit tolerance.
 A known phrase can exempt a specific expression while retaining detection
-elsewhere. Avoid removing a word globally when only one phrase needs an exception.
+elsewhere (`new Badwords()` already does this for `tai chi`, `e. coli` and a few
+more). A [preset](presets.md) can be tuned one word at a time instead. Avoid removing a word globally when only one phrase needs an exception.
 
 ## Censorship or counts look unexpected
 

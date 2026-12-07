@@ -304,10 +304,11 @@ import { createChecker } from 'indonesian-badwords/presets';
 const checker = createChecker('chat');
 checker.removeWords('sinting');
 checker.addWords('sompret');
-checker.addWords({ word: 'tai', mode: 'substring' }); // one word with its own rule
+checker.addWords({ word: 'kontol', mode: 'substring' }); // one word with its own rule
 checker.flag('dasar sompret'); // => true
 checker.flag('dasar sinting'); // => false
-checker.flag('Pantai'); // => true
+checker.flag('kontolnya'); // => true
+checker.flag('Pantai'); // => false
 createChecker('chat').flag('dasar sompret'); // => false
 createChecker('chat').flag('dasar sinting'); // => true
 ```

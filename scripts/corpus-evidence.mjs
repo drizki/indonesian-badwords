@@ -123,7 +123,6 @@ export function thresholdReport(baseline, corpus) {
     const after = afterOutcomes(recipe, corpus);
     const changes = [...prev.fixed, ...prev.broken, ...prev.shifted];
     const was = id => changes.find(c => c[0] === id)?.[1] ?? after.get(id);
-    const inSplit = split => ([id]) => cases.get(id).split === split;
     const lost = prev.broken.filter(c => c[1] === 'tp' && c[2] === 'fn').map(([id, , , words]) => ({ id, split: cases.get(id).split, words, reason: lossReason(words, bySurface), approved: approved.has(id) }));
     const newBenign = prev.broken.filter(c => c[1] === 'tn' && c[2] === 'fp').map(([id]) => ({ id, split: cases.get(id).split }));
     const strata = [];

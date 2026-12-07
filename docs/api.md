@@ -83,8 +83,9 @@ matching options for one word. A field left out inherits the checker option.
 import { Badwords } from 'indonesian-badwords';
 
 const checker = new Badwords();
-checker.addWords({ word: 'tai', mode: 'substring' }); // replaces the default rule of 'tai'
-checker.flag('Pantai'); // => true
+checker.addWords({ word: 'kontol', mode: 'substring' }); // replaces the default rule of 'kontol'
+checker.flag('kontolnya'); // => true
+checker.flag('Pantai'); // => false
 ```
 
 Words that share a rule share one matcher (a "lane"); a checker without any
@@ -176,6 +177,35 @@ const snapshot = custom.dict; // a copy; changing it does not mutate the checker
 Entries are trimmed, normalized using the configured settings, and deduplicated.
 Blank entries are ignored. Invalid types throw `TypeError` before any mutation.
 `addWords` and `removeWords` are also named exports that change the shared default.
+
+## Upgrading to 2.8
+
+2.8.0 is a minor release with one intentional behavior change: the default list
+changed. Types and call signatures are unchanged; `via` only gains `folds` when you
+opt in to `leetspeak` in an evasion policy.
+
+- Removed from `dictionary` and `expandedDictionary`: `bodo`, `kemplu`, `gebleh`,
+  `tolir`, `tiembokne`. Removed from `expandedDictionary` only: `cibrit`, `mukil`,
+  `bengek`, `benges`, `buntal`, `cepu`, `cilaka`, `jambret`, `mewek`, `nggateli`.
+- Guarded in the default checker (not flagged inside the listed phrase, flagged
+  everywhere else): `tai` (`tai chi`), `coli` (`e. coli`, `escherichia coli`), `ewe`
+  (`cull ewe`), `idiot` (`idiot savant`), `sontoloyo` (`tari sontoloyo`), `cibay`
+  (`bala-bala dan cibay`) and `bodoh` (`bodoh amat`).
+
+To keep the 2.7.0 behavior for a term, restore it or switch the guards off:
+
+```ts
+import { Badwords } from 'indonesian-badwords';
+
+const checker = new Badwords({ allowPhrases: [] }); // no guards, as in 2.7.0
+checker.addWords(['bodo', 'kemplu']); // restore removed terms
+checker.flag('latihan tai chi'); // => true
+checker.flag('dasar bodo'); // => true
+```
+
+See [dictionaries](guides/dictionaries.md#guards-and-removed-terms) and
+[allow phrases](guides/exceptions.md#built-in-guards) for the details, including why a
+copied list gets no guards.
 
 ## Presets
 
