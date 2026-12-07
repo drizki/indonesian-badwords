@@ -238,19 +238,17 @@ export class Lanes {
     flag(text: string, options?: CheckOptions): boolean {
         validateText(text);
         const accept = this.#accept(text, options);
-        return this.#lanes.some(({ engine }) => engine.test(text, accept));
+        for (const { engine } of this.#lanes) if (engine.test(text, accept)) return true;
+        return false;
     }
 
     /** Each lane keeps its own first maxMatches, so the merged first maxMatches is among them. */
     #locate(text: string, accept: MatchAcceptance | undefined, mode: MaxMatchesMode | undefined): FindResult {
+        const parts = this.#lanes.map(({ engine }) => engine.locate(text, accept, mode)).filter((part) => part.length);
+        if (parts.length < 2) return parts[0] ?? [] as unknown as FindResult;
         const rank = this.#rank();
-        const all: FindResult = [];
-        let truncated = false;
-        for (const { engine } of this.#lanes) {
-            const part = engine.locate(text, accept, mode);
-            if (part.truncated) truncated = true;
-            for (const match of part) all.push(match);
-        }
+        const all = parts.flat() as FindResult;
+        let truncated = parts.some((part) => part.truncated);
         all.sort((a, b) => a.index - b.index || rank.get(a.word)! - rank.get(b.word)! || a.end - b.end);
         if (all.length > this.#base.maxMatches) {
             if ((mode ?? this.#base.onMaxMatches) !== 'truncate') throw matchLimitError();
@@ -303,10 +301,11 @@ export class Lanes {
         validateText(text);
         validateText(replacement);
         if (!text.length) return text;
-        const found = this.#lanes.map(({ engine }) => engine.spans(text, accept)).filter((list) => list.length);
-        if (found.length < 2) return replaceSpans(text, found[0] ?? [], replacement);
+        // A lane that matches alone renders through its own native path; only overlapping lanes need merged spans.
+        const hit = this.#lanes.filter(({ engine }) => engine.test(text, accept));
+        if (hit.length < 2) return hit[0] ? hit[0].engine.render(text, replacement, accept) : text;
         const spans: Array<{ start: number; end: number }> = [];
-        for (const span of found.flat().sort((a, b) => a.end - b.end || a.start - b.start)) mergeSpan(spans, span);
+        for (const span of hit.flatMap(({ engine }) => engine.spans(text, accept)).sort((a, b) => a.end - b.end || a.start - b.start)) mergeSpan(spans, span);
         return replaceSpans(text, spans, replacement);
     }
 

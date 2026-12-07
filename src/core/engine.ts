@@ -580,28 +580,28 @@ export class Engine {
         return renderSpans(text, spans, replacement, within);
     }
 
-    /** Merged source spans of every occurrence, in source order. */
-    spans(text: string, accept?: MatchAcceptance): Array<{ start: number; end: number }> {
+    /** The fast-path decision shared by spans() and render(); undefined when nothing can match. */
+    #plan(text: string, accept?: MatchAcceptance): { advanced?: boolean; native?: NativeMatcher | UnicodeView } | undefined {
         validateText(text);
-        if (!text.length || !this.#dictionary.size) return [];
+        if (!text.length || !this.#dictionary.size) return;
         const advanced = this.#evasion?.potential(text);
-        if (!advanced && this.#longWord(text)) return [];
+        if (!advanced && this.#longWord(text)) return;
         const native = accept || advanced ? undefined : this.#nativeFor(text, true);
-        if (native === CLEAN) return [];
-        if (native && !(native instanceof UnicodeView)) {
-            const pattern = native.censorPattern ?? this.#pattern(native);
-            const spans: Array<{ start: number; end: number }> = [];
-            pattern.lastIndex = 0;
-            for (let found = pattern.exec(text); found; found = pattern.exec(text)) spans.push({ start: found.index, end: found.index + found[0].length });
-            return spans;
-        }
-        return this.#spanList(text, accept, advanced, native);
+        if (native !== CLEAN) return { advanced, native: native as NativeMatcher | UnicodeView | undefined };
     }
 
-    #spanList(text: string, accept: MatchAcceptance | undefined, advanced: boolean | undefined,
-        native: UnicodeView | undefined): Array<{ start: number; end: number }> {
+    /** Merged source spans of every occurrence, in source order. */
+    spans(text: string, accept?: MatchAcceptance): Array<{ start: number; end: number }> {
+        const plan = this.#plan(text, accept);
+        return plan ? this.#cover(text, accept, plan) : [];
+    }
+    #cover(text: string, accept: MatchAcceptance | undefined, { advanced, native }: { advanced?: boolean; native?: NativeMatcher | UnicodeView }): Array<{ start: number; end: number }> {
         const spans: Array<{ start: number; end: number }> = [];
-        if (native) native.scan((match) => { mergeSpan(spans, match); });
+        if (native && !(native instanceof UnicodeView)) {
+            const pattern = native.censorPattern ?? this.#pattern(native);
+            pattern.lastIndex = 0;
+            for (let found = pattern.exec(text); found; found = pattern.exec(text)) spans.push({ start: found.index, end: found.index + found[0].length });
+        } else if (native) native.scan((match) => { mergeSpan(spans, match); });
         else this.scan(text, (match) => { mergeSpan(spans, match); }, true, !accept, accept, false, advanced);
         return spans;
     }
@@ -609,21 +609,21 @@ export class Engine {
     /** Replace merged spans in source order; adjacent occurrences stay separate. */
     censor(text: string, replacement: string | ((context: DetailedCensorContext) => string) = '***', options?: CheckOptions): string {
         const accept = this.#acceptance(text, options);
-        if (typeof replacement === 'function') return this.#censorCallback(text, replacement, accept);
-        validateText(text);
+        return typeof replacement === 'function' ? this.#censorCallback(text, replacement, accept) : this.render(text, replacement, accept);
+    }
+    /** censor() with a string replacement and the call's acceptance already prepared. */
+    render(text: string, replacement: string, accept?: MatchAcceptance): string {
         validateText(replacement);
-        if (!text.length || !this.#dictionary.size) return text;
-        const advanced = this.#evasion?.potential(text);
-        if (!advanced && this.#longWord(text)) return text;
-        const native = accept || advanced ? undefined : this.#nativeFor(text, true);
-        if (native === CLEAN) return text;
+        const plan = this.#plan(text, accept);
+        if (!plan) return text;
+        const { native } = plan;
         if (native && !(native instanceof UnicodeView)) {
             // Native replacement strings interpret $&, $1, $` and $'. Escape
             // dollars once so the public replacement remains entirely literal.
             return text.replace(native.censorPattern ?? this.#pattern(native),
                 replacement.includes('$') ? replacement.split('$').join('$$') : replacement);
         }
-        return replaceSpans(text, this.#spanList(text, accept, advanced, native), replacement);
+        return replaceSpans(text, this.#cover(text, accept, plan), replacement);
     }
     /**
      * Scan once for source spans, unique words, counts and censored output. `censored` always covers every match.
