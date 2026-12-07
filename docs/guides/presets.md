@@ -57,11 +57,11 @@ it, when you do not.
 | [`reviewed`](#reviewed) | reviewed core | no | no | The suggested starting point |
 | [`expanded`](#expanded) | reviewed core and contextual | no | no | More words, more literal-use matches |
 | [`chat`](#chat) | reviewed core and contextual | separators, repeats, look-alikes | no | Disguised spellings in messages |
-| [`child-safe`](#child-safe) | reviewed core and contextual | as `chat` | OSA, 1 edit | More recall; gate with `classify()` |
-| [`strict`](#strict) | reviewed core and contextual | as `chat`, plus leetspeak across separators | OSA, 1 edit | The widest net |
+| [`child-safe`](#child-safe) | reviewed core and contextual | as `chat` | no | `chat` plus substring severity-4 words; gate with `classify()` |
+| [`strict`](#strict) | reviewed core and contextual | as `chat`, plus leetspeak across separators | OSA, 1 edit | The widest net, and the slowest |
 
 Every preset uses standard normalization, whole-word matching (except the four
-substring words noted under `child-safe`), the shared guard phrases, and
+substring words of `child-safe` and `strict`), the shared guard phrases, and
 `maxMatches: 10000` that throws a `RangeError` past the limit. `createChecker`
 accepts only `{ maxMatches, onMaxMatches }` as a second argument; anything else
 throws a `TypeError`, as does an unknown name.
@@ -75,7 +75,13 @@ and inserted between the markers; until then the marker says so.
 ### `conservative`
 
 <!-- presets-accuracy:conservative:begin -->
-> **False-positive rate on the corpus:** pending the corpus run. It will state the rate, `n` (benign cases scored), the 95% Wilson interval, the recall against the default list and the flag cases this preset gives up.
+> **False-positive rate on the corpus, holdout:** benign cases flagged: 5% (1%–24%) 1/20. Dev: benign cases flagged: 2% (0%–11%) 1/47. The default list: holdout 5% (1%–24%) 1/20, dev 21% (12%–35%) 10/47.
+>
+> **Recall:** holdout 46% (29%–65%) 12/26; dev 19% (11%–30%) 11/59; the default list: holdout 73% (54%–86%) 19/26, dev 54% (42%–66%) 32/59.
+>
+> **Against the default list:** flag cases it gives up, holdout `reg-naskeleng-cai`, `friendly-bujug-buset`, `social-dasar-idiot`, `abuse-coli-kamar`, `abuse-nyepong-om`, `abuse-sepong-sana`, `abuse-ngehe-telat`, dev `abuse-sontoloyo`, `friendly-anjir-keren`, `friendly-anjay-mantap`, `friendly-bejir-seriusan`, `social-pelakor-tahu-diri`, `social-kamu-bodoh`, `abuse-ewe-ajak`, `abuse-cibay-nipu`, `reg-koplok-siah`, `abuse-pecun-dasar`, `abuse-pepek-lu`, `reg-heunceut-siah`, `reg-balegug-maneh`, `reg-bedegong-siah`, `abuse-gebleg-kabur`, `abuse-cibai-motor`, `abuse-ewean-chat`, `abuse-bispak-cewek`, `abuse-sinting-dasar`, `friendly-araranjay-telat`, `reg-goblik-siah`; flag cases it gains, holdout none, dev none. Its holdout false positives are a subset of the default's (T7).
+>
+> Corpus: 158 cases, 16 labels still `proposed` (provisional); `n` above is the number of scored cases. See [accuracy](../accuracy.md).
 <!-- presets-accuracy:conservative:end -->
 
 | Setting | Value |
@@ -103,7 +109,13 @@ checker.flag('Dasar sinting'); // => false
 ### `reviewed`
 
 <!-- presets-accuracy:reviewed:begin -->
-> **False-positive rate on the corpus:** pending the corpus run. It will state the rate, `n` (benign cases scored), the 95% Wilson interval, the recall against the default list and the flag cases this preset gives up.
+> **False-positive rate on the corpus, holdout:** benign cases flagged: 5% (1%–24%) 1/20. Dev: benign cases flagged: 2% (0%–11%) 1/47. The default list: holdout 5% (1%–24%) 1/20, dev 21% (12%–35%) 10/47.
+>
+> **Recall:** holdout 46% (29%–65%) 12/26; dev 24% (15%–36%) 14/59; the default list: holdout 73% (54%–86%) 19/26, dev 54% (42%–66%) 32/59.
+>
+> **Against the default list:** flag cases it gives up, holdout `reg-naskeleng-cai`, `friendly-bujug-buset`, `social-dasar-idiot`, `abuse-coli-kamar`, `abuse-nyepong-om`, `abuse-sepong-sana`, `abuse-ngehe-telat`, dev `abuse-sontoloyo`, `social-pelakor-tahu-diri`, `social-kamu-bodoh`, `abuse-ewe-ajak`, `abuse-cibay-nipu`, `reg-koplok-siah`, `abuse-pecun-dasar`, `abuse-pepek-lu`, `reg-heunceut-siah`, `reg-balegug-maneh`, `reg-bedegong-siah`, `abuse-gebleg-kabur`, `abuse-cibai-motor`, `abuse-ewean-chat`, `abuse-bispak-cewek`, `abuse-sinting-dasar`, `friendly-araranjay-telat`, `reg-goblik-siah`; flag cases it gains, holdout none, dev none. Its holdout false positives are a subset of the default's (T7).
+>
+> Corpus: 158 cases, 16 labels still `proposed` (provisional); `n` above is the number of scored cases. See [accuracy](../accuracy.md).
 <!-- presets-accuracy:reviewed:end -->
 
 | Setting | Value |
@@ -135,7 +147,13 @@ checker.flag('Dasar goooblok'); // => false
 ### `expanded`
 
 <!-- presets-accuracy:expanded:begin -->
-> **False-positive rate on the corpus:** pending the corpus run. It will state the rate, `n` (benign cases scored), the 95% Wilson interval, the recall against the default list and the flag cases this preset gives up.
+> **False-positive rate on the corpus, holdout:** benign cases flagged: 10% (3%–30%) 2/20. Dev: benign cases flagged: 38% (26%–53%) 18/47. The default list: holdout 5% (1%–24%) 1/20, dev 21% (12%–35%) 10/47.
+>
+> **Recall:** holdout 81% (62%–91%) 21/26; dev 54% (42%–66%) 32/59; the default list: holdout 73% (54%–86%) 19/26, dev 54% (42%–66%) 32/59.
+>
+> **Against the default list:** flag cases it gives up, holdout `reg-naskeleng-cai`, dev `abuse-cibay-nipu`, `reg-heunceut-siah`, `reg-balegug-maneh`, `reg-bedegong-siah`, `abuse-gebleg-kabur`, `abuse-cibai-motor`, `reg-goblik-siah`; flag cases it gains, holdout `reg-pantek-minang`, `abuse-kampret-lu`, `friendly-cuk-mangan`, dev `reg-asu-tenan`, `reg-ndasmu-mikir`, `reg-matamu-ngawur`, `reg-anjing-sia`, `reg-bodat-kau`, `obf-anjing-leet`, `friendly-edan-apik`. It is not held to the holdout subset rule (T7) and does not claim to be more correct.
+>
+> Corpus: 158 cases, 16 labels still `proposed` (provisional); `n` above is the number of scored cases. See [accuracy](../accuracy.md).
 <!-- presets-accuracy:expanded:end -->
 
 | Setting | Value |
@@ -162,7 +180,13 @@ checker.flag('Cull ewe dan idiot savant'); // => false
 ### `chat`
 
 <!-- presets-accuracy:chat:begin -->
-> **False-positive rate on the corpus:** pending the corpus run. It will state the rate, `n` (benign cases scored), the 95% Wilson interval, the recall against the default list and the flag cases this preset gives up.
+> **False-positive rate on the corpus, holdout:** benign cases flagged: 10% (3%–30%) 2/20. Dev: benign cases flagged: 38% (26%–53%) 18/47. The default list: holdout 5% (1%–24%) 1/20, dev 21% (12%–35%) 10/47.
+>
+> **Recall:** holdout 81% (62%–91%) 21/26; dev 63% (50%–74%) 37/59; the default list: holdout 73% (54%–86%) 19/26, dev 54% (42%–66%) 32/59.
+>
+> **Against the default list:** flag cases it gives up, holdout `reg-naskeleng-cai`, dev `abuse-cibay-nipu`, `reg-heunceut-siah`, `reg-balegug-maneh`, `reg-bedegong-siah`, `abuse-gebleg-kabur`, `abuse-cibai-motor`, `reg-goblik-siah`; flag cases it gains, holdout `reg-pantek-minang`, `abuse-kampret-lu`, `friendly-cuk-mangan`, dev `reg-asu-tenan`, `reg-ndasmu-mikir`, `reg-matamu-ngawur`, `reg-anjing-sia`, `reg-bodat-kau`, `obf-goblokkk-stretched`, `obf-goblok-hyphen`, `obf-kontol-spaced`, `obf-anjing-dots`, `obf-anjing-leet`, `obf-ngentot-stretched`, `friendly-edan-apik`. It is not held to the holdout subset rule (T7) and does not claim to be more correct.
+>
+> Corpus: 158 cases, 16 labels still `proposed` (provisional); `n` above is the number of scored cases. See [accuracy](../accuracy.md).
 <!-- presets-accuracy:chat:end -->
 
 | Setting | Value |
@@ -191,59 +215,78 @@ checker.flag('Dasar bajingen kamu'); // => false
 ### `child-safe`
 
 <!-- presets-accuracy:child-safe:begin -->
-> **False-positive rate on the corpus:** pending the corpus run. It will state the rate, `n` (benign cases scored), the 95% Wilson interval, the recall against the default list and the flag cases this preset gives up.
+> **False-positive rate on the corpus, holdout:** benign cases flagged: 10% (3%–30%) 2/20. Dev: benign cases flagged: 38% (26%–53%) 18/47. The default list: holdout 5% (1%–24%) 1/20, dev 21% (12%–35%) 10/47.
+>
+> **Recall:** holdout 81% (62%–91%) 21/26; dev 63% (50%–74%) 37/59; the default list: holdout 73% (54%–86%) 19/26, dev 54% (42%–66%) 32/59.
+>
+> **Against the default list:** flag cases it gives up, holdout `reg-naskeleng-cai`, dev `abuse-cibay-nipu`, `reg-heunceut-siah`, `reg-balegug-maneh`, `reg-bedegong-siah`, `abuse-gebleg-kabur`, `abuse-cibai-motor`, `reg-goblik-siah`; flag cases it gains, holdout `reg-pantek-minang`, `abuse-kampret-lu`, `friendly-cuk-mangan`, dev `reg-asu-tenan`, `reg-ndasmu-mikir`, `reg-matamu-ngawur`, `reg-anjing-sia`, `reg-bodat-kau`, `obf-goblokkk-stretched`, `obf-goblok-hyphen`, `obf-kontol-spaced`, `obf-anjing-dots`, `obf-anjing-leet`, `obf-ngentot-stretched`, `friendly-edan-apik`. It is not held to the holdout subset rule (T7) and does not claim to be more correct.
+>
+> Corpus: 158 cases, 16 labels still `proposed` (provisional); `n` above is the number of scored cases. See [accuracy](../accuracy.md).
 <!-- presets-accuracy:child-safe:end -->
 
 | Setting | Value |
 | --- | --- |
-| Dictionary | As `expanded`: 265 words, with per-entry rules below |
+| Dictionary | As `expanded`: 265 words, with the per-entry rule below |
 | Normalization | `standard` |
 | Matching | Whole words; `cuki mai`, `cukimai`, `cukima`, `cukimay` match inside longer text (`mode: 'substring'`), the only severity-4 words, none with a recorded literal use |
 | Evasion | As `chat` |
-| Fuzzy | OSA, 1 edit, `minLength: 7`; words shorter than seven letters carry `fuzzy: false`, and so do the substring words; limits as the library defaults (1,000,000 units, 4,096 states, 10,000,000 steps, 100,000 candidates) |
+| Fuzzy | None |
 | Exceptions | `commonFalsePositives` as `allowPhrases` |
-| Budgets | As `chat`; a `FuzzyLimitError` or `EvasionLimitError` past a limit |
+| Budgets | As `chat` |
 
-A 1-edit fuzzy rule turns short everyday words into matches (`sampai` for
-`sampah`, `kontrol` for `kontol`), which is why the shorter words are exempt;
-longer words still have neighbours, so expect some false positives and review
-them. Gate on `classify()`, below. Cost is high: see [Cost](#cost).
+The `chat` policy plus the one rule that matters for children's content: the
+severity-4 words match inside longer text, so `kamucukimaixx` is caught. It has no
+fuzzy matching on purpose. On the development split a 1-edit fuzzy rule added two
+benign false positives for two more flag cases at about a thousand times the cost,
+so that trade is left to [`strict`](#strict). Gate on `classify()`, below.
 
 ```ts
 import { createChecker } from 'indonesian-badwords/presets';
 
 const checker = createChecker('child-safe');
-checker.censor('Dasar bajingen kamu'); // => 'Dasar *** kamu'
-checker.flag('Dasar goblox'); // => false
+checker.censor('Dasar g-o-b-l-o-k kamu'); // => 'Dasar *** kamu'
+checker.flag('Dasar bajingen'); // => false
 checker.censor('Dasar kamucukimaixx'); // => 'Dasar kamu***xx'
 ```
 
 ### `strict`
 
 <!-- presets-accuracy:strict:begin -->
-> **False-positive rate on the corpus:** pending the corpus run. It will state the rate, `n` (benign cases scored), the 95% Wilson interval, the recall against the default list and the flag cases this preset gives up.
+> **False-positive rate on the corpus, holdout:** benign cases flagged: 20% (8%–42%) 4/20. Dev: benign cases flagged: 43% (30%–57%) 20/47. The default list: holdout 5% (1%–24%) 1/20, dev 21% (12%–35%) 10/47.
+>
+> **Recall:** holdout 85% (66%–94%) 22/26; dev 73% (60%–83%) 43/59; the default list: holdout 73% (54%–86%) 19/26, dev 54% (42%–66%) 32/59.
+>
+> **Against the default list:** flag cases it gives up, holdout none, dev `abuse-cibay-nipu`, `reg-heunceut-siah`, `reg-bedegong-siah`, `abuse-gebleg-kabur`, `abuse-cibai-motor`, `reg-goblik-siah`; flag cases it gains, holdout `reg-pantek-minang`, `abuse-kampret-lu`, `friendly-cuk-mangan`, dev `reg-asu-tenan`, `reg-ndasmu-mikir`, `reg-matamu-ngawur`, `reg-anjing-sia`, `reg-bodat-kau`, `obf-goblokkk-stretched`, `obf-goblok-hyphen`, `obf-kontol-spaced`, `obf-anjing-dots`, `obf-anjing-leet`, `obf-ngentot-stretched`, `friendly-edan-apik`, `reg-nggateli-kowe`, `obf-goblok-leet-hyphen`, `obf-goblok-leet-dots`, `obf-kontol-leet-mixed`, `obf-anjing-leet-dots`. It is not held to the holdout subset rule (T7) and does not claim to be more correct.
+>
+> Corpus: 158 cases, 16 labels still `proposed` (provisional); `n` above is the number of scored cases. See [accuracy](../accuracy.md).
 <!-- presets-accuracy:strict:end -->
 
 | Setting | Value |
 | --- | --- |
 | Dictionary | As `child-safe` |
 | Normalization | `standard` |
-| Matching | As `child-safe` |
+| Matching | As `child-safe`; the substring words also carry `fuzzy: false` |
 | Evasion | As `chat`, plus [`leetspeak: { maxTotal: 3 }`](evasion.md#leetspeak-across-separators): digits and `@ $ (` fold across separators |
-| Fuzzy | As `child-safe` |
+| Fuzzy | OSA, 1 edit, `minLength: 7`; words shorter than seven letters carry `fuzzy: false`; limits as the library defaults (1,000,000 units, 4,096 states, 10,000,000 steps, 100,000 candidates) |
 | Exceptions | `commonFalsePositives` as `allowPhrases` |
-| Budgets | As `child-safe` |
+| Budgets | As `chat`; a `FuzzyLimitError` or `EvasionLimitError` past a limit |
 
-Adds `g-0-b-l-0-k` and `g-o-b-l-0-k`. Folding across separators has a
-false-positive cost on codes, prices and dates; the corpus has cases for those,
-and the setting stays inside the three-fold budget. This is the widest net of the
-six, not the most accurate one.
+Adds `g-0-b-l-0-k` and `g-o-b-l-0-k`, and typos one edit away (`bajingen`). It is
+the one preset that trades precision and speed for recall: read its false-positive
+rate above before using it, and see [Cost](#cost). A 1-edit fuzzy rule turns short
+everyday words into matches (`sampai` for `sampah`), which is why the shorter words
+are exempt; longer words still have neighbours, so expect false positives and review
+them. Folding across separators has a false-positive cost on codes, prices and
+dates; the corpus has cases for those, and the setting stays inside the three-fold
+budget. This is the widest net of the six, not the most accurate one. Gate on
+`classify()`, below.
 
 ```ts
 import { createChecker } from 'indonesian-badwords/presets';
 
 const checker = createChecker('strict');
 checker.censor('Dasar g-0-b-l-0-k kamu'); // => 'Dasar *** kamu'
+checker.censor('Dasar bajingen kamu'); // => 'Dasar *** kamu'
 checker.flag('Harga 3.000 dan kode 12-34-56'); // => false
 ```
 
@@ -348,20 +391,22 @@ you also want to know how much the score could not rate. See
 Measured with `node scripts/benchmark.mjs` on Node.js 26, one workstation; they
 are for orders of magnitude, not a promise. A clean query is 280 characters.
 
-| Preset | Construct | First query | Clean query | Heap kept |
-| --- | --- | --- | --- | --- |
-| default (for reference) | 0.03 ms | 0.3 ms | 0.5 µs | 0.3 MiB |
-| `conservative`, `reviewed`, `expanded` | 0.7 to 0.8 ms | 1.4 to 2.0 ms | 0.6 µs | 0.8 to 0.9 MiB |
-| `chat` | 10 ms | 2.7 ms | 4 µs | 1.5 MiB |
-| `child-safe`, `strict` | 13 to 14 ms | 7 ms | 0.7 to 0.8 ms (11 ms for 4 KB) | 2.2 MiB; about 150 MiB peak while compiling |
+| Preset | Construct | First query | Clean query | 4 KB clean query | Heap kept |
+| --- | --- | --- | --- | --- | --- |
+| default (for reference) | 0.03 ms | 0.3 ms | 0.5 µs | 5 µs | 0.3 MiB |
+| `conservative`, `reviewed`, `expanded` | 0.75 to 0.82 ms | 0.2 to 0.7 ms | 0.5 µs | 5 µs | 0.9 MiB |
+| `chat` | 10 ms | 2.6 ms | 4 µs | 44 µs | 1.6 MiB |
+| `child-safe` | 11 ms | 3.1 ms | 10 µs | 120 µs | 1.9 MiB |
+| `strict` | 14 ms | 4.4 ms | 0.83 ms | 11 ms | 2.3 MiB; about 150 MiB peak while compiling |
 
 Importing `indonesian-badwords/presets` costs about 6 ms the first time, because it
 loads the metadata, evasion and fuzzy modules it reuses. The resolved dictionaries
 are computed once per process and cached, frozen; a call builds a new checker from
 them, and the construction figures above are paid per call, so create one checker
-per policy and reuse it. The fuzzy presets are roughly 200 times slower than
-`chat` and 1,000 times slower than the plain presets on clean text; use them where that is acceptable (a moderation queue),
-not on a hot path. See [Performance](../performance.md) for the method.
+per policy and reuse it. `strict` is roughly 200 times slower than `chat` and 80
+times slower than `child-safe` on clean text; use it where that is acceptable (a
+moderation queue), not on a hot path. See [Performance](../performance.md) for the
+method.
 
 ## SemVer and policy evolution
 

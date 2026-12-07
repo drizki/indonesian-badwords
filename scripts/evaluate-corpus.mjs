@@ -2,19 +2,31 @@
 //   node scripts/evaluate-corpus.mjs            print the report
 //   node scripts/evaluate-corpus.mjs --write    regenerate evaluation/baseline.json and the generated blocks in docs/accuracy.md and docs/evaluation-protocol.md
 //   node scripts/evaluate-corpus.mjs --check    fail if any of them differs from what the current build computes
+// BADWORDS_BASELINE=<unpacked previous package> recomputes the committed before/after comparison with that package (any of the three modes);
+// without it --write and --check keep the committed comparison and verify it against the current results (what they can without the package).
 // Deterministic, offline and not timed. Run `npm run build` first (npm run evaluate:corpus does).
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { Badwords, expandedDictionary } from '../dist/esm/index.js';
 import { boundedEvasion, latinLookalikes } from '../dist/esm/evasion.js';
 import { boundedFuzzy } from '../dist/esm/fuzzy.js';
 import { evaluate } from '../dist/esm/evaluate.js';
+import { createChecker, describePreset, presetNames } from '../dist/esm/presets.js';
 import { reviewedDictionary, reviewedExpandedDictionary } from '../dist/esm/metadata.js';
+import { computeBefore, verifyBefore, renderEvidence, renderPresetBlock } from './corpus-evidence.mjs';
 import { catalogUrl, loadCorpus, runCorpus, splitReport, validateCorpus, writeFileAtomic, QUALIFIED_FLOOR, SALT } from './corpus-eval.mjs';
 
 export const baselineUrl = new URL('../evaluation/baseline.json', import.meta.url);
 export const pageUrl = new URL('../docs/accuracy.md', import.meta.url);
 export const protocolUrl = new URL('../docs/evaluation-protocol.md', import.meta.url);
+export const presetsUrl = new URL('../docs/guides/presets.md', import.meta.url);
+
+/** A digest of a preset's whole documented design, so the baseline records which design the holdout was scored for (T8). */
+const designDigest = name => {
+  const { options, ...design } = describePreset(name);
+  return createHash('sha256').update(JSON.stringify(design)).digest('hex').slice(0, 12);
+};
 
 /** Each recipe is copied from the documentation named in `source`. */
 export const recipes = [
@@ -39,6 +51,7 @@ export const recipes = [
     }),
   },
   { id: 'substring', label: 'Expanded, substring mode', source: 'docs/api.md, "Substring mode"', make: () => new Badwords({ dictionary: expandedDictionary, mode: 'substring' }) },
+  ...presetNames.map(name => ({ id: `preset-${name}`, label: `Preset ${name}`, source: `docs/guides/presets.md, "${name}" (\`createChecker('${name}')\`)`, make: () => createChecker(name), design: () => designDigest(name) })),
 ];
 
 /** The maintainer-decided #56 terms, read from the catalog `recommendation` field (drafts are not decisions), grouped as the issue groups them. */
@@ -81,7 +94,7 @@ const dropDevDetail = result => {
   return { splits: compact, uncertain };
 };
 
-export function buildBaseline(corpus = loadCorpus(), recipeList = recipes) {
+export function buildBaseline(corpus = loadCorpus(), recipeList = recipes, before = null) {
   const problems = validateCorpus(corpus);
   if (problems.length) throw new Error(`Invalid corpus:\n${problems.join('\n')}`);
   const count = pick => corpus.cases.filter(pick).length;
@@ -109,7 +122,8 @@ export function buildBaseline(corpus = loadCorpus(), recipeList = recipes) {
       })])),
       review: corpus.review,
     },
-    recipes: recipeList.map(({ id, label, source, make }) => ({ id, label, source, ...dropDevDetail(runCorpus(make(), corpus)) })),
+    recipes: recipeList.map(({ id, label, source, make, design }) => ({ id, label, source, ...(design && { design: design() }), ...dropDevDetail(runCorpus(make(), corpus)) })),
+    ...(before && { before }),
   };
 }
 
@@ -227,24 +241,50 @@ export function replaceBlock(text, name, content) {
   return `${text.slice(0, a + start.length)}\n\n${content}\n\n${text.slice(b)}`;
 }
 
-export function renderPage(baseline, page = readFileSync(pageUrl, 'utf8')) {
-  return replaceBlock(replaceBlock(page, 'status', renderStatus(baseline)), 'tables', renderTables(baseline));
+export function renderPage(baseline, page = readFileSync(pageUrl, 'utf8'), corpus = loadCorpus()) {
+  return replaceBlock(replaceBlock(replaceBlock(page, 'status', renderStatus(baseline)), 'tables', renderTables(baseline)), 'evidence', renderEvidence(baseline, corpus) || 'No before/after comparison has been recorded.');
 }
 export function renderProtocol(baseline, protocol = readFileSync(protocolUrl, 'utf8')) {
   return replaceBlock(replaceBlock(replaceBlock(protocol, 'status', renderStatus(baseline)), 'sizes', renderSizes(baseline)), 'coverage-56', renderCoverage(baseline));
 }
+/** Fills the `presets-accuracy:<name>` blocks of the presets guide; a preset the baseline has no recipe for keeps its block. */
+export function renderPresets(baseline, guide = readFileSync(presetsUrl, 'utf8'), corpus = loadCorpus()) {
+  let text = guide;
+  for (const name of presetNames) {
+    const content = renderPresetBlock(baseline, corpus, name);
+    if (content === null) continue;
+    const start = `<!-- presets-accuracy:${name}:begin -->`;
+    const end = `<!-- presets-accuracy:${name}:end -->`;
+    const a = text.indexOf(start);
+    const b = text.indexOf(end);
+    if (a < 0 || b < a) throw new Error(`missing ${start} / ${end} markers`);
+    text = `${text.slice(0, a + start.length)}\n${content}\n${text.slice(b)}`;
+  }
+  return text;
+}
+
+/** The before/after comparison: recomputed from the unpacked previous package when `dir` is given, otherwise the committed one. */
+export function resolveBefore(corpus, recipeList, committed, dir = process.env.BADWORDS_BASELINE) {
+  if (dir) return computeBefore(dir, corpus, recipeList);
+  try { return JSON.parse(committed).before ?? null; } catch { return null; }
+}
 
 /**
- * Problems found when the committed baseline, page or protocol differ from what this build computes.
+ * Problems found when the committed baseline, page, protocol or presets guide differ from what this build computes.
  * Inputs are injectable so tests can show it notices a change: `corpus`, `recipes`, and the committed `baseline`,
- * `page` and `protocol` texts (default: the files in the repository).
+ * `page`, `protocol` and `presets` texts (default: the files in the repository). The before/after comparison is
+ * recomputed only when `baselineDir` (BADWORDS_BASELINE) is set; otherwise the committed one is kept and checked against
+ * the current results.
  */
-export function checkBaseline({ corpus = loadCorpus(), recipes: recipeList = recipes, baseline: committedBaseline = readFileSync(baselineUrl, 'utf8'), page = readFileSync(pageUrl, 'utf8'), protocol = readFileSync(protocolUrl, 'utf8') } = {}) {
-  const baseline = buildBaseline(corpus, recipeList);
+export function checkBaseline({ corpus = loadCorpus(), recipes: recipeList = recipes, baseline: committedBaseline = readFileSync(baselineUrl, 'utf8'), page = readFileSync(pageUrl, 'utf8'), protocol = readFileSync(protocolUrl, 'utf8'), presets = readFileSync(presetsUrl, 'utf8'), baselineDir = process.env.BADWORDS_BASELINE } = {}) {
+  const before = resolveBefore(corpus, recipeList, committedBaseline, baselineDir);
+  const baseline = buildBaseline(corpus, recipeList, before);
   const problems = [];
   if (committedBaseline !== baselineText(baseline)) problems.push('evaluation/baseline.json is out of date');
-  if (page !== renderPage(baseline, page)) problems.push('docs/accuracy.md generated blocks are out of date');
+  if (page !== renderPage(baseline, page, corpus)) problems.push('docs/accuracy.md generated blocks are out of date');
   if (protocol !== renderProtocol(baseline, protocol)) problems.push('docs/evaluation-protocol.md generated blocks are out of date');
+  if (presets !== renderPresets(baseline, presets, corpus)) problems.push('docs/guides/presets.md generated blocks are out of date');
+  if (!baselineDir) problems.push(...verifyBefore(baseline, corpus));
   return problems;
 }
 
@@ -261,12 +301,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       if (problems.length) { console.error(`${problems.join('\n')}\nRun: npm run evaluate:corpus -- --write`); process.exit(1); }
       console.log('Corpus baseline is current.');
     } else {
-      const baseline = buildBaseline();
+      const corpus = loadCorpus();
+      const baseline = buildBaseline(corpus, recipes, resolveBefore(corpus, recipes, readFileSync(baselineUrl, 'utf8')));
       if (mode === '--write') {
-        // Render everything before writing anything, so a failure leaves all three files untouched.
-        const files = [[baselineUrl, baselineText(baseline)], [pageUrl, renderPage(baseline)], [protocolUrl, renderProtocol(baseline)]];
+        // Render everything before writing anything, so a failure leaves all the files untouched.
+        const files = [[baselineUrl, baselineText(baseline)], [pageUrl, renderPage(baseline)], [protocolUrl, renderProtocol(baseline)], [presetsUrl, renderPresets(baseline)]];
         for (const [url, text] of files) writeFileAtomic(url, text);
-        console.log('Wrote evaluation/baseline.json, docs/accuracy.md and docs/evaluation-protocol.md.');
+        console.log('Wrote evaluation/baseline.json, docs/accuracy.md, docs/evaluation-protocol.md and the docs/guides/presets.md blocks.');
       } else console.log(renderTables(baseline));
     }
   } catch (error) {

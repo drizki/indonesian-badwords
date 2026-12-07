@@ -9,7 +9,8 @@ import { evaluate } from '../dist/esm/evaluate.js';
 import * as library from '../scripts/corpus-eval.mjs';
 import { loadCorpus, validateCorpus, splitFor, splitReport, runCorpus, scoredCases, relabel, formatCorpus, writeFileAtomic, SALT, HOLDOUT_MINIMUM } from '../scripts/corpus-eval.mjs';
 import { parseEdits } from '../scripts/corpus-relabel.mjs';
-import { recipes, buildBaseline, baselineText, checkBaseline, statusSentence, parseArgs, baselineUrl, pageUrl, protocolUrl } from '../scripts/evaluate-corpus.mjs';
+import { recipes, buildBaseline, baselineText, checkBaseline, statusSentence, parseArgs, baselineUrl, pageUrl, protocolUrl, presetsUrl } from '../scripts/evaluate-corpus.mjs';
+import { verifyBefore, thresholdReport, BEFORE_IDS } from '../scripts/corpus-evidence.mjs';
 
 const corpus = loadCorpus();
 const problemsAfter = change => { const copy = structuredClone(corpus); change(copy); return validateCorpus(copy); };
@@ -237,27 +238,50 @@ describe('baseline', () => {
   const baselineFile = readFileSync(baselineUrl, 'utf8');
   const pageFile = readFileSync(pageUrl, 'utf8');
   const protocolFile = readFileSync(protocolUrl, 'utf8');
+  const presetsFile = readFileSync(presetsUrl, 'utf8');
 
-  test('baseline.json, docs/accuracy.md and the protocol match what this build computes', () => {
+  test('baseline.json, docs/accuracy.md, the protocol and the presets guide match what this build computes', () => {
     assert.deepEqual(checkBaseline(), []);
   });
 
   test('checkBaseline notices a changed baseline, page, protocol or corpus', () => {
-    assert.deepEqual(checkBaseline({ baseline: baselineFile, page: pageFile, protocol: protocolFile }), []);
+    assert.deepEqual(checkBaseline({ baseline: baselineFile, page: pageFile, protocol: protocolFile, presets: presetsFile }), []);
     assert.deepEqual(checkBaseline({ baseline: baselineFile.replace('"qualifiedFloor": 10', '"qualifiedFloor": 11') }), ['evaluation/baseline.json is out of date']);
-    assert.deepEqual(checkBaseline({ baseline: '' }), ['evaluation/baseline.json is out of date']);
-    assert.deepEqual(checkBaseline({ baseline: '{}\n' }), ['evaluation/baseline.json is out of date']);
+    // Without a committed baseline there is no before/after to render, so the pages differ as well.
+    assert.ok(checkBaseline({ baseline: '' }).includes('evaluation/baseline.json is out of date'));
+    assert.ok(checkBaseline({ baseline: '{}\n' }).includes('evaluation/baseline.json is out of date'));
+    assert.deepEqual(checkBaseline({ presets: presetsFile.replace('Recall:', 'Recall!') }), ['docs/guides/presets.md generated blocks are out of date']);
     assert.deepEqual(checkBaseline({ page: pageFile.replace('Results: holdout', 'Results: holdout!') }), ['docs/accuracy.md generated blocks are out of date']);
     assert.deepEqual(checkBaseline({ protocol: protocolFile.replace('100/B =', '100/B ~') }), ['docs/evaluation-protocol.md generated blocks are out of date']);
     const relabelled = structuredClone(corpus);
     relabelled.cases.find(c => c.id === 'lit-tai-chi').label = 'uncertain';
-    assert.equal(checkBaseline({ corpus: relabelled }).length, 3);
+    assert.ok(checkBaseline({ corpus: relabelled }).length >= 3);
     const alwaysFlag = [{ ...recipes[0], make: () => ({ find: () => [{ word: 'x', index: 0, end: 1 }] }) }];
     assert.ok(checkBaseline({ recipes: alwaysFlag }).length > 0);
   });
 
+  test('keeps the committed before/after consistent with the current results, and notices a tampered one', () => {
+    const baseline = JSON.parse(baselineFile);
+    assert.deepEqual(baseline.before.recipes.map(r => r.id), BEFORE_IDS);
+    assert.deepEqual(verifyBefore(baseline, corpus), []);
+    const tampered = structuredClone(baseline);
+    tampered.before.recipes[0].fixed.pop();
+    assert.ok(verifyBefore(tampered, corpus).length > 0, 'a dropped fixed case changes the false-positive count');
+    const wrong = structuredClone(baseline);
+    wrong.before.recipes[0].broken[0][2] = 'tp';
+    assert.ok(verifyBefore(wrong, corpus).length > 0, 'an outcome that disagrees with the current result');
+  });
+
+  test('meets T1, T2 and T7 for the committed results', () => {
+    const report = thresholdReport(JSON.parse(baselineFile), corpus);
+    assert.equal(report.passes.T1, true, 'no newly flagged benign case in the holdout');
+    assert.equal(report.passes.T2, true, 'every lost flag case has a reason');
+    assert.equal(report.passes.T7, true, 'conservative and reviewed holdout false positives are a subset of the default\'s');
+    assert.deepEqual(report.presets.map(p => p.name), ['conservative', 'reviewed', 'expanded', 'chat', 'child-safe', 'strict']);
+  });
+
   test('is compact and carries the scored counts for every recipe and split', () => {
-    assert.ok(statSize(baselineUrl) < 150_000, 'baseline.json should stay small');
+    assert.ok(statSize(baselineUrl) < 200_000, 'baseline.json should stay small');
     const baseline = JSON.parse(baselineFile);
     assert.equal(baselineFile, baselineText(baseline));
     assert.equal(baseline.recipes.length, recipes.length);
