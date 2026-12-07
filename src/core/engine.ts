@@ -599,7 +599,7 @@ export class Engine {
         if (!text.length || !this.#dictionary.size) return;
         const advanced = this.#evasion?.potential(text);
         if (!advanced && this.#longWord(text)) return;
-        const native = accept || advanced ? undefined : this.#nativeFor(text, true);
+        const native = advanced ? undefined : this.#nativeFor(text, true);
         if (native !== CLEAN) return { advanced, native: native as NativeMatcher | UnicodeView | undefined };
     }
 
@@ -613,18 +613,9 @@ export class Engine {
         if (native && !(native instanceof UnicodeView)) {
             const pattern = native.censorPattern ?? this.#pattern(native);
             pattern.lastIndex = 0;
-            for (let found = pattern.exec(text); found; found = pattern.exec(text)) spans.push({ start: found.index, end: found.index + found[0].length });
-        } else if (native) native.scan((match) => { mergeSpan(spans, match); });
-        else if (accept && !advanced && !this.#longWord(text)) {
-            // The native censor pattern with the call's exceptions applied to each occurrence.
-            const found = this.#nativeFor(text, true);
-            if (found === CLEAN) return spans;
-            if (found && !(found instanceof UnicodeView)) {
-                const pattern = found.censorPattern ?? this.#pattern(found);
-                pattern.lastIndex = 0;
-                for (let hit = pattern.exec(text); hit; hit = pattern.exec(text)) if (accept(hit.index, hit.index + hit[0].length)) spans.push({ start: hit.index, end: hit.index + hit[0].length });
-            } else this.scan(text, (match) => { mergeSpan(spans, match); }, true, false, accept);
-        } else this.scan(text, (match) => { mergeSpan(spans, match); }, true, !accept, accept, false, advanced);
+            for (let found = pattern.exec(text); found; found = pattern.exec(text)) if (!accept || accept(found.index, found.index + found[0].length)) spans.push({ start: found.index, end: found.index + found[0].length });
+        } else if (native) native.scan((match) => { mergeSpan(spans, match); }, accept);
+        else this.scan(text, (match) => { mergeSpan(spans, match); }, true, !accept, accept, false, advanced);
         return spans;
     }
 
@@ -640,10 +631,15 @@ export class Engine {
         if (!plan) return text;
         const { native } = plan;
         if (native && !(native instanceof UnicodeView)) {
+            const pattern = native.censorPattern ?? this.#pattern(native);
+            // An accepted occurrence keeps its text; the callback form never interprets $ in the replacement.
+            if (accept) return text.replace(pattern, (...found: unknown[]) => {
+                const at = found[found.length - 2] as number, hit = found[0] as string;
+                return accept(at, at + hit.length) ? replacement : hit;
+            });
             // Native replacement strings interpret $&, $1, $` and $'. Escape
             // dollars once so the public replacement remains entirely literal.
-            return text.replace(native.censorPattern ?? this.#pattern(native),
-                replacement.includes('$') ? replacement.split('$').join('$$') : replacement);
+            return text.replace(pattern, replacement.includes('$') ? replacement.split('$').join('$$') : replacement);
         }
         return replaceSpans(text, this.#cover(text, accept, plan), replacement);
     }

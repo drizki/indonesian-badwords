@@ -4,8 +4,6 @@ import { defaultAllowPhrases } from '../dictionary/guards.ts';
 import { normalizeLiteral, sourceBoundaryChecker, trimDictionaryWord, type Normalization } from '../text/normalize.ts';
 
 const ASCII = /^[\x00-\x7f]*$/;
-/** ASCII plus the bare pictographs that normalize to themselves: letters keep their source positions around them. */
-const PLAIN = /^[\x00-\x7f\u{1f300}-\u{1f3fa}\u{1f400}-\u{1f64f}]*$/u;
 export type MatchAcceptance = (start: number, end: number) => boolean;
 
 /** Literal allow phrases have their own immutable, dictionary-independent matcher. */
@@ -27,8 +25,14 @@ export class AllowedPhrases {
         this.#matcher = new Matcher([...keys].map((key, order) => ({ key, word: key, order })));
     }
 
-    /** False only when a source span of plain text (ASCII and bare pictographs) cannot lie inside any phrase, so the whole-text containment scan can be skipped. */
-    covers(span: string): boolean { return this.#keys.includes(this.#normalization === 'standard' ? span.toLowerCase() : span); }
+    /**
+     * False only when the span's own literal text is no part of any phrase, so no phrase region can contain it and the
+     * whole-text containment scan is skipped. A valid span ends on source boundaries, so its units normalize on their own.
+     */
+    covers(span: string): boolean {
+        const text = ASCII.test(span) ? (this.#normalization === 'standard' ? span.toLowerCase() : span) : normalizeLiteral(span, this.#normalization).text;
+        return this.#keys.includes(text);
+    }
 
     containment(text: string): MatchAcceptance {
         const spans: IgnoreRange[] = [];
@@ -110,7 +114,16 @@ export function matchAcceptance(text: string, options: CheckOptions | undefined,
     const ranges = ignoredRanges(text, options);
     if (!ranges && !allowed) return;
     let contained: MatchAcceptance | undefined;
-    let plain: boolean | undefined;
+    let seen: Map<string, boolean> | undefined;
+    // Normalizing a non-ASCII span is the costly part, and dense text repeats spellings: answer each once after a few calls.
+    let calls = 0;
+    const possible = (span: string): boolean => {
+        if (++calls < 8 && ASCII.test(span)) return allowed!.covers(span);
+        seen ??= new Map();
+        let maybe = seen.get(span);
+        if (maybe === undefined) seen.set(span, maybe = allowed!.covers(span));
+        return maybe;
+    };
     return (start, end) => {
         if (ranges) {
             let low = 0;
@@ -122,7 +135,7 @@ export function matchAcceptance(text: string, options: CheckOptions | undefined,
             }
             if (low < ranges.length && ranges[low].index < end) return false;
         }
-        if (allowed && (!(plain ??= ASCII.test(text) || PLAIN.test(text)) || allowed.covers(text.slice(start, end)))) {
+        if (allowed && possible(text.slice(start, end))) {
             contained ??= allowed.containment(text);
             if (contained(start, end)) return false;
         }

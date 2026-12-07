@@ -49,7 +49,7 @@ for (const [name, [options, setup]] of Object.entries(configs)) {
     test(`the default checker equals one with the guards passed explicitly: ${name}`, () => {
         const gated = setup(new Badwords(options));
         const ungated = setup(new Badwords({ ...options, allowPhrases: defaultAllowPhrases }));
-        const rng = random(0x5eed + name.length);
+        const rng = random(0x5eed + name.length + 7919 * Number(process.env.BADWORDS_GUARD_SEED ?? 0));
         const count = name === 'fuzzy' || name === 'evasion' ? 150 : 400;
         let guarded = 0;
         for (let round = 0; round < count; round++) {

@@ -1,5 +1,5 @@
 {
- "$comment": "Budgets for scripts/check-budgets.mjs. correctness: exact outputs of the built package (spans include provenance). sizes: esbuild, browser, ES2022, minified ESM of every export of each dist/esm entry. maxMinifiedBytes is about 3% above the measurement when each budget was last set (2.6.0; default, evasion, fuzzy and their combination re-set for the 2.7.0 pipeline API, #38; default raised 100 B minified and 100 B gzip for the #37 flag() path and its substring-mode bang guard; default, evasion and default+evasion+fuzzy re-set at the end of 2.8.0 (WP2b), each about 3% above the final measurement on Node.js 26.13.1: default 47,211 B minified / 16,348 B gzip (2.7.0: 40,709 / 14,223, +6,502 / +2,125; the per-entry rule lanes, #41, are most of it), evasion 15,775 / 6,020, default+evasion+fuzzy 81,511 / 27,531; every gzip budget must exceed the local measurement by at least 150 B because CI measures about 95 B more) (minified size does not depend on the Node.js version). maxGzipBytes (gzip level 9) is about 3% above the largest value measured on Node.js 22.23.4 (zlib 1.3.1), 24.22.2 (zlib 1.3.2.1) and 26.10.0 (zlib 1.3.2), rounded up to 100 B, because gzip output depends on the zlib bundled with Node.js (for example the default import is 13,099 B on 22 and 24 and 13,022 B on 26). It can also differ between machines: at #37 the GitHub-hosted runners measured the default import at 14,318 B on all three versions where a local Node.js 26 measured 14,223 B, so gzip budgets must cover the CI measurement. 2.8.0 (#56 data): catalog minified raised to about 3% above 1,042,712 B for the recommendation, guard and guard-evidence fields; censor gzip 1,500 (local 1,288). 2.8.0 (#39 leetspeak): evasion and default+evasion+fuzzy re-set for the fold transition. 2.8.0 (#41 and #56 exposure): metadata re-set for entriesFor and entriesFrom (78,136 B minified / 7,043 B gzip measured on Node.js 26.13.1, gzip budget at least measurement + 150 B); catalog re-set for the guardStatus and guardReview fields, the bodoh amat guard and its Wiktionary source (1,058,131 / 101,183, gzip budget at least measurement + 150 B). Speed is deliberately not budgeted; use npm run benchmark:paired for regression decisions.",
+ "$comment": "Budgets for scripts/check-budgets.mjs. correctness: exact outputs of the built package (spans include provenance). sizes: esbuild, browser, ES2022, minified ESM of every export of each dist/esm entry. maxMinifiedBytes is about 3% above the measurement when each budget was last set (2.6.0; default, evasion, fuzzy and their combination re-set for the 2.7.0 pipeline API, #38; default raised 100 B minified and 100 B gzip for the #37 flag() path and its substring-mode bang guard; default, evasion and default+evasion+fuzzy re-set at the end of 2.8.0 (WP2b), each about 3% above the final measurement on Node.js 26.13.1: default 47,211 B minified / 16,348 B gzip (2.7.0: 40,709 / 14,223, +6,502 / +2,125; the per-entry rule lanes, #41, are most of it), evasion 15,775 / 6,020, default+evasion+fuzzy 81,511 / 27,531; every gzip budget must exceed the local measurement by at least 150 B because CI measures about 95 B more) (minified size does not depend on the Node.js version). maxGzipBytes (gzip level 9) is about 3% above the largest value measured on Node.js 22.23.4 (zlib 1.3.1), 24.22.2 (zlib 1.3.2.1) and 26.10.0 (zlib 1.3.2), rounded up to 100 B, because gzip output depends on the zlib bundled with Node.js (for example the default import is 13,099 B on 22 and 24 and 13,022 B on 26). It can also differ between machines: at #37 the GitHub-hosted runners measured the default import at 14,318 B on all three versions where a local Node.js 26 measured 14,223 B, so gzip budgets must cover the CI measurement. 2.8.0 (#56 data): catalog minified raised to about 3% above 1,042,712 B for the recommendation, guard and guard-evidence fields; censor gzip 1,500 (local 1,288). 2.8.0 (#39 leetspeak): evasion and default+evasion+fuzzy re-set for the fold transition. 2.8.0 (#41 and #56 exposure): metadata re-set for entriesFor and entriesFrom (78,136 B minified / 7,043 B gzip measured on Node.js 26.13.1, gzip budget at least measurement + 150 B); catalog re-set for the guardStatus and guardReview fields, the bodoh amat guard and its Wiktionary source (1,058,131 / 101,183, gzip budget at least measurement + 150 B). 2.8.0 (#56 guards wired into the default checker, WP4): default and default+evasion+fuzzy re-set about 3% above the measurement on Node.js 26.13.1: default 48,148 B minified / 16,641 B gzip (+937 / +293 over the 47,211 / 16,348 before the guards: the eight phrases, the lazy guard compile, the per-occurrence prefilter and the accepted native flag and censor paths), default+evasion+fuzzy 82,450 / 27,857; the gzip budgets are at least the local measurement + 150 B. Speed is deliberately not budgeted; use npm run benchmark:paired for regression decisions.",
  "correctness": [
   {
    "id": "default-clean-flag",
@@ -398,8 +398,8 @@
    "entries": [
     "index.js"
    ],
-   "maxMinifiedBytes": 48650,
-   "maxGzipBytes": 16840
+   "maxMinifiedBytes": 49600,
+   "maxGzipBytes": 17200
   },
   {
    "id": "censor",
@@ -456,8 +456,8 @@
     "evasion.js",
     "fuzzy.js"
    ],
-   "maxMinifiedBytes": 83950,
-   "maxGzipBytes": 28360
+   "maxMinifiedBytes": 84950,
+   "maxGzipBytes": 28700
   }
  ]
 }
