@@ -135,7 +135,7 @@ checker.addWords({ word: 'kontol', mode: 'substring' }); // one word with its ow
 checker.removeWords('goblok');
 checker.flag('dasar sompret'); // => true
 checker.flag('kontolnya'); // => true
-checker.flag('Pantai'); // => false (whole words stay whole)
+checker.flag('Pantai'); // => false
 checker.flag('dasar goblok'); // => false
 ```
 

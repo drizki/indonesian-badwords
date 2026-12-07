@@ -85,7 +85,7 @@ import { Badwords } from 'indonesian-badwords';
 const checker = new Badwords();
 checker.addWords({ word: 'kontol', mode: 'substring' }); // replaces the default rule of 'kontol'
 checker.flag('kontolnya'); // => true
-checker.flag('Pantai'); // => false: 'tai' keeps whole-word matching
+checker.flag('Pantai'); // => false
 ```
 
 Words that share a rule share one matcher (a "lane"); a checker without any
