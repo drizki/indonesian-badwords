@@ -529,3 +529,23 @@ test('a sparse dictionary with entry objects fails validation, not destructuring
     assert.throws(() => checker.addWords([{ word: 'tai', mode: 'substring' }, , 'babi']), { name: 'TypeError', message: 'dictionary entries must be strings or entry objects' });
     assert.deepEqual(checker.dict, ['asu']);
 });
+
+test('merged lanes keep the single-matcher order and boundaries', () => {
+    // Same start: dictionary order breaks the tie, not the end offset.
+    assert.deepEqual(new Badwords({ dictionary: ['taik', { word: 'tai', mode: 'substring' }] }).find('taik').map((m) => [m.word, m.index, m.end]),
+        [['taik', 0, 4], ['tai', 0, 3]]);
+    // Adjacent clusters from different lanes stay separate, as adjacent occurrences do in one matcher.
+    const adjacent = new Badwords({ dictionary: [{ word: 'asu', mode: 'substring' }, { word: 'tai', mode: 'substring', ignoreRepeatedLetters: true }] });
+    const seen = [];
+    assert.equal(adjacent.censor('asutai', (context) => (seen.push([context.index, context.end, context.words]), '#')), '##');
+    assert.deepEqual(seen, [[0, 3, ['asu']], [3, 6, ['tai']]]);
+    assert.equal(adjacent.censor('asutai', '*'), '**');
+    // analyze() passes its own onMaxMatches to the callback's occurrences().
+    const capped = new Badwords({ dictionary: ['asu', { word: 'tai', mode: 'substring' }], maxMatches: 1 });
+    const report = capped.analyze('asu pantai asu', { onMaxMatches: 'truncate', replacement: (context) => String(context.occurrences().length) });
+    assert.equal(report.censored, '1 pan0 0');
+    assert.equal(report.truncated, true);
+    // false switches a policy off only for an entry; the checker option still requires a policy.
+    assert.throws(() => new Badwords({ evasion: false }), { name: 'TypeError', message: 'evasion must be created by boundedEvasion()' });
+    assert.throws(() => new Badwords({ fuzzy: false }), { name: 'TypeError', message: 'fuzzy must be created by boundedFuzzy()' });
+});

@@ -84,6 +84,9 @@ test('overlapping and adjacent allow phrases never combine to exempt a longer oc
     assert.equal(adjacent.flag('foo bar'), true);
     const crossing = new Badwords({ dictionary: ['aju bodo x', 'bodo'], mode: 'substring', allowPhrases: ['baju bodo'] });
     consistent(crossing, 'baju bodo x', undefined, [['aju bodo x', 1, 11]]);
+    // The crossing occurrence's text sits inside another phrase, so only containment, not the literal prefilter, can keep it.
+    const elsewhere = new Badwords({ dictionary: ['laut asin', 'anjing'], allowPhrases: ['anjing laut', 'laut asin enak'] });
+    consistent(elsewhere, 'anjing laut asin', undefined, [['laut asin', 7, 16]]);
 });
 
 test('phrase configuration is copied, deduplicated and independent of dictionary mutation', () => {
