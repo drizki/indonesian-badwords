@@ -8,7 +8,7 @@ import { matchAcceptance, type MatchAcceptance } from './exceptions.ts';
 import { matchLimitError, maxMatchesMode, type MaxMatchesMode } from './pipeline.ts';
 import { occurrencesWithin } from './provenance.ts';
 import { mergeSpan, renderSpans, replaceSpans } from './spans.ts';
-import type { AnalysisReport, AnalyzeOptions, BadwordsOptions, CheckOptions, DetailedCensorContext, DictionaryEntry,
+import type { AnalysisReport, AnalyzeOptions, CheckOptions, DetailedCensorContext, DictionaryEntry,
     FindOptions, FindResult, MatchMode } from './types.ts';
 
 /** Distinct rules, the default one included, one checker may use at once. */

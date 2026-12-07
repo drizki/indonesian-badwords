@@ -6,7 +6,8 @@
 
 These measurements were recorded on 2026-10-30 for `indonesian-badwords@2.7.0`
 (measured on its release candidate; the later 2.7.0 changes do not affect these
-default word-mode workloads) with the default dictionary and matching settings, using
+default word-mode workloads; for 2.8.0, `npm run benchmark:paired` against 2.7.0 on
+2026-12-07 showed no clear change on the default workloads, so the snapshot stands) with the default dictionary and matching settings, using
 `npm run benchmark` (all 142 workloads, not `--quick`) on Node.js 26.10.0, an
 AMD Ryzen 7 9700X (16 threads) and Linux 7.2.6. The machine was not idle: other
 desktop programs were running, so treat the last digit as noise and repeat the run
