@@ -15,7 +15,14 @@ import { pathToFileURL } from 'node:url';
 // configurations stay exact when the default list changes. Only configurations marked `defaultList` may differ, and
 // only for the cases declared in `allowedDifferences`: a package that changes the default list adds its own entries
 // there ({ configName: { cases: [indexes], reason } }) and nothing else.
-const allowedDifferences = {};
+const removedFromDefault = ['bodo', 'kemplu', 'gebleh', 'tolir', 'tiembokne'];
+const reason = 'the default list no longer holds bodo, kemplu, gebleh, tolir and tiembokne (2026-10-29 review, #56); the "default-list differences" tests prove nothing else changed';
+const allowedDifferences = {
+    default: { cases: [37, 143, 144, 145, 159], reason },
+    defaultSubstring: { cases: [0, 3, 6, 49, 55, 62, 63, 73, 75, 76, 81, 88, 93, 98, 130, 135, 137, 141, 143, 150, 157], reason },
+    defaultEvasion: { cases: [13, 14, 23, 101, 104, 119, 133, 149, 155, 157, 158], reason },
+    defaultFuzzy: { cases: [30, 61, 72, 88, 151, 158], reason }
+};
 
 const load = async (directory) => {
     const base = directory ? pathToFileURL(`${directory}/dist/esm/`).href : new URL('../dist/esm/', import.meta.url).href;
@@ -67,6 +74,8 @@ const configs = (module) => {
     };
 };
 
+// The 2.7.0 default list is the first 227 words of the frozen expanded list.
+const frozenDefault = frozen.expanded.slice(0, 227);
 const words = [...frozen.expanded.slice(0, 80), ...custom];
 const indonesian = ['kamu', 'sangat', 'baik', 'sekali', 'terima kasih', 'selamat pagi', 'apa kabar', 'jangan', 'dasar', 'pantai', 'santai', 'tai chi',
     'anjing laut', 'asu kaya', 'bodoh amat', 'main bola', 'rumah makan', 'kontolan', 'bukan', 'sama', 'itu', 'di sana'];
@@ -139,6 +148,15 @@ function observeAll(module) {
     return detail;
 }
 const result = observeAll(current);
+// Reference for the allowed differences: the same configuration over the 2.7.0 default list minus the removed words.
+const reference = (() => {
+    const detail = {};
+    for (const [name, config] of Object.entries(configs(current))) if (config.defaultList) {
+        const checker = new current.Badwords({ ...config.options, dictionary: frozenDefault.filter((word) => !removedFromDefault.includes(word)) });
+        detail[name] = sample(name).map(({ input, range }) => observations(current, checker, input, range));
+    }
+    return detail;
+})();
 const digests = Object.fromEntries(Object.entries(result).map(([name, cases]) => [name, cases.map(digest)]));
 
 if (writing) {
@@ -158,6 +176,16 @@ if (writing) {
                 if (allowed(name, at)) continue;
                 assert.equal(digestValue, expected[name][at], `${name} #${at} ${JSON.stringify(cases[at].input)}`);
             }
+        });
+        if (listed[name].defaultList) test(`default-list differences come only from the removed words: ${name}`, () => {
+            const cases = sample(name);
+            assert.equal(frozenDefault.length, 227);
+            assert.ok(removedFromDefault.every((word) => frozenDefault.includes(word) && !current.dictionary.includes(word)));
+            assert.deepEqual(frozenDefault.filter((word) => !current.dictionary.includes(word)).sort(), [...removedFromDefault].sort());
+            for (const [at, observed] of result[name].entries()) assert.deepEqual(observed, reference[name][at], `${name} #${at} ${JSON.stringify(cases[at].input)}`);
+            // Every case that differs from 2.7.0 must be listed, and every listed case must really differ.
+            const differing = digests[name].flatMap((value, at) => (value === expected[name][at] ? [] : [at]));
+            assert.deepEqual(differing, allowedDifferences[name]?.cases ?? []);
         });
         if (live) test(`results match the live 2.7.0 baseline: ${name}`, () => {
             const cases = sample(name);

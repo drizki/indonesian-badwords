@@ -19,8 +19,8 @@ conservative.flag('jancuk'); // => true
 conservative.flag('kehed'); // => true
 ```
 
-The root exports 227 default terms and variants, 117 contextual additions, and
-their combined 344-entry expanded list. The default list excludes common literal
+The root exports 222 default terms and variants, 107 contextual additions, and
+their combined 329-entry expanded list. The default list excludes common literal
 uses such as `anjing` and `babi`. It includes regional profanity, including
 Javanese `jancuk` and Sundanese `kehed`; this is not a claim of complete dialect
 coverage.
@@ -45,7 +45,7 @@ checker.flag('kontol'); // => true
 ```
 
 `reviewedDictionary` contains 172 core spellings; `reviewedExpandedDictionary`
-adds 94 contextual spellings. Reviewed profiles do not change the root lists.
+adds 93 contextual spellings. Reviewed profiles do not change the root lists.
 A selector can narrow by documented abusive-use region too. Values within one
 array are alternatives; different selectors must all match. Empty arrays
 select nothing. Unknown values throw instead of broadening the policy.

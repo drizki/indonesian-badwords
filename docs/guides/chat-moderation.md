@@ -25,9 +25,9 @@ This example allows a known phrase and ignores a quote the application has
 already identified. It still checks the new comment:
 
 ```ts
-import { Badwords } from 'indonesian-badwords';
+import { Badwords, dictionary } from 'indonesian-badwords';
 
-const checker = new Badwords({ allowPhrases: ['Baju Bodo'] });
+const checker = new Badwords({ dictionary: [...dictionary, 'bodo'], allowPhrases: ['Baju Bodo'] });
 const quote = 'goblok';
 const comment = 'Baju Bodo goblok bodo';
 const text = `${quote}\n${comment}`;
@@ -36,7 +36,7 @@ const options = { ignoreRanges: [{ index: 0, end: quote.length + 1 }] };
 const result = checker.analyze(text, options);
 result.censored; // => 'goblok\nBaju Bodo *** ***'
 result.occurrenceCount; // => 2
-result.badwords; // => ['bodo', 'goblok']
+result.badwords; // => ['goblok', 'bodo']
 ```
 
 Your application must decide which text is quoted. Do not let an untrusted

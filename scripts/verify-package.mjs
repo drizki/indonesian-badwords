@@ -259,7 +259,7 @@ globalThis.browserResults = {
     mask: instance.censor('g0bl0k!', mask({ keepFirst: 1 })),
     graphemes: new Badwords({ dictionary: ['ffi', '👩‍💻', 'é'] }).censor('ﬃ 👩‍💻 e\\u0301', mask()),
     grawlix: instance.censor('kontol', grawlix({ symbols: '$#', random: () => 0 })),
-    scoped: new Badwords({ allowPhrases: ['Baju Bodo'] }).censor('Baju Bodo goblok bodo', mask(),
+    scoped: new Badwords({ dictionary: ['bodo', 'goblok'], allowPhrases: ['Baju Bodo'] }).censor('Baju Bodo goblok bodo', mask(),
         { ignoreRanges: [{ index: 10, end: 16 }] }),
     evasion: new Badwords({ dictionary: reviewedDictionary, evasion: boundedEvasion({ separators: { characters: ['-'], maxGap: 1, maxTotal: 8 },
         confusables: { mappings: latinLookalikes, maxTotal: 2 } }) }).censor('g-o-b-l-o-k gοblοk'),
@@ -695,6 +695,14 @@ export { first, count, flag, plain };
         files: ['subclass.ts']
     }));
     run(process.execPath, [compiler, '-p', 'tsconfig-subclass.json'], workspace);
+    // 2.8.0 removed words from the lists; the literal unions of 2.7.0 must keep compiling (tests/fixtures/type-retention.ts).
+    writeFileSync(join(workspace, 'type-retention.ts'), readFileSync(join(root, 'tests/fixtures/type-retention.ts')));
+    writeFileSync(join(workspace, 'tsconfig-retention.json'), JSON.stringify({
+        compilerOptions: { strict: true, noEmit: true, target: 'ES2022', module: 'ESNext', moduleResolution: 'Bundler',
+            exactOptionalPropertyTypes: true, noUncheckedIndexedAccess: true },
+        files: ['type-retention.ts']
+    }));
+    run(process.execPath, [compiler, '-p', 'tsconfig-retention.json'], workspace);
     const compilerVersion = JSON.parse(readFileSync(join(root, 'node_modules/typescript/package.json'))).version;
     console.log(`Verified packed files, shared ESM/CommonJS identities and state, optional strategies, bounded evasion/fuzzy composition and reviewed data, isolated browser ES2022 bundles without Node globals or external imports, and TypeScript ${compilerVersion} (NodeNext/Node16/Bundler, including cross-format assignment).`);
 } finally {

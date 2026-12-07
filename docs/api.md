@@ -84,9 +84,9 @@ The package exports three frozen lists:
 
 | Export | Contents |
 | --- | --- |
-| `dictionary` | 227 default profanity terms and spelling variants. |
-| `contextualDictionary` | 117 additional terms with common literal uses. |
-| `expandedDictionary` | Both lists, 344 entries in total. |
+| `dictionary` | 222 default profanity terms and spelling variants. |
+| `contextualDictionary` | 107 additional terms with common literal uses. |
+| `expandedDictionary` | Both lists, 329 entries in total. |
 
 Contextual terms include `anjing`, `babi`, `asu`, `monyet`, `buta`, and `homo`.
 The expanded list flags these words in ordinary sentences too. Names and unrelated

@@ -6,9 +6,9 @@ Use `allowPhrases` for a known literal phrase. Only dictionary occurrences fully
 contained in that phrase are exempt; other occurrences in the message still match.
 
 ```ts
-import { Badwords } from 'indonesian-badwords';
+import { Badwords, dictionary } from 'indonesian-badwords';
 
-const checker = new Badwords({ allowPhrases: ['Baju Bodo'] });
+const checker = new Badwords({ dictionary: [...dictionary, 'bodo'], allowPhrases: ['Baju Bodo'] });
 checker.censor('Baju Bodo goblok bodo'); // => 'Baju Bodo *** ***'
 ```
 
