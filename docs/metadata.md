@@ -24,6 +24,7 @@ loads neither the detection engine nor the larger source catalog.
 | `reviewedDictionary` | Entries accepted into the source-reviewed core profile. |
 | `reviewedExpandedDictionary` | Both source-reviewed profiles, including contextual terms. |
 | `selectDictionary(options)` | A subset of reviewed entries matching your selectors. |
+| `entriesFor(options, rule)` | The same subset as dictionary entries that all carry one matching rule. |
 
 The reviewed lists are separate selections; they do not replace or change the
 root `dictionary`, `contextualDictionary`, or `expandedDictionary`. “Reviewed”
@@ -61,6 +62,33 @@ usageRegions; // { id, label, kind } records for available region selectors
 getMetadata('kontol'); // frozen array of exact-spelling variant metadata
 getMetadata('KONTOL'); // []: this lookup does not normalize or detect text
 ```
+
+## Apply a rule to a selection
+
+`entriesFor(selection, rule)` returns the words `selectDictionary(selection)` would,
+in the same order, as frozen `DictionaryEntry` objects that all carry `rule`
+(`mode`, `evasion`, `fuzzy`, `ignoreRepeatedLetters`; see [per-entry
+rules](api.md)). The selection takes the same options and the same validation,
+including the treatment of words without a severity: they are dropped when
+`minSeverity` is set and kept otherwise. It reads the data `classify()` uses.
+`entriesFrom(words, rule)` does the same for any list of strings. Pass the
+result straight to the `dictionary` option; the checker validates the rule.
+
+```ts
+import { Badwords } from 'indonesian-badwords';
+import { entriesFor, entriesFrom } from 'indonesian-badwords/metadata';
+
+const checker = new Badwords({
+    dictionary: [
+        ...entriesFor({ categories: ['insult'], minSeverity: 2 }, { mode: 'substring' }),
+        ...entriesFrom(['anjing'], { evasion: false }),
+    ],
+});
+```
+
+The metadata bundle imports `DictionaryEntry` as a type only, so these helpers
+do not load the matching engine. `rule` must be a plain object without `word`;
+nested `evasion` and `fuzzy` policy objects are shared with it, not copied.
 
 ## Attach metadata to matches
 
@@ -260,7 +288,7 @@ All catalog exports and nested records are frozen. `/catalog` exports `catalog`,
 | Record | Fields |
 | --- | --- |
 | `CatalogEntry` | Stable `id`, display `canonical`, `canonicalNote`, `explanation`, and `variants`. |
-| `CatalogVariant` | All metadata fields plus `explanation`, `presetReason`, `severityRationale`, `registerRationale`, `notes`, evidence, literal risks, region records, nullable `derivation`, and the default-list review fields `recommendation`, `recommendationStatus`, `recommendationReview`, `guards` and `guardEvidence`. |
+| `CatalogVariant` | All metadata fields plus `explanation`, `presetReason`, `severityRationale`, `registerRationale`, `notes`, evidence, literal risks, region records, nullable `derivation`, and the default-list review fields `recommendation`, `recommendationStatus`, `recommendationReview`, `guards`, `guardEvidence`, `guardStatus` and `guardReview`. |
 | `CatalogSource` | `id`, `title`, `url`, `alternateUrls`, `type`, nullable `license`, and `rightsNote`. |
 | `CatalogReview` | `reviewedOn`, `method: 'ai-source-review'`, `humanReviewed`, `nativeReviewed`, and `corpusValidated`. |
 | `SeverityRubric` | `version`, `levels` keyed by severity, and a scope `note`. |
@@ -308,7 +336,12 @@ stored in the catalog as `recommendation` (`keep`, `guard` or `remove`) with
 `recommendationStatus: 'decided'`, and `recommendationReview` names the review.
 A variant whose status is `draft` is an unreviewed suggestion and changes no
 list. `guards` holds the literal phrases that exempt a guarded term, and
-`guardEvidence` the read source for each phrase. Source evidence can support one claim without establishing another,
+`guardEvidence` the read source for each phrase. The guard phrases were chosen by
+a supervisor decision delegated by the maintainer (2026-12-07), recorded in
+`guardReview`; that is not a native-speaker review. `guardStatus` is `phrases`
+for a guarded term with phrases and `none-verified` for a decided guard with no
+verified harmless phrase yet (such a term stays flagged, as in 2.7.0), and null
+for every other variant. Source evidence can support one claim without establishing another,
 and lexical matches do not determine intent, hostility, or whole-message safety.
 
 ## CommonJS

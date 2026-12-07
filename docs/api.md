@@ -144,7 +144,9 @@ slang such as `Riyad`, `item`, `suhu`, and `sepuh` are absent from both lists.
 The optional [`indonesian-badwords/metadata` entry point](metadata.md) adds
 reviewed profiles and selection by lexical category, documented abusive-use
 region, and editorial severity, and `classify()` to attach categories, severity,
-regions, and a register-intensity score to matches. `indonesian-badwords/catalog` provides source
+regions, and a register-intensity score to matches. `entriesFor()` and `entriesFrom()` turn a
+selection or any word list into dictionary entries that share one per-entry rule.
+`indonesian-badwords/catalog` provides source
 claims and policy explanations. Both are separate from the root runtime; they
 do not change the three existing lists.
 
