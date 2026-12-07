@@ -57,7 +57,24 @@ export interface CatalogRegion {
     readonly sourceLabels: readonly string[];
     readonly evidence: readonly CatalogClaim[];
 }
+/** Default-list recommendation from the review recorded in #35. */
+export type Recommendation = 'keep' | 'guard' | 'remove';
+/** `decided` is a maintainer decision; `draft` is an unreviewed agent suggestion that changes nothing. */
+export type RecommendationStatus = 'decided' | 'draft';
+export interface GuardEvidence {
+    /** One entry of `guards`. */
+    readonly guard: string;
+    readonly claims: readonly CatalogClaim[];
+}
 export interface CatalogVariant extends VariantMetadata {
+    /** Null when the variant was never part of the default-list review. */
+    readonly recommendation: Recommendation | null;
+    readonly recommendationStatus: RecommendationStatus | null;
+    /** Provenance of a decided recommendation, for example `native-speaker review (2026-10-29)`; null for drafts. */
+    readonly recommendationReview: string | null;
+    /** Literal lowercase phrases that exempt this surface in the default checker; only for decided `guard` variants. */
+    readonly guards: readonly string[];
+    readonly guardEvidence: readonly GuardEvidence[];
     readonly explanation: string;
     readonly presetReason: string;
     readonly severityRationale: string;
