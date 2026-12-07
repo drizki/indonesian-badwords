@@ -79,8 +79,8 @@ for (const length of [280, 4_000]) {
         position: 'middle', surface: 'Baju Bodo', terms: [], options: { allowPhrases: ['Baju Bodo'] }
     });
     add(`allow-phrase-outside-${length}-analyze`, 'placed', length, 'analyze', {
-        position: 'middle', surface: 'Baju Bodo goblok bodo', options: { allowPhrases: ['Baju Bodo'] },
-        terms: [{ surface: 'goblok', word: 'goblok', offset: 10 }, { surface: 'bodo', word: 'bodo', offset: 17 }]
+        position: 'middle', surface: 'Baju Bodo goblok kontol', options: { allowPhrases: ['Baju Bodo'] },
+        terms: [{ surface: 'goblok', word: 'goblok', offset: 10 }, { surface: 'kontol', word: 'kontol', offset: 17 }]
     });
     for (const replacement of [undefined, 'callback']) {
         const offset = replacement ? 10 : 0;

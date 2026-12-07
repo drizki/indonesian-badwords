@@ -161,14 +161,14 @@ tolerant.censor('dasar g-o-b-l-o-x!'); // => 'dasar ***!'
 ### Atur tampilan sensor dan pengecualiannya
 
 ```ts
-import { Badwords } from 'indonesian-badwords';
+import { Badwords, dictionary } from 'indonesian-badwords';
 import { mask } from 'indonesian-badwords/censor';
 
 const plain = new Badwords();
 plain.censor('dasar g0bl0k!', mask({ keepFirst: 1, keepLast: 1 })); // => 'dasar g****k!'
 plain.censor('dasar g0bl0k!', ({ words }) => `[${words[0]}]`); // => 'dasar [goblok]!'
 
-const checker = new Badwords({ allowPhrases: ['Baju Bodo'] });
+const checker = new Badwords({ dictionary: [...dictionary, 'bodo'], allowPhrases: ['Baju Bodo'] });
 checker.censor('Baju Bodo goblok bodo'); // => 'Baju Bodo *** ***'
 checker.censor('goblok\nBaju Bodo goblok', '***', { ignoreRanges: [{ index: 0, end: 7 }] }); // => 'goblok\nBaju Bodo ***'
 ```

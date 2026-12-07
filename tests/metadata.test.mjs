@@ -56,9 +56,11 @@ test('optional metadata is an exact thin projection, with frozen shared module i
     assert.throws(() => metadata[0].categories.push('changed'), TypeError);
     assert.throws(() => { metadata[0].surface = 'changed'; }, TypeError);
     assert.throws(() => { sources[0].url = 'changed'; }, TypeError);
-    assert.deepEqual(metadata.map(({ surface }) => surface).sort(), [...expandedDictionary].sort());
-    assert.equal(dictionary.length, 227);
-    assert.equal(expandedDictionary.length, 344);
+    // The catalog keeps the 15 variants removed from the lists in 2.8.0, with no profile.
+    const removed = ['bodo', 'kemplu', 'gebleh', 'tolir', 'tiembokne', 'cibrit', 'mukil', 'bengek', 'benges', 'buntal', 'cepu', 'cilaka', 'jambret', 'mewek', 'nggateli'];
+    assert.deepEqual(metadata.map(({ surface }) => surface).sort(), [...expandedDictionary, ...removed].sort());
+    assert.equal(dictionary.length, 222);
+    assert.equal(expandedDictionary.length, 329);
 });
 
 test('exact metadata and stable catalog/source IDs preserve original claim scope', () => {
@@ -231,7 +233,8 @@ test('attestation validation preserves accents, bare-form scope, compound bounda
                 explanation: 'Synthetic fixture.', presetReason: 'Synthetic fixture.', severityRationale: 'Synthetic fixture.',
                 registerRationale: 'Synthetic fixture.', notes: [], literalUseRiskCoverage: 'Synthetic fixture.', literalRiskEvidence: [],
                 literalUseRisks: [], evidence: [claim], abusiveRegions: [], literalSenseEvidence: [], literalSenseRegions: [],
-                lexicalSenseRegions: [], unverifiedRegionLeads: [], derivation: null }] }] };
+                lexicalSenseRegions: [], unverifiedRegionLeads: [], derivation: null,
+                recommendation: null, recommendationStatus: null, recommendationReview: null, guards: [], guardEvidence: [] }] }] };
     }
     const accept = (surface, changes) => assert.doesNotThrow(() => validateCatalog(fixture(surface, changes), registry));
     const reject = (surface, changes) => assert.throws(() => validateCatalog(fixture(surface, changes), registry));

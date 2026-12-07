@@ -90,7 +90,7 @@ try {
     import { boundedFuzzy } from 'indonesian-badwords/fuzzy';
     import { mask } from 'indonesian-badwords/censor';
     import { reviewedDictionary, reviewedExpandedDictionary } from 'indonesian-badwords/metadata';
-    assert.deepEqual([dictionary.length, contextualDictionary.length, expandedDictionary.length, reviewedDictionary.length, reviewedExpandedDictionary.length], [227,117,344,172,266]);
+    assert.deepEqual([dictionary.length, contextualDictionary.length, expandedDictionary.length, reviewedDictionary.length, reviewedExpandedDictionary.length], [222,107,329,172,265]);
     const tolerant = new Badwords({
       fuzzy: boundedFuzzy({ model: 'osa', maxEdits: 1 }),
       evasion: boundedEvasion({

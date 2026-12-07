@@ -6,6 +6,17 @@ const root = new URL('../', import.meta.url);
 const claimKinds = ['surface', 'sense', 'variant-relation', 'register', 'regional-use', 'literal-use'];
 const claimScopes = ['exact-surface', 'canonical-base', 'related-form', 'record-family', 'compound'];
 const usageScopes = ['coarse-use', 'literal-use', 'lexical-sense', 'form-relation', 'unverified-lead'];
+const recommendations = ['keep', 'guard', 'remove'];
+const wholeWord = (phrase, surface) => {
+    let index = phrase.indexOf(surface);
+    while (index !== -1) {
+        const before = Array.from(phrase.slice(0, index)).at(-1) ?? '';
+        const after = Array.from(phrase.slice(index + surface.length))[0] ?? '';
+        if (!/[\p{L}\p{N}\p{M}]/u.test(before) && !/[\p{L}\p{N}\p{M}]/u.test(after)) return true;
+        index = phrase.indexOf(surface, index + 1);
+    }
+    return false;
+};
 const metadataKeys = ['id', 'senseId', 'surface', 'categories', 'severity', 'attestation', 'registerEvidence', 'abusiveRegionIds', 'profiles'];
 
 function object(value, name) {
@@ -161,7 +172,8 @@ export function validateCatalog(data, registry) {
         for (const variant of entry.variants) {
             keys(variant, [...metadataKeys, 'explanation', 'presetReason', 'severityRationale', 'literalUseRisks',
                 'registerRationale', 'notes', 'literalUseRiskCoverage', 'literalRiskEvidence', 'evidence', 'abusiveRegions',
-                'literalSenseEvidence', 'literalSenseRegions', 'lexicalSenseRegions', 'unverifiedRegionLeads', 'derivation'], 'variant');
+                'literalSenseEvidence', 'literalSenseRegions', 'lexicalSenseRegions', 'unverifiedRegionLeads', 'derivation',
+                'recommendation', 'recommendationStatus', 'recommendationReview', 'guards', 'guardEvidence'], 'variant');
             for (const field of ['id', 'surface', 'explanation', 'presetReason', 'severityRationale', 'registerRationale',
                 'literalUseRiskCoverage']) text(variant[field], `variant.${field}`);
             assert.equal(variant.senseId, entry.id, `Mismatched sense ID for ${variant.surface}`);
@@ -184,6 +196,37 @@ export function validateCatalog(data, registry) {
             }
             if (variant.registerEvidence === 'unverified') assert.equal(variant.severity, null,
                 `Unverified coarse register must retain unknown severity: ${variant.surface}`);
+            if (variant.recommendation !== null) oneOf(variant.recommendation, recommendations, 'recommendation');
+            if (variant.recommendation === null) {
+                assert.equal(variant.recommendationStatus, null, 'An unreviewed variant has no recommendation status');
+                assert.equal(variant.recommendationReview, null, 'An unreviewed variant has no review record');
+            } else if (variant.recommendationStatus === 'decided') {
+                text(variant.recommendationReview, 'recommendationReview');
+                assert.match(variant.recommendationReview, /^native-speaker review \(\d{4}-\d{2}-\d{2}\)$/u, 'A decided recommendation names its review');
+            } else {
+                assert.equal(variant.recommendationStatus, 'draft', `Unknown recommendationStatus: ${String(variant.recommendationStatus)}`);
+                assert.equal(variant.recommendationReview, null, 'A draft recommendation has no review record');
+            }
+            if (variant.recommendationStatus === 'decided' && variant.recommendation === 'remove') assert.deepEqual(variant.profiles, [],
+                `A removed variant is in no preset: ${variant.surface}`);
+            strings(variant.guards, 'guards');
+            array(variant.guardEvidence, 'guardEvidence');
+            assert.ok(variant.guards.length === 0 || (variant.recommendation === 'guard' && variant.recommendationStatus === 'decided'),
+                `Only a decided guard variant may carry guards: ${variant.surface}`);
+            for (const guard of variant.guards) {
+                assert.equal(guard, guard.normalize('NFKC').toLowerCase().trim(), `Guards are NFKC lowercase and trimmed: ${guard}`);
+                assert.ok(!/\s{2}/u.test(guard), `Guards use single spaces: ${guard}`);
+                assert.ok(wholeWord(guard, variant.surface.normalize('NFKC').toLowerCase()), `A guard must contain its surface as a whole word: ${guard}`);
+            }
+            assert.deepEqual(variant.guardEvidence.map(item => item.guard), variant.guards, 'Every guard has exactly one evidence record, in order');
+            for (const item of variant.guardEvidence) {
+                keys(item, ['guard', 'claims'], 'guardEvidence');
+                claims(item.claims);
+                assert.ok(item.claims.some(claimItem => claimItem.verification === 'read' && claimItem.usageScope === 'literal-use'
+                    && claimItem.supports.includes('literal-use')
+                    && claimItem.subjectForms.some(form => form.normalize('NFKC').toLowerCase().includes(item.guard))),
+                `A guard needs a read literal-use claim whose subject form contains the phrase: ${item.guard}`);
+            }
             strings(variant.literalUseRisks, 'literalUseRisks');
             strings(variant.notes, 'notes');
             claims(variant.evidence);
@@ -271,6 +314,27 @@ export async function loadCatalog() {
     return validateCatalog(data, registry);
 }
 
+/** Every decided guard phrase in the catalog: the one source of `defaultAllowPhrases`. */
+export function guardPhrases(data) {
+    return [...new Set(data.entries.flatMap(entry => entry.variants.flatMap(variant => variant.guards)))].sort();
+}
+
+export function guardsSource(phrases) {
+    return [
+        '// Generated from data/catalog.json by npm run catalog:generate.',
+        '/** Literal phrases in which a guarded default term is not flagged. Frozen, deduplicated, sorted. */',
+        `export const defaultAllowPhrases: readonly string[] = Object.freeze(${JSON.stringify(phrases)});`,
+        ''
+    ].join('\n');
+}
+
+/** Surfaces of the default and contextual lists, read from source so the check works before `tsc` has run. */
+export async function listedSurfaces() {
+    const source = await readFile(new URL('src/dictionary/presets.ts', root), 'utf8');
+    const words = name => new Set([...source.slice(source.indexOf(`export const ${name}`)).split('] as const')[0].matchAll(/^\s+"((?:[^"\\]|\\.)*)",?$/gmu)].map(match => JSON.parse(`"${match[1]}"`)));
+    return new Set([...words('dictionary'), ...words('contextualDictionary')]);
+}
+
 export function registrySource(registry) {
     const ids = (name) => JSON.stringify(registry[name].map(({ id }) => id));
     return [
@@ -286,10 +350,18 @@ export function registrySource(registry) {
 }
 
 if (process.argv[1] && await realpath(process.argv[1]).catch(() => undefined) === fileURLToPath(import.meta.url)) {
-    const { registry, metadata } = await loadCatalog();
-    const path = new URL('src/dictionary/registry.ts', root);
-    const expected = registrySource(registry);
-    if (process.argv.includes('--write')) await writeFile(path, expected);
-    else assert.equal(await readFile(path, 'utf8'), expected, 'Registry types are stale; run npm run catalog:generate');
+    const { data, registry, metadata } = await loadCatalog();
+    const listed = await listedSurfaces();
+    for (const entry of data.entries) for (const variant of entry.variants) if (variant.guards.length) {
+        assert.ok(listed.has(variant.surface), `A guarded surface must be in dictionary or contextualDictionary: ${variant.surface}`);
+    }
+    for (const [file, expected, stale] of [
+        ['src/dictionary/registry.ts', registrySource(registry), 'Registry types'],
+        ['src/dictionary/guards.ts', guardsSource(guardPhrases(data)), 'Guard phrases']
+    ]) {
+        const path = new URL(file, root);
+        if (process.argv.includes('--write')) await writeFile(path, expected);
+        else assert.equal(await readFile(path, 'utf8'), expected, `${stale} are stale; run npm run catalog:generate`);
+    }
     console.error(`Validated catalog: ${metadata.length} surface forms; selector registry matches public types.`);
 }

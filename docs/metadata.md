@@ -260,7 +260,7 @@ All catalog exports and nested records are frozen. `/catalog` exports `catalog`,
 | Record | Fields |
 | --- | --- |
 | `CatalogEntry` | Stable `id`, display `canonical`, `canonicalNote`, `explanation`, and `variants`. |
-| `CatalogVariant` | All metadata fields plus `explanation`, `presetReason`, `severityRationale`, `registerRationale`, `notes`, evidence, literal risks, region records, and nullable `derivation`. |
+| `CatalogVariant` | All metadata fields plus `explanation`, `presetReason`, `severityRationale`, `registerRationale`, `notes`, evidence, literal risks, region records, nullable `derivation`, and the default-list review fields `recommendation`, `recommendationStatus`, `recommendationReview`, `guards` and `guardEvidence`. |
 | `CatalogSource` | `id`, `title`, `url`, `alternateUrls`, `type`, nullable `license`, and `rightsNote`. |
 | `CatalogReview` | `reviewedOn`, `method: 'ai-source-review'`, `humanReviewed`, `nativeReviewed`, and `corpusValidated`. |
 | `SeverityRubric` | `version`, `levels` keyed by severity, and a scope `note`. |
@@ -302,8 +302,13 @@ not cover the whole catalog, so `catalogReview.humanReviewed` and
 reviewed. Coverage is recorded per variant, in `notes` (each covered variant has
 a note starting `Covered by maintainer native-speaker review (2026-10-29)`, or a
 recommendation note naming that review) and in the variant's `severityRationale`.
-Variants without such a note are not covered. The recommendations are metadata
-only and do not change the default, contextual or expanded dictionaries. Source evidence can support one claim without establishing another,
+Variants without such a note are not covered. Since 2.8.0 the decided
+recommendations are applied to the default and expanded dictionaries; each is
+stored in the catalog as `recommendation` (`keep`, `guard` or `remove`) with
+`recommendationStatus: 'decided'`, and `recommendationReview` names the review.
+A variant whose status is `draft` is an unreviewed suggestion and changes no
+list. `guards` holds the literal phrases that exempt a guarded term, and
+`guardEvidence` the read source for each phrase. Source evidence can support one claim without establishing another,
 and lexical matches do not determine intent, hostility, or whole-message safety.
 
 ## CommonJS
