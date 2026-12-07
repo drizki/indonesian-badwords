@@ -26,7 +26,7 @@ and is not part of the npm package. Results are on the [accuracy page](accuracy.
 
 <!-- generated:status:start -->
 
-142 of 157 labels have been reviewed by the maintainer, a single native-speaker reviewer; 15 are still `proposed`: drafted by an AI agent and not yet reviewed. A result that depends on a proposed label is provisional and cannot support a release-note claim (threshold T6). The tables count proposed labels like any other. 2 case texts were revised by the maintainer during review (the `revisions` field). A reviewed label is one reviewer's judgement, not ground truth.
+142 of 158 labels have been reviewed by the maintainer, a single native-speaker reviewer; 16 are still `proposed`: drafted by an AI agent and not yet reviewed. A result that depends on a proposed label is provisional and cannot support a release-note claim (threshold T6). The tables count proposed labels like any other. 2 case texts were revised by the maintainer during review (the `revisions` field). A reviewed label is one reviewer's judgement, not ground truth.
 
 <!-- generated:status:end -->
 
@@ -219,8 +219,8 @@ Cases whose text contains the term at a word start, from the corpus (41 of 49 te
 
 | #56 decision | Terms (flag / benign / uncertain) |
 | --- | --- |
-| GUARD | `balegug` 1/0/0, `bedegong` 1/0/0, `bodoh` 1/1/1, `cibay` 1/2/0, `coli` 1/2/0, `ewe` 2/3/0, `heunceut` 1/0/0, `idiot` 1/1/0, `koplok` 1/1/0, `pecun` 1/0/0, `pelakor` 1/1/0, `pepek` 1/1/0, `sontoloyo` 1/2/0, `tai` 1/2/0 |
-| REMOVE (default list) | `bodo` 2/3/1, `gebleh` 1/0/0, `kemplu` 1/0/0, `tiembokne` 1/0/0, `tolir` 1/0/0 |
+| GUARD | `balegug` 1/0/0, `bedegong` 1/0/0, `bodoh` 1/2/1, `cibay` 1/2/0, `coli` 1/2/0, `ewe` 2/3/0, `heunceut` 1/0/0, `idiot` 1/1/0, `koplok` 1/1/0, `pecun` 1/0/0, `pelakor` 1/1/0, `pepek` 1/1/0, `sontoloyo` 1/2/0, `tai` 1/2/0 |
+| REMOVE (default list) | `bodo` 2/4/1, `gebleh` 1/0/0, `kemplu` 1/0/0, `tiembokne` 1/0/0, `tolir` 1/0/0 |
 | REMOVE (expanded list) | `bengek` 1/1/0, `benges` 0/1/0, `buntal` 0/1/0, `cepu` 1/1/0, `cibrit` 0/1/0, `cilaka` 0/1/0, `jambret` 0/1/0, `mewek` 0/1/0, `mukil` 0/0/1, `nggateli` 1/1/0 |
 | KEEP | `araranjay` 1/0/0, `bispak` 1/0/0, `bujug` 1/0/0, `buset` 1/0/0, `cibai` 1/0/0, `colai` 0/0/0, `colay` 0/0/0, `cukimak` 0/0/0, `dyancok` 0/0/0, `ewean` 1/0/0, `gebleg` 1/1/0, `goblik` 1/0/0, `kontil` 0/0/0, `ngehe` 1/0/0, `ngentd` 0/0/0, `ngentu` 0/0/0, `nyepong` 1/0/0, `sepong` 1/0/0, `sinting` 1/0/0, `wancok` 0/0/0 |
 
@@ -252,7 +252,7 @@ Generated from the corpus (salt 831):
 
 |  | Flag | Benign | Uncertain |
 | --- | --- | --- | --- |
-| Dev | 59 | 46 | 4 |
+| Dev | 59 | 47 | 4 |
 | Holdout | 26 | 20 | 2 |
 
 - Let F = 26 (scored holdout flag cases) and B = 20 (scored holdout benign cases). One extra holdout false positive moves the holdout false-positive rate by 100/B = 5.0 points. One holdout flag case that stops being flagged moves holdout recall by 100/F = 3.8 points.
