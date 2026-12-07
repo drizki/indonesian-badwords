@@ -307,7 +307,7 @@ infer intent.
 | `{ kind: 'exact' }` | `match` equals the dictionary word. |
 | `{ kind: 'normalized' }` | Only case, width, compatibility or invisible-character normalization differs. |
 | `{ kind: 'leetspeak', folds }` | Digits or symbols were folded into letters; `folds` counts them. |
-| `{ kind: 'evasion', transforms }` | Bounded evasion applied; `transforms` is `{ separators, repetitions, confusables }` counts. `ignoreRepeatedLetters` reports `repetitions`. |
+| `{ kind: 'evasion', transforms }` | Bounded evasion applied; `transforms` is `{ separators, repetitions, confusables }` counts, plus `folds` when the policy enables `leetspeak`. `ignoreRepeatedLetters` reports `repetitions`. |
 | `{ kind: 'fuzzy', edits, model, transforms? }` | `edits` edits under `'levenshtein'` or `'osa'`; `transforms` appears when evasion was also used. |
 
 When several paths reach the same word and span, the most literal wins:

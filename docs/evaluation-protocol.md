@@ -26,7 +26,7 @@ and is not part of the npm package. Results are on the [accuracy page](accuracy.
 
 <!-- generated:status:start -->
 
-142 of 147 labels have been reviewed by the maintainer, a single native-speaker reviewer; 5 are still `proposed`: drafted by an AI agent and not yet reviewed. A result that depends on a proposed label is provisional and cannot support a release-note claim (threshold T6). The tables count proposed labels like any other. 2 case texts were revised by the maintainer during review (the `revisions` field). A reviewed label is one reviewer's judgement, not ground truth.
+142 of 157 labels have been reviewed by the maintainer, a single native-speaker reviewer; 15 are still `proposed`: drafted by an AI agent and not yet reviewed. A result that depends on a proposed label is provisional and cannot support a release-note claim (threshold T6). The tables count proposed labels like any other. 2 case texts were revised by the maintainer during review (the `revisions` field). A reviewed label is one reviewer's judgement, not ground truth.
 
 <!-- generated:status:end -->
 
@@ -252,10 +252,10 @@ Generated from the corpus (salt 831):
 
 |  | Flag | Benign | Uncertain |
 | --- | --- | --- | --- |
-| Dev | 55 | 44 | 4 |
-| Holdout | 26 | 16 | 2 |
+| Dev | 59 | 46 | 4 |
+| Holdout | 26 | 20 | 2 |
 
-- Let F = 26 (scored holdout flag cases) and B = 16 (scored holdout benign cases). One extra holdout false positive moves the holdout false-positive rate by 100/B = 6.3 points. One holdout flag case that stops being flagged moves holdout recall by 100/F = 3.8 points.
+- Let F = 26 (scored holdout flag cases) and B = 20 (scored holdout benign cases). One extra holdout false positive moves the holdout false-positive rate by 100/B = 5.0 points. One holdout flag case that stops being flagged moves holdout recall by 100/F = 3.8 points.
 - The qualification floor is 10. At n = 10 the 95% Wilson interval for 0 of 10 still runs up to 28%.
 - Every phenomenon with two or more families appears in both splits at salt 831.
 

@@ -4,12 +4,12 @@
   "corpus": {
     "schemaVersion": 1,
     "salt": 831,
-    "cases": 147,
-    "byLabel": {"flag":81,"benign":60,"uncertain":6},
-    "byLabelStatus": {"proposed":5,"reviewed":142},
+    "cases": 157,
+    "byLabel": {"flag":85,"benign":66,"uncertain":6},
+    "byLabelStatus": {"proposed":15,"reviewed":142},
     "revised": 2,
-    "bySplit": {"dev":103,"holdout":44},
-    "scoredBySplit": {"dev":{"flag":55,"benign":44,"uncertain":4},"holdout":{"flag":26,"benign":16,"uncertain":2}},
+    "bySplit": {"dev":109,"holdout":48},
+    "scoredBySplit": {"dev":{"flag":59,"benign":46,"uncertain":4},"holdout":{"flag":26,"benign":20,"uncertain":2}},
     "splitGaps": [],
     "zeroOfFloorUpper": 0.278,
     "issue56": [
@@ -81,10 +81,10 @@
         {"name":"name-or-loanword","split":"holdout","flag":0,"benign":3,"uncertain":0},
         {"name":"near-neighbour","split":"dev","flag":0,"benign":9,"uncertain":0},
         {"name":"near-neighbour","split":"holdout","flag":0,"benign":5,"uncertain":0},
-        {"name":"obfuscation","split":"dev","flag":8,"benign":0,"uncertain":0},
+        {"name":"obfuscation","split":"dev","flag":12,"benign":0,"uncertain":0},
         {"name":"obfuscation","split":"holdout","flag":3,"benign":0,"uncertain":0},
-        {"name":"ordinary","split":"dev","flag":0,"benign":3,"uncertain":0},
-        {"name":"ordinary","split":"holdout","flag":0,"benign":3,"uncertain":0},
+        {"name":"ordinary","split":"dev","flag":0,"benign":5,"uncertain":0},
+        {"name":"ordinary","split":"holdout","flag":0,"benign":7,"uncertain":0},
         {"name":"quoted-or-reported","split":"dev","flag":0,"benign":1,"uncertain":4},
         {"name":"quoted-or-reported","split":"holdout","flag":0,"benign":0,"uncertain":2},
         {"name":"regional-abuse","split":"dev","flag":19,"benign":0,"uncertain":0},
@@ -99,8 +99,8 @@
         {"name":"betawi","split":"holdout","flag":2,"benign":0,"uncertain":0},
         {"name":"bugis","split":"dev","flag":0,"benign":1,"uncertain":0},
         {"name":"english","split":"dev","flag":0,"benign":2,"uncertain":0},
-        {"name":"general","split":"dev","flag":33,"benign":30,"uncertain":4},
-        {"name":"general","split":"holdout","flag":15,"benign":15,"uncertain":1},
+        {"name":"general","split":"dev","flag":37,"benign":32,"uncertain":4},
+        {"name":"general","split":"holdout","flag":15,"benign":19,"uncertain":1},
         {"name":"javanese","split":"dev","flag":7,"benign":7,"uncertain":0},
         {"name":"javanese","split":"holdout","flag":5,"benign":1,"uncertain":1},
         {"name":"makassar","split":"dev","flag":1,"benign":0,"uncertain":0},
@@ -127,26 +127,26 @@
       "source": "docs/guides/dictionaries.md, \"Default or expanded\"",
       "splits": {
         "dev": {
-          "cases": 99,
-          "flag": 55,
-          "benign": 44,
+          "cases": 105,
+          "flag": 59,
+          "benign": 46,
           "precision": {"count":32,"n":46,"value":0.6957,"low":0.5519,"high":0.8092},
-          "recall": {"count":32,"n":55,"value":0.5818,"low":0.4503,"high":0.7026},
-          "falsePositiveRate": {"count":14,"n":44,"value":0.3182,"low":0.2,"high":0.4656},
-          "spanRecall": {"count":32,"n":55,"value":0.5818,"low":0.4503,"high":0.7026}
+          "recall": {"count":32,"n":59,"value":0.5424,"low":0.4166,"high":0.663},
+          "falsePositiveRate": {"count":14,"n":46,"value":0.3043,"low":0.1908,"high":0.4481},
+          "spanRecall": {"count":32,"n":59,"value":0.5424,"low":0.4166,"high":0.663}
         },
         "holdout": {
-          "cases": 42,
+          "cases": 46,
           "flag": 26,
-          "benign": 16,
+          "benign": 20,
           "precision": {"count":19,"n":23,"value":0.8261,"low":0.6286,"high":0.9302},
           "recall": {"count":19,"n":26,"value":0.7308,"low":0.5392,"high":0.863},
-          "falsePositiveRate": {"count":4,"n":16,"value":0.25,"low":0.1018,"high":0.495},
+          "falsePositiveRate": {"count":4,"n":20,"value":0.2,"low":0.0807,"high":0.416},
           "spanRecall": {"count":20,"n":27,"value":0.7407,"low":0.5532,"high":0.8683},
           "varieties": {
             "balinese": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "betawi": {"cases":2,"flag":2,"benign":0,"recall":{"count":2,"n":2},"falsePositiveRate":{"count":0,"n":0}},
-            "general": {"cases":30,"flag":15,"benign":15,"recall":{"count":10,"n":15},"falsePositiveRate":{"count":4,"n":15}},
+            "general": {"cases":34,"flag":15,"benign":19,"recall":{"count":10,"n":15},"falsePositiveRate":{"count":4,"n":19}},
             "javanese": {"cases":6,"flag":5,"benign":1,"recall":{"count":4,"n":5},"falsePositiveRate":{"count":0,"n":1}},
             "malay-influenced": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "minang": {"cases":1,"flag":1,"benign":0,"recall":{"count":0,"n":1},"falsePositiveRate":{"count":0,"n":0}},
@@ -162,19 +162,19 @@
             "name-or-loanword": {"cases":3,"flag":0,"benign":3,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":2,"n":3}},
             "near-neighbour": {"cases":5,"flag":0,"benign":5,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":5}},
             "obfuscation": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
-            "ordinary": {"cases":3,"flag":0,"benign":3,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":3}},
+            "ordinary": {"cases":7,"flag":0,"benign":7,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":7}},
             "regional-abuse": {"cases":6,"flag":6,"benign":0,"recall":{"count":5,"n":6},"falsePositiveRate":{"count":0,"n":0}},
             "social-insult": {"cases":3,"flag":3,"benign":0,"recall":{"count":1,"n":3},"falsePositiveRate":{"count":0,"n":0}}
           }
         },
         "all": {
-          "cases": 141,
-          "flag": 81,
-          "benign": 60,
+          "cases": 151,
+          "flag": 85,
+          "benign": 66,
           "precision": {"count":51,"n":69,"value":0.7391,"low":0.6249,"high":0.8281},
-          "recall": {"count":51,"n":81,"value":0.6296,"low":0.5208,"high":0.7267},
-          "falsePositiveRate": {"count":18,"n":60,"value":0.3,"low":0.199,"high":0.4251},
-          "spanRecall": {"count":52,"n":82,"value":0.6341,"low":0.5261,"high":0.7302},
+          "recall": {"count":51,"n":85,"value":0.6,"low":0.4937,"high":0.6976},
+          "falsePositiveRate": {"count":18,"n":66,"value":0.2727,"low":0.18,"high":0.3904},
+          "spanRecall": {"count":52,"n":86,"value":0.6047,"low":0.499,"high":0.7014},
           "failures": {
             "falsePositives": [
               "lit-coli-ecoli",
@@ -226,7 +226,11 @@
               "reg-tiembokne-ngapusi",
               "abuse-bengek-dasar",
               "abuse-cepu-ngadu",
-              "reg-nggateli-kowe"
+              "reg-nggateli-kowe",
+              "obf-goblok-leet-hyphen",
+              "obf-goblok-leet-dots",
+              "obf-kontol-leet-mixed",
+              "obf-anjing-leet-dots"
             ],
             "spanMismatches": []
           },
@@ -236,7 +240,7 @@
             "betawi": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
             "bugis": {"cases":1,"flag":0,"benign":1,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":1}},
             "english": {"cases":2,"flag":0,"benign":2,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":2,"n":2}},
-            "general": {"cases":93,"flag":48,"benign":45,"recall":{"count":29,"n":48},"falsePositiveRate":{"count":11,"n":45}},
+            "general": {"cases":103,"flag":52,"benign":51,"recall":{"count":29,"n":52},"falsePositiveRate":{"count":11,"n":51}},
             "javanese": {"cases":20,"flag":12,"benign":8,"recall":{"count":4,"n":12},"falsePositiveRate":{"count":2,"n":8}},
             "makassar": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "malay-influenced": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
@@ -253,8 +257,8 @@
             "multiword": {"cases":2,"flag":2,"benign":0,"recall":{"count":0,"n":2},"falsePositiveRate":{"count":0,"n":0}},
             "name-or-loanword": {"cases":9,"flag":0,"benign":9,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":4,"n":9}},
             "near-neighbour": {"cases":14,"flag":0,"benign":14,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":14}},
-            "obfuscation": {"cases":11,"flag":11,"benign":0,"recall":{"count":3,"n":11},"falsePositiveRate":{"count":0,"n":0}},
-            "ordinary": {"cases":6,"flag":0,"benign":6,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":6}},
+            "obfuscation": {"cases":15,"flag":15,"benign":0,"recall":{"count":3,"n":15},"falsePositiveRate":{"count":0,"n":0}},
+            "ordinary": {"cases":12,"flag":0,"benign":12,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":12}},
             "quoted-or-reported": {"cases":1,"flag":0,"benign":1,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":1,"n":1}},
             "regional-abuse": {"cases":25,"flag":25,"benign":0,"recall":{"count":16,"n":25},"falsePositiveRate":{"count":0,"n":0}},
             "social-insult": {"cases":6,"flag":5,"benign":1,"recall":{"count":3,"n":5},"falsePositiveRate":{"count":1,"n":1}}
@@ -269,26 +273,26 @@
       "source": "docs/guides/dictionaries.md, \"Default or expanded\"",
       "splits": {
         "dev": {
-          "cases": 99,
-          "flag": 55,
-          "benign": 44,
+          "cases": 105,
+          "flag": 59,
+          "benign": 46,
           "precision": {"count":39,"n":64,"value":0.6094,"low":0.4869,"high":0.7194},
-          "recall": {"count":39,"n":55,"value":0.7091,"low":0.5786,"high":0.8123},
-          "falsePositiveRate": {"count":25,"n":44,"value":0.5682,"low":0.4222,"high":0.7032},
-          "spanRecall": {"count":39,"n":55,"value":0.7091,"low":0.5786,"high":0.8123}
+          "recall": {"count":39,"n":59,"value":0.661,"low":0.5337,"high":0.7686},
+          "falsePositiveRate": {"count":25,"n":46,"value":0.5435,"low":0.4018,"high":0.6785},
+          "spanRecall": {"count":39,"n":59,"value":0.661,"low":0.5337,"high":0.7686}
         },
         "holdout": {
-          "cases": 42,
+          "cases": 46,
           "flag": 26,
-          "benign": 16,
+          "benign": 20,
           "precision": {"count":22,"n":27,"value":0.8148,"low":0.633,"high":0.9182},
           "recall": {"count":22,"n":26,"value":0.8462,"low":0.6647,"high":0.9385},
-          "falsePositiveRate": {"count":5,"n":16,"value":0.3125,"low":0.1416,"high":0.556},
+          "falsePositiveRate": {"count":5,"n":20,"value":0.25,"low":0.1119,"high":0.4687},
           "spanRecall": {"count":23,"n":27,"value":0.8519,"low":0.6752,"high":0.9408},
           "varieties": {
             "balinese": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "betawi": {"cases":2,"flag":2,"benign":0,"recall":{"count":2,"n":2},"falsePositiveRate":{"count":0,"n":0}},
-            "general": {"cases":30,"flag":15,"benign":15,"recall":{"count":11,"n":15},"falsePositiveRate":{"count":5,"n":15}},
+            "general": {"cases":34,"flag":15,"benign":19,"recall":{"count":11,"n":15},"falsePositiveRate":{"count":5,"n":19}},
             "javanese": {"cases":6,"flag":5,"benign":1,"recall":{"count":5,"n":5},"falsePositiveRate":{"count":0,"n":1}},
             "malay-influenced": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "minang": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
@@ -304,19 +308,19 @@
             "name-or-loanword": {"cases":3,"flag":0,"benign":3,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":3,"n":3}},
             "near-neighbour": {"cases":5,"flag":0,"benign":5,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":5}},
             "obfuscation": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
-            "ordinary": {"cases":3,"flag":0,"benign":3,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":3}},
+            "ordinary": {"cases":7,"flag":0,"benign":7,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":7}},
             "regional-abuse": {"cases":6,"flag":6,"benign":0,"recall":{"count":6,"n":6},"falsePositiveRate":{"count":0,"n":0}},
             "social-insult": {"cases":3,"flag":3,"benign":0,"recall":{"count":1,"n":3},"falsePositiveRate":{"count":0,"n":0}}
           }
         },
         "all": {
-          "cases": 141,
-          "flag": 81,
-          "benign": 60,
+          "cases": 151,
+          "flag": 85,
+          "benign": 66,
           "precision": {"count":61,"n":91,"value":0.6703,"low":0.5686,"high":0.7583},
-          "recall": {"count":61,"n":81,"value":0.7531,"low":0.6492,"high":0.8341},
-          "falsePositiveRate": {"count":30,"n":60,"value":0.5,"low":0.3773,"high":0.6227},
-          "spanRecall": {"count":62,"n":82,"value":0.7561,"low":0.6531,"high":0.8362},
+          "recall": {"count":61,"n":85,"value":0.7176,"low":0.6142,"high":0.8023},
+          "falsePositiveRate": {"count":30,"n":66,"value":0.4545,"low":0.3402,"high":0.5739},
+          "spanRecall": {"count":62,"n":86,"value":0.7209,"low":0.6183,"high":0.8047},
           "failures": {
             "falsePositives": [
               "lit-coli-ecoli",
@@ -370,7 +374,11 @@
               "reg-tiembokne-ngapusi",
               "abuse-bengek-dasar",
               "abuse-cepu-ngadu",
-              "reg-nggateli-kowe"
+              "reg-nggateli-kowe",
+              "obf-goblok-leet-hyphen",
+              "obf-goblok-leet-dots",
+              "obf-kontol-leet-mixed",
+              "obf-anjing-leet-dots"
             ],
             "spanMismatches": []
           },
@@ -380,7 +388,7 @@
             "betawi": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
             "bugis": {"cases":1,"flag":0,"benign":1,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":1}},
             "english": {"cases":2,"flag":0,"benign":2,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":2,"n":2}},
-            "general": {"cases":93,"flag":48,"benign":45,"recall":{"count":31,"n":48},"falsePositiveRate":{"count":19,"n":45}},
+            "general": {"cases":103,"flag":52,"benign":51,"recall":{"count":31,"n":52},"falsePositiveRate":{"count":19,"n":51}},
             "javanese": {"cases":20,"flag":12,"benign":8,"recall":{"count":9,"n":12},"falsePositiveRate":{"count":5,"n":8}},
             "makassar": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "malay-influenced": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
@@ -397,8 +405,8 @@
             "multiword": {"cases":2,"flag":2,"benign":0,"recall":{"count":0,"n":2},"falsePositiveRate":{"count":0,"n":0}},
             "name-or-loanword": {"cases":9,"flag":0,"benign":9,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":7,"n":9}},
             "near-neighbour": {"cases":14,"flag":0,"benign":14,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":14}},
-            "obfuscation": {"cases":11,"flag":11,"benign":0,"recall":{"count":4,"n":11},"falsePositiveRate":{"count":0,"n":0}},
-            "ordinary": {"cases":6,"flag":0,"benign":6,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":6}},
+            "obfuscation": {"cases":15,"flag":15,"benign":0,"recall":{"count":4,"n":15},"falsePositiveRate":{"count":0,"n":0}},
+            "ordinary": {"cases":12,"flag":0,"benign":12,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":12}},
             "quoted-or-reported": {"cases":1,"flag":0,"benign":1,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":1,"n":1}},
             "regional-abuse": {"cases":25,"flag":25,"benign":0,"recall":{"count":22,"n":25},"falsePositiveRate":{"count":0,"n":0}},
             "social-insult": {"cases":6,"flag":5,"benign":1,"recall":{"count":3,"n":5},"falsePositiveRate":{"count":1,"n":1}}
@@ -413,26 +421,26 @@
       "source": "docs/metadata.md, \"Selection rules\" (`reviewedDictionary`, the default selection)",
       "splits": {
         "dev": {
-          "cases": 99,
-          "flag": 55,
-          "benign": 44,
+          "cases": 105,
+          "flag": 59,
+          "benign": 46,
           "precision": {"count":14,"n":16,"value":0.875,"low":0.6398,"high":0.965},
-          "recall": {"count":14,"n":55,"value":0.2545,"low":0.1581,"high":0.383},
-          "falsePositiveRate": {"count":2,"n":44,"value":0.0455,"low":0.0126,"high":0.1514},
-          "spanRecall": {"count":14,"n":55,"value":0.2545,"low":0.1581,"high":0.383}
+          "recall": {"count":14,"n":59,"value":0.2373,"low":0.1469,"high":0.3598},
+          "falsePositiveRate": {"count":2,"n":46,"value":0.0435,"low":0.012,"high":0.1453},
+          "spanRecall": {"count":14,"n":59,"value":0.2373,"low":0.1469,"high":0.3598}
         },
         "holdout": {
-          "cases": 42,
+          "cases": 46,
           "flag": 26,
-          "benign": 16,
+          "benign": 20,
           "precision": {"count":12,"n":13,"value":0.9231,"low":0.6669,"high":0.9863},
           "recall": {"count":12,"n":26,"value":0.4615,"low":0.2876,"high":0.6454},
-          "falsePositiveRate": {"count":1,"n":16,"value":0.0625,"low":0.0111,"high":0.2833},
+          "falsePositiveRate": {"count":1,"n":20,"value":0.05,"low":0.0089,"high":0.2361},
           "spanRecall": {"count":12,"n":27,"value":0.4444,"low":0.2759,"high":0.6269},
           "varieties": {
             "balinese": {"cases":1,"flag":1,"benign":0,"recall":{"count":0,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "betawi": {"cases":2,"flag":2,"benign":0,"recall":{"count":0,"n":2},"falsePositiveRate":{"count":0,"n":0}},
-            "general": {"cases":30,"flag":15,"benign":15,"recall":{"count":6,"n":15},"falsePositiveRate":{"count":1,"n":15}},
+            "general": {"cases":34,"flag":15,"benign":19,"recall":{"count":6,"n":15},"falsePositiveRate":{"count":1,"n":19}},
             "javanese": {"cases":6,"flag":5,"benign":1,"recall":{"count":4,"n":5},"falsePositiveRate":{"count":0,"n":1}},
             "malay-influenced": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "minang": {"cases":1,"flag":1,"benign":0,"recall":{"count":0,"n":1},"falsePositiveRate":{"count":0,"n":0}},
@@ -448,19 +456,19 @@
             "name-or-loanword": {"cases":3,"flag":0,"benign":3,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":3}},
             "near-neighbour": {"cases":5,"flag":0,"benign":5,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":5}},
             "obfuscation": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
-            "ordinary": {"cases":3,"flag":0,"benign":3,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":3}},
+            "ordinary": {"cases":7,"flag":0,"benign":7,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":7}},
             "regional-abuse": {"cases":6,"flag":6,"benign":0,"recall":{"count":4,"n":6},"falsePositiveRate":{"count":0,"n":0}},
             "social-insult": {"cases":3,"flag":3,"benign":0,"recall":{"count":0,"n":3},"falsePositiveRate":{"count":0,"n":0}}
           }
         },
         "all": {
-          "cases": 141,
-          "flag": 81,
-          "benign": 60,
+          "cases": 151,
+          "flag": 85,
+          "benign": 66,
           "precision": {"count":26,"n":29,"value":0.8966,"low":0.7361,"high":0.9642},
-          "recall": {"count":26,"n":81,"value":0.321,"low":0.2294,"high":0.4288},
-          "falsePositiveRate": {"count":3,"n":60,"value":0.05,"low":0.0171,"high":0.137},
-          "spanRecall": {"count":26,"n":82,"value":0.3171,"low":0.2265,"high":0.424},
+          "recall": {"count":26,"n":85,"value":0.3059,"low":0.2181,"high":0.4105},
+          "falsePositiveRate": {"count":3,"n":66,"value":0.0455,"low":0.0156,"high":0.1253},
+          "spanRecall": {"count":26,"n":86,"value":0.3023,"low":0.2154,"high":0.4061},
           "failures": {
             "falsePositives": ["lit-tai-chi","lit-tai-lalat","lit-bangsat-kutu"],
             "falseNegatives": [
@@ -518,7 +526,11 @@
               "reg-goblik-siah",
               "abuse-bengek-dasar",
               "abuse-cepu-ngadu",
-              "reg-nggateli-kowe"
+              "reg-nggateli-kowe",
+              "obf-goblok-leet-hyphen",
+              "obf-goblok-leet-dots",
+              "obf-kontol-leet-mixed",
+              "obf-anjing-leet-dots"
             ],
             "spanMismatches": []
           },
@@ -528,7 +540,7 @@
             "betawi": {"cases":3,"flag":3,"benign":0,"recall":{"count":0,"n":3},"falsePositiveRate":{"count":0,"n":0}},
             "bugis": {"cases":1,"flag":0,"benign":1,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":1}},
             "english": {"cases":2,"flag":0,"benign":2,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":2}},
-            "general": {"cases":93,"flag":48,"benign":45,"recall":{"count":14,"n":48},"falsePositiveRate":{"count":3,"n":45}},
+            "general": {"cases":103,"flag":52,"benign":51,"recall":{"count":14,"n":52},"falsePositiveRate":{"count":3,"n":51}},
             "javanese": {"cases":20,"flag":12,"benign":8,"recall":{"count":4,"n":12},"falsePositiveRate":{"count":0,"n":8}},
             "makassar": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "malay-influenced": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
@@ -545,8 +557,8 @@
             "multiword": {"cases":2,"flag":2,"benign":0,"recall":{"count":0,"n":2},"falsePositiveRate":{"count":0,"n":0}},
             "name-or-loanword": {"cases":9,"flag":0,"benign":9,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":1,"n":9}},
             "near-neighbour": {"cases":14,"flag":0,"benign":14,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":14}},
-            "obfuscation": {"cases":11,"flag":11,"benign":0,"recall":{"count":3,"n":11},"falsePositiveRate":{"count":0,"n":0}},
-            "ordinary": {"cases":6,"flag":0,"benign":6,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":6}},
+            "obfuscation": {"cases":15,"flag":15,"benign":0,"recall":{"count":3,"n":15},"falsePositiveRate":{"count":0,"n":0}},
+            "ordinary": {"cases":12,"flag":0,"benign":12,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":12}},
             "quoted-or-reported": {"cases":1,"flag":0,"benign":1,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":1}},
             "regional-abuse": {"cases":25,"flag":25,"benign":0,"recall":{"count":10,"n":25},"falsePositiveRate":{"count":0,"n":0}},
             "social-insult": {"cases":6,"flag":5,"benign":1,"recall":{"count":0,"n":5},"falsePositiveRate":{"count":0,"n":1}}
@@ -561,26 +573,26 @@
       "source": "docs/metadata.md, \"Selection rules\" (`reviewedExpandedDictionary`)",
       "splits": {
         "dev": {
-          "cases": 99,
-          "flag": 55,
-          "benign": 44,
+          "cases": 105,
+          "flag": 59,
+          "benign": 46,
           "precision": {"count":32,"n":53,"value":0.6038,"low":0.4694,"high":0.7241},
-          "recall": {"count":32,"n":55,"value":0.5818,"low":0.4503,"high":0.7026},
-          "falsePositiveRate": {"count":21,"n":44,"value":0.4773,"low":0.3375,"high":0.6206},
-          "spanRecall": {"count":32,"n":55,"value":0.5818,"low":0.4503,"high":0.7026}
+          "recall": {"count":32,"n":59,"value":0.5424,"low":0.4166,"high":0.663},
+          "falsePositiveRate": {"count":21,"n":46,"value":0.4565,"low":0.3215,"high":0.5982},
+          "spanRecall": {"count":32,"n":59,"value":0.5424,"low":0.4166,"high":0.663}
         },
         "holdout": {
-          "cases": 42,
+          "cases": 46,
           "flag": 26,
-          "benign": 16,
+          "benign": 20,
           "precision": {"count":21,"n":26,"value":0.8077,"low":0.6212,"high":0.9149},
           "recall": {"count":21,"n":26,"value":0.8077,"low":0.6212,"high":0.9149},
-          "falsePositiveRate": {"count":5,"n":16,"value":0.3125,"low":0.1416,"high":0.556},
+          "falsePositiveRate": {"count":5,"n":20,"value":0.25,"low":0.1119,"high":0.4687},
           "spanRecall": {"count":22,"n":27,"value":0.8148,"low":0.633,"high":0.9182},
           "varieties": {
             "balinese": {"cases":1,"flag":1,"benign":0,"recall":{"count":0,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "betawi": {"cases":2,"flag":2,"benign":0,"recall":{"count":2,"n":2},"falsePositiveRate":{"count":0,"n":0}},
-            "general": {"cases":30,"flag":15,"benign":15,"recall":{"count":11,"n":15},"falsePositiveRate":{"count":5,"n":15}},
+            "general": {"cases":34,"flag":15,"benign":19,"recall":{"count":11,"n":15},"falsePositiveRate":{"count":5,"n":19}},
             "javanese": {"cases":6,"flag":5,"benign":1,"recall":{"count":5,"n":5},"falsePositiveRate":{"count":0,"n":1}},
             "malay-influenced": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "minang": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
@@ -596,19 +608,19 @@
             "name-or-loanword": {"cases":3,"flag":0,"benign":3,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":3,"n":3}},
             "near-neighbour": {"cases":5,"flag":0,"benign":5,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":5}},
             "obfuscation": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
-            "ordinary": {"cases":3,"flag":0,"benign":3,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":3}},
+            "ordinary": {"cases":7,"flag":0,"benign":7,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":7}},
             "regional-abuse": {"cases":6,"flag":6,"benign":0,"recall":{"count":5,"n":6},"falsePositiveRate":{"count":0,"n":0}},
             "social-insult": {"cases":3,"flag":3,"benign":0,"recall":{"count":1,"n":3},"falsePositiveRate":{"count":0,"n":0}}
           }
         },
         "all": {
-          "cases": 141,
-          "flag": 81,
-          "benign": 60,
+          "cases": 151,
+          "flag": 85,
+          "benign": 66,
           "precision": {"count":53,"n":79,"value":0.6709,"low":0.5615,"high":0.7645},
-          "recall": {"count":53,"n":81,"value":0.6543,"low":0.5459,"high":0.7488},
-          "falsePositiveRate": {"count":26,"n":60,"value":0.4333,"low":0.3157,"high":0.559},
-          "spanRecall": {"count":54,"n":82,"value":0.6585,"low":0.5509,"high":0.752},
+          "recall": {"count":53,"n":85,"value":0.6235,"low":0.5173,"high":0.7191},
+          "falsePositiveRate": {"count":26,"n":66,"value":0.3939,"low":0.285,"high":0.5145},
+          "spanRecall": {"count":54,"n":86,"value":0.6279,"low":0.5223,"high":0.7225},
           "failures": {
             "falsePositives": [
               "lit-coli-ecoli",
@@ -666,7 +678,11 @@
               "reg-goblik-siah",
               "abuse-bengek-dasar",
               "abuse-cepu-ngadu",
-              "reg-nggateli-kowe"
+              "reg-nggateli-kowe",
+              "obf-goblok-leet-hyphen",
+              "obf-goblok-leet-dots",
+              "obf-kontol-leet-mixed",
+              "obf-anjing-leet-dots"
             ],
             "spanMismatches": []
           },
@@ -676,7 +692,7 @@
             "betawi": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
             "bugis": {"cases":1,"flag":0,"benign":1,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":1}},
             "english": {"cases":2,"flag":0,"benign":2,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":2,"n":2}},
-            "general": {"cases":93,"flag":48,"benign":45,"recall":{"count":28,"n":48},"falsePositiveRate":{"count":18,"n":45}},
+            "general": {"cases":103,"flag":52,"benign":51,"recall":{"count":28,"n":52},"falsePositiveRate":{"count":18,"n":51}},
             "javanese": {"cases":20,"flag":12,"benign":8,"recall":{"count":9,"n":12},"falsePositiveRate":{"count":4,"n":8}},
             "makassar": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "malay-influenced": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
@@ -693,8 +709,8 @@
             "multiword": {"cases":2,"flag":2,"benign":0,"recall":{"count":0,"n":2},"falsePositiveRate":{"count":0,"n":0}},
             "name-or-loanword": {"cases":9,"flag":0,"benign":9,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":6,"n":9}},
             "near-neighbour": {"cases":14,"flag":0,"benign":14,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":14}},
-            "obfuscation": {"cases":11,"flag":11,"benign":0,"recall":{"count":4,"n":11},"falsePositiveRate":{"count":0,"n":0}},
-            "ordinary": {"cases":6,"flag":0,"benign":6,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":6}},
+            "obfuscation": {"cases":15,"flag":15,"benign":0,"recall":{"count":4,"n":15},"falsePositiveRate":{"count":0,"n":0}},
+            "ordinary": {"cases":12,"flag":0,"benign":12,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":12}},
             "quoted-or-reported": {"cases":1,"flag":0,"benign":1,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":1,"n":1}},
             "regional-abuse": {"cases":25,"flag":25,"benign":0,"recall":{"count":17,"n":25},"falsePositiveRate":{"count":0,"n":0}},
             "social-insult": {"cases":6,"flag":5,"benign":1,"recall":{"count":3,"n":5},"falsePositiveRate":{"count":1,"n":1}}
@@ -709,26 +725,26 @@
       "source": "docs/guides/evasion.md, first recipe",
       "splits": {
         "dev": {
-          "cases": 99,
-          "flag": 55,
-          "benign": 44,
+          "cases": 105,
+          "flag": 59,
+          "benign": 46,
           "precision": {"count":37,"n":51,"value":0.7255,"low":0.5905,"high":0.8289},
-          "recall": {"count":37,"n":55,"value":0.6727,"low":0.541,"high":0.7819},
-          "falsePositiveRate": {"count":14,"n":44,"value":0.3182,"low":0.2,"high":0.4656},
-          "spanRecall": {"count":36,"n":55,"value":0.6545,"low":0.5225,"high":0.7664}
+          "recall": {"count":37,"n":59,"value":0.6271,"low":0.4995,"high":0.7392},
+          "falsePositiveRate": {"count":14,"n":46,"value":0.3043,"low":0.1908,"high":0.4481},
+          "spanRecall": {"count":36,"n":59,"value":0.6102,"low":0.4827,"high":0.7242}
         },
         "holdout": {
-          "cases": 42,
+          "cases": 46,
           "flag": 26,
-          "benign": 16,
+          "benign": 20,
           "precision": {"count":19,"n":23,"value":0.8261,"low":0.6286,"high":0.9302},
           "recall": {"count":19,"n":26,"value":0.7308,"low":0.5392,"high":0.863},
-          "falsePositiveRate": {"count":4,"n":16,"value":0.25,"low":0.1018,"high":0.495},
+          "falsePositiveRate": {"count":4,"n":20,"value":0.2,"low":0.0807,"high":0.416},
           "spanRecall": {"count":20,"n":27,"value":0.7407,"low":0.5532,"high":0.8683},
           "varieties": {
             "balinese": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "betawi": {"cases":2,"flag":2,"benign":0,"recall":{"count":2,"n":2},"falsePositiveRate":{"count":0,"n":0}},
-            "general": {"cases":30,"flag":15,"benign":15,"recall":{"count":10,"n":15},"falsePositiveRate":{"count":4,"n":15}},
+            "general": {"cases":34,"flag":15,"benign":19,"recall":{"count":10,"n":15},"falsePositiveRate":{"count":4,"n":19}},
             "javanese": {"cases":6,"flag":5,"benign":1,"recall":{"count":4,"n":5},"falsePositiveRate":{"count":0,"n":1}},
             "malay-influenced": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "minang": {"cases":1,"flag":1,"benign":0,"recall":{"count":0,"n":1},"falsePositiveRate":{"count":0,"n":0}},
@@ -744,19 +760,19 @@
             "name-or-loanword": {"cases":3,"flag":0,"benign":3,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":2,"n":3}},
             "near-neighbour": {"cases":5,"flag":0,"benign":5,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":5}},
             "obfuscation": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
-            "ordinary": {"cases":3,"flag":0,"benign":3,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":3}},
+            "ordinary": {"cases":7,"flag":0,"benign":7,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":7}},
             "regional-abuse": {"cases":6,"flag":6,"benign":0,"recall":{"count":5,"n":6},"falsePositiveRate":{"count":0,"n":0}},
             "social-insult": {"cases":3,"flag":3,"benign":0,"recall":{"count":1,"n":3},"falsePositiveRate":{"count":0,"n":0}}
           }
         },
         "all": {
-          "cases": 141,
-          "flag": 81,
-          "benign": 60,
+          "cases": 151,
+          "flag": 85,
+          "benign": 66,
           "precision": {"count":56,"n":74,"value":0.7568,"low":0.6479,"high":0.8402},
-          "recall": {"count":56,"n":81,"value":0.6914,"low":0.584,"high":0.7814},
-          "falsePositiveRate": {"count":18,"n":60,"value":0.3,"low":0.199,"high":0.4251},
-          "spanRecall": {"count":56,"n":82,"value":0.6829,"low":0.576,"high":0.7735},
+          "recall": {"count":56,"n":85,"value":0.6588,"low":0.5531,"high":0.7508},
+          "falsePositiveRate": {"count":18,"n":66,"value":0.2727,"low":0.18,"high":0.3904},
+          "spanRecall": {"count":56,"n":86,"value":0.6512,"low":0.5459,"high":0.7435},
           "failures": {
             "falsePositives": [
               "lit-coli-ecoli",
@@ -803,7 +819,11 @@
               "reg-tiembokne-ngapusi",
               "abuse-bengek-dasar",
               "abuse-cepu-ngadu",
-              "reg-nggateli-kowe"
+              "reg-nggateli-kowe",
+              "obf-goblok-leet-hyphen",
+              "obf-goblok-leet-dots",
+              "obf-kontol-leet-mixed",
+              "obf-anjing-leet-dots"
             ],
             "spanMismatches": ["obf-anjing-dots"]
           },
@@ -813,7 +833,7 @@
             "betawi": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
             "bugis": {"cases":1,"flag":0,"benign":1,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":1}},
             "english": {"cases":2,"flag":0,"benign":2,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":2,"n":2}},
-            "general": {"cases":93,"flag":48,"benign":45,"recall":{"count":34,"n":48},"falsePositiveRate":{"count":11,"n":45}},
+            "general": {"cases":103,"flag":52,"benign":51,"recall":{"count":34,"n":52},"falsePositiveRate":{"count":11,"n":51}},
             "javanese": {"cases":20,"flag":12,"benign":8,"recall":{"count":4,"n":12},"falsePositiveRate":{"count":2,"n":8}},
             "makassar": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "malay-influenced": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
@@ -830,8 +850,8 @@
             "multiword": {"cases":2,"flag":2,"benign":0,"recall":{"count":0,"n":2},"falsePositiveRate":{"count":0,"n":0}},
             "name-or-loanword": {"cases":9,"flag":0,"benign":9,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":4,"n":9}},
             "near-neighbour": {"cases":14,"flag":0,"benign":14,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":14}},
-            "obfuscation": {"cases":11,"flag":11,"benign":0,"recall":{"count":8,"n":11},"falsePositiveRate":{"count":0,"n":0}},
-            "ordinary": {"cases":6,"flag":0,"benign":6,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":6}},
+            "obfuscation": {"cases":15,"flag":15,"benign":0,"recall":{"count":8,"n":15},"falsePositiveRate":{"count":0,"n":0}},
+            "ordinary": {"cases":12,"flag":0,"benign":12,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":12}},
             "quoted-or-reported": {"cases":1,"flag":0,"benign":1,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":1,"n":1}},
             "regional-abuse": {"cases":25,"flag":25,"benign":0,"recall":{"count":16,"n":25},"falsePositiveRate":{"count":0,"n":0}},
             "social-insult": {"cases":6,"flag":5,"benign":1,"recall":{"count":3,"n":5},"falsePositiveRate":{"count":1,"n":1}}
@@ -846,26 +866,26 @@
       "source": "README.md, \"Catch disguised spellings and typos\" (its `fuzzy` option on the default dictionary)",
       "splits": {
         "dev": {
-          "cases": 99,
-          "flag": 55,
-          "benign": 44,
+          "cases": 105,
+          "flag": 59,
+          "benign": 46,
           "precision": {"count":38,"n":64,"value":0.5938,"low":0.4715,"high":0.7054},
-          "recall": {"count":38,"n":55,"value":0.6909,"low":0.5597,"high":0.7972},
-          "falsePositiveRate": {"count":26,"n":44,"value":0.5909,"low":0.4441,"high":0.7231},
-          "spanRecall": {"count":38,"n":55,"value":0.6909,"low":0.5597,"high":0.7972}
+          "recall": {"count":38,"n":59,"value":0.6441,"low":0.5166,"high":0.754},
+          "falsePositiveRate": {"count":26,"n":46,"value":0.5652,"low":0.4225,"high":0.6979},
+          "spanRecall": {"count":38,"n":59,"value":0.6441,"low":0.5166,"high":0.754}
         },
         "holdout": {
-          "cases": 42,
+          "cases": 46,
           "flag": 26,
-          "benign": 16,
+          "benign": 20,
           "precision": {"count":19,"n":27,"value":0.7037,"low":0.5152,"high":0.8415},
           "recall": {"count":19,"n":26,"value":0.7308,"low":0.5392,"high":0.863},
-          "falsePositiveRate": {"count":8,"n":16,"value":0.5,"low":0.28,"high":0.72},
+          "falsePositiveRate": {"count":8,"n":20,"value":0.4,"low":0.2188,"high":0.6134},
           "spanRecall": {"count":20,"n":27,"value":0.7407,"low":0.5532,"high":0.8683},
           "varieties": {
             "balinese": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "betawi": {"cases":2,"flag":2,"benign":0,"recall":{"count":2,"n":2},"falsePositiveRate":{"count":0,"n":0}},
-            "general": {"cases":30,"flag":15,"benign":15,"recall":{"count":10,"n":15},"falsePositiveRate":{"count":8,"n":15}},
+            "general": {"cases":34,"flag":15,"benign":19,"recall":{"count":10,"n":15},"falsePositiveRate":{"count":8,"n":19}},
             "javanese": {"cases":6,"flag":5,"benign":1,"recall":{"count":4,"n":5},"falsePositiveRate":{"count":0,"n":1}},
             "malay-influenced": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "minang": {"cases":1,"flag":1,"benign":0,"recall":{"count":0,"n":1},"falsePositiveRate":{"count":0,"n":0}},
@@ -881,19 +901,19 @@
             "name-or-loanword": {"cases":3,"flag":0,"benign":3,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":2,"n":3}},
             "near-neighbour": {"cases":5,"flag":0,"benign":5,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":3,"n":5}},
             "obfuscation": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
-            "ordinary": {"cases":3,"flag":0,"benign":3,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":3}},
+            "ordinary": {"cases":7,"flag":0,"benign":7,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":7}},
             "regional-abuse": {"cases":6,"flag":6,"benign":0,"recall":{"count":5,"n":6},"falsePositiveRate":{"count":0,"n":0}},
             "social-insult": {"cases":3,"flag":3,"benign":0,"recall":{"count":1,"n":3},"falsePositiveRate":{"count":0,"n":0}}
           }
         },
         "all": {
-          "cases": 141,
-          "flag": 81,
-          "benign": 60,
+          "cases": 151,
+          "flag": 85,
+          "benign": 66,
           "precision": {"count":57,"n":91,"value":0.6264,"low":0.5238,"high":0.7188},
-          "recall": {"count":57,"n":81,"value":0.7037,"low":0.5969,"high":0.7921},
-          "falsePositiveRate": {"count":34,"n":60,"value":0.5667,"low":0.441,"high":0.6843},
-          "spanRecall": {"count":58,"n":82,"value":0.7073,"low":0.6013,"high":0.7947},
+          "recall": {"count":57,"n":85,"value":0.6706,"low":0.5652,"high":0.7612},
+          "falsePositiveRate": {"count":34,"n":66,"value":0.5152,"low":0.3971,"high":0.6315},
+          "spanRecall": {"count":58,"n":86,"value":0.6744,"low":0.5698,"high":0.7641},
           "failures": {
             "falsePositives": [
               "lit-coli-ecoli",
@@ -955,7 +975,11 @@
               "reg-tiembokne-ngapusi",
               "abuse-bengek-dasar",
               "abuse-cepu-ngadu",
-              "reg-nggateli-kowe"
+              "reg-nggateli-kowe",
+              "obf-goblok-leet-hyphen",
+              "obf-goblok-leet-dots",
+              "obf-kontol-leet-mixed",
+              "obf-anjing-leet-dots"
             ],
             "spanMismatches": []
           },
@@ -965,7 +989,7 @@
             "betawi": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
             "bugis": {"cases":1,"flag":0,"benign":1,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":1,"n":1}},
             "english": {"cases":2,"flag":0,"benign":2,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":2,"n":2}},
-            "general": {"cases":93,"flag":48,"benign":45,"recall":{"count":33,"n":48},"falsePositiveRate":{"count":23,"n":45}},
+            "general": {"cases":103,"flag":52,"benign":51,"recall":{"count":33,"n":52},"falsePositiveRate":{"count":23,"n":51}},
             "javanese": {"cases":20,"flag":12,"benign":8,"recall":{"count":5,"n":12},"falsePositiveRate":{"count":4,"n":8}},
             "makassar": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "malay-influenced": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
@@ -982,8 +1006,8 @@
             "multiword": {"cases":2,"flag":2,"benign":0,"recall":{"count":0,"n":2},"falsePositiveRate":{"count":0,"n":0}},
             "name-or-loanword": {"cases":9,"flag":0,"benign":9,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":6,"n":9}},
             "near-neighbour": {"cases":14,"flag":0,"benign":14,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":8,"n":14}},
-            "obfuscation": {"cases":11,"flag":11,"benign":0,"recall":{"count":5,"n":11},"falsePositiveRate":{"count":0,"n":0}},
-            "ordinary": {"cases":6,"flag":0,"benign":6,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":1,"n":6}},
+            "obfuscation": {"cases":15,"flag":15,"benign":0,"recall":{"count":5,"n":15},"falsePositiveRate":{"count":0,"n":0}},
+            "ordinary": {"cases":12,"flag":0,"benign":12,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":1,"n":12}},
             "quoted-or-reported": {"cases":1,"flag":0,"benign":1,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":1,"n":1}},
             "regional-abuse": {"cases":25,"flag":25,"benign":0,"recall":{"count":18,"n":25},"falsePositiveRate":{"count":0,"n":0}},
             "social-insult": {"cases":6,"flag":5,"benign":1,"recall":{"count":3,"n":5},"falsePositiveRate":{"count":1,"n":1}}
@@ -998,26 +1022,26 @@
       "source": "README.md, \"Catch disguised spellings and typos\" (`tolerant`, copied unchanged)",
       "splits": {
         "dev": {
-          "cases": 99,
-          "flag": 55,
-          "benign": 44,
-          "precision": {"count":43,"n":69,"value":0.6232,"low":0.5052,"high":0.7282},
-          "recall": {"count":43,"n":55,"value":0.7818,"low":0.6563,"high":0.8705},
-          "falsePositiveRate": {"count":26,"n":44,"value":0.5909,"low":0.4441,"high":0.7231},
-          "spanRecall": {"count":43,"n":55,"value":0.7818,"low":0.6563,"high":0.8705}
+          "cases": 105,
+          "flag": 59,
+          "benign": 46,
+          "precision": {"count":44,"n":70,"value":0.6286,"low":0.5115,"high":0.7323},
+          "recall": {"count":44,"n":59,"value":0.7458,"low":0.622,"high":0.8394},
+          "falsePositiveRate": {"count":26,"n":46,"value":0.5652,"low":0.4225,"high":0.6979},
+          "spanRecall": {"count":43,"n":59,"value":0.7288,"low":0.604,"high":0.8256}
         },
         "holdout": {
-          "cases": 42,
+          "cases": 46,
           "flag": 26,
-          "benign": 16,
+          "benign": 20,
           "precision": {"count":19,"n":27,"value":0.7037,"low":0.5152,"high":0.8415},
           "recall": {"count":19,"n":26,"value":0.7308,"low":0.5392,"high":0.863},
-          "falsePositiveRate": {"count":8,"n":16,"value":0.5,"low":0.28,"high":0.72},
+          "falsePositiveRate": {"count":8,"n":20,"value":0.4,"low":0.2188,"high":0.6134},
           "spanRecall": {"count":20,"n":27,"value":0.7407,"low":0.5532,"high":0.8683},
           "varieties": {
             "balinese": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "betawi": {"cases":2,"flag":2,"benign":0,"recall":{"count":2,"n":2},"falsePositiveRate":{"count":0,"n":0}},
-            "general": {"cases":30,"flag":15,"benign":15,"recall":{"count":10,"n":15},"falsePositiveRate":{"count":8,"n":15}},
+            "general": {"cases":34,"flag":15,"benign":19,"recall":{"count":10,"n":15},"falsePositiveRate":{"count":8,"n":19}},
             "javanese": {"cases":6,"flag":5,"benign":1,"recall":{"count":4,"n":5},"falsePositiveRate":{"count":0,"n":1}},
             "malay-influenced": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "minang": {"cases":1,"flag":1,"benign":0,"recall":{"count":0,"n":1},"falsePositiveRate":{"count":0,"n":0}},
@@ -1033,19 +1057,19 @@
             "name-or-loanword": {"cases":3,"flag":0,"benign":3,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":2,"n":3}},
             "near-neighbour": {"cases":5,"flag":0,"benign":5,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":3,"n":5}},
             "obfuscation": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
-            "ordinary": {"cases":3,"flag":0,"benign":3,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":3}},
+            "ordinary": {"cases":7,"flag":0,"benign":7,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":7}},
             "regional-abuse": {"cases":6,"flag":6,"benign":0,"recall":{"count":5,"n":6},"falsePositiveRate":{"count":0,"n":0}},
             "social-insult": {"cases":3,"flag":3,"benign":0,"recall":{"count":1,"n":3},"falsePositiveRate":{"count":0,"n":0}}
           }
         },
         "all": {
-          "cases": 141,
-          "flag": 81,
-          "benign": 60,
-          "precision": {"count":62,"n":96,"value":0.6458,"low":0.5462,"high":0.7342},
-          "recall": {"count":62,"n":81,"value":0.7654,"low":0.6625,"high":0.8444},
-          "falsePositiveRate": {"count":34,"n":60,"value":0.5667,"low":0.441,"high":0.6843},
-          "spanRecall": {"count":63,"n":82,"value":0.7683,"low":0.6662,"high":0.8463},
+          "cases": 151,
+          "flag": 85,
+          "benign": 66,
+          "precision": {"count":63,"n":97,"value":0.6495,"low":0.5505,"high":0.7371},
+          "recall": {"count":63,"n":85,"value":0.7412,"low":0.6391,"high":0.8224},
+          "falsePositiveRate": {"count":34,"n":66,"value":0.5152,"low":0.3971,"high":0.6315},
+          "spanRecall": {"count":63,"n":86,"value":0.7326,"low":0.6305,"high":0.8147},
           "failures": {
             "falsePositives": [
               "lit-coli-ecoli",
@@ -1102,9 +1126,12 @@
               "reg-tiembokne-ngapusi",
               "abuse-bengek-dasar",
               "abuse-cepu-ngadu",
-              "reg-nggateli-kowe"
+              "reg-nggateli-kowe",
+              "obf-goblok-leet-hyphen",
+              "obf-goblok-leet-dots",
+              "obf-kontol-leet-mixed"
             ],
-            "spanMismatches": []
+            "spanMismatches": ["obf-anjing-leet-dots"]
           },
           "varieties": {
             "balinese": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
@@ -1112,7 +1139,7 @@
             "betawi": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
             "bugis": {"cases":1,"flag":0,"benign":1,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":1,"n":1}},
             "english": {"cases":2,"flag":0,"benign":2,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":2,"n":2}},
-            "general": {"cases":93,"flag":48,"benign":45,"recall":{"count":38,"n":48},"falsePositiveRate":{"count":23,"n":45}},
+            "general": {"cases":103,"flag":52,"benign":51,"recall":{"count":39,"n":52},"falsePositiveRate":{"count":23,"n":51}},
             "javanese": {"cases":20,"flag":12,"benign":8,"recall":{"count":5,"n":12},"falsePositiveRate":{"count":4,"n":8}},
             "makassar": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "malay-influenced": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
@@ -1129,8 +1156,8 @@
             "multiword": {"cases":2,"flag":2,"benign":0,"recall":{"count":0,"n":2},"falsePositiveRate":{"count":0,"n":0}},
             "name-or-loanword": {"cases":9,"flag":0,"benign":9,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":6,"n":9}},
             "near-neighbour": {"cases":14,"flag":0,"benign":14,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":8,"n":14}},
-            "obfuscation": {"cases":11,"flag":11,"benign":0,"recall":{"count":10,"n":11},"falsePositiveRate":{"count":0,"n":0}},
-            "ordinary": {"cases":6,"flag":0,"benign":6,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":1,"n":6}},
+            "obfuscation": {"cases":15,"flag":15,"benign":0,"recall":{"count":11,"n":15},"falsePositiveRate":{"count":0,"n":0}},
+            "ordinary": {"cases":12,"flag":0,"benign":12,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":1,"n":12}},
             "quoted-or-reported": {"cases":1,"flag":0,"benign":1,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":1,"n":1}},
             "regional-abuse": {"cases":25,"flag":25,"benign":0,"recall":{"count":18,"n":25},"falsePositiveRate":{"count":0,"n":0}},
             "social-insult": {"cases":6,"flag":5,"benign":1,"recall":{"count":3,"n":5},"falsePositiveRate":{"count":1,"n":1}}
@@ -1145,26 +1172,26 @@
       "source": "docs/api.md, \"Substring mode\"",
       "splits": {
         "dev": {
-          "cases": 99,
-          "flag": 55,
-          "benign": 44,
+          "cases": 105,
+          "flag": 59,
+          "benign": 46,
           "precision": {"count":41,"n":69,"value":0.5942,"low":0.4764,"high":0.7021},
-          "recall": {"count":41,"n":55,"value":0.7455,"low":0.617,"high":0.8419},
-          "falsePositiveRate": {"count":28,"n":44,"value":0.6364,"low":0.4887,"high":0.7622},
-          "spanRecall": {"count":39,"n":55,"value":0.7091,"low":0.5786,"high":0.8123}
+          "recall": {"count":41,"n":59,"value":0.6949,"low":0.5685,"high":0.7975},
+          "falsePositiveRate": {"count":28,"n":46,"value":0.6087,"low":0.4646,"high":0.7361},
+          "spanRecall": {"count":39,"n":59,"value":0.661,"low":0.5337,"high":0.7686}
         },
         "holdout": {
-          "cases": 42,
+          "cases": 46,
           "flag": 26,
-          "benign": 16,
-          "precision": {"count":23,"n":28,"value":0.8214,"low":0.6441,"high":0.9212},
+          "benign": 20,
+          "precision": {"count":23,"n":30,"value":0.7667,"low":0.5907,"high":0.8821},
           "recall": {"count":23,"n":26,"value":0.8846,"low":0.7102,"high":0.96},
-          "falsePositiveRate": {"count":5,"n":16,"value":0.3125,"low":0.1416,"high":0.556},
+          "falsePositiveRate": {"count":7,"n":20,"value":0.35,"low":0.1812,"high":0.5671},
           "spanRecall": {"count":23,"n":27,"value":0.8519,"low":0.6752,"high":0.9408},
           "varieties": {
             "balinese": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "betawi": {"cases":2,"flag":2,"benign":0,"recall":{"count":2,"n":2},"falsePositiveRate":{"count":0,"n":0}},
-            "general": {"cases":30,"flag":15,"benign":15,"recall":{"count":12,"n":15},"falsePositiveRate":{"count":5,"n":15}},
+            "general": {"cases":34,"flag":15,"benign":19,"recall":{"count":12,"n":15},"falsePositiveRate":{"count":7,"n":19}},
             "javanese": {"cases":6,"flag":5,"benign":1,"recall":{"count":5,"n":5},"falsePositiveRate":{"count":0,"n":1}},
             "malay-influenced": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "minang": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
@@ -1180,19 +1207,19 @@
             "name-or-loanword": {"cases":3,"flag":0,"benign":3,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":3,"n":3}},
             "near-neighbour": {"cases":5,"flag":0,"benign":5,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":5}},
             "obfuscation": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
-            "ordinary": {"cases":3,"flag":0,"benign":3,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":3}},
+            "ordinary": {"cases":7,"flag":0,"benign":7,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":2,"n":7}},
             "regional-abuse": {"cases":6,"flag":6,"benign":0,"recall":{"count":6,"n":6},"falsePositiveRate":{"count":0,"n":0}},
             "social-insult": {"cases":3,"flag":3,"benign":0,"recall":{"count":1,"n":3},"falsePositiveRate":{"count":0,"n":0}}
           }
         },
         "all": {
-          "cases": 141,
-          "flag": 81,
-          "benign": 60,
-          "precision": {"count":64,"n":97,"value":0.6598,"low":0.561,"high":0.7464},
-          "recall": {"count":64,"n":81,"value":0.7901,"low":0.6893,"high":0.8646},
-          "falsePositiveRate": {"count":33,"n":60,"value":0.55,"low":0.4249,"high":0.6691},
-          "spanRecall": {"count":62,"n":82,"value":0.7561,"low":0.6531,"high":0.8362},
+          "cases": 151,
+          "flag": 85,
+          "benign": 66,
+          "precision": {"count":64,"n":99,"value":0.6465,"low":0.5484,"high":0.7336},
+          "recall": {"count":64,"n":85,"value":0.7529,"low":0.6517,"high":0.8324},
+          "falsePositiveRate": {"count":35,"n":66,"value":0.5303,"low":0.4116,"high":0.6457},
+          "spanRecall": {"count":62,"n":86,"value":0.7209,"low":0.6183,"high":0.8047},
           "failures": {
             "falsePositives": [
               "lit-coli-ecoli",
@@ -1227,7 +1254,9 @@
               "lit-coli-escherichia",
               "lit-cibay-balabala",
               "lit-ewe-cull",
-              "lit-sontoloyo-tari"
+              "lit-sontoloyo-tari",
+              "ord-harga-rupiah",
+              "ord-kode-loker"
             ],
             "falseNegatives": [
               "phrase-anak-setan",
@@ -1246,7 +1275,11 @@
               "reg-tiembokne-ngapusi",
               "abuse-bengek-dasar",
               "abuse-cepu-ngadu",
-              "reg-nggateli-kowe"
+              "reg-nggateli-kowe",
+              "obf-goblok-leet-hyphen",
+              "obf-goblok-leet-dots",
+              "obf-kontol-leet-mixed",
+              "obf-anjing-leet-dots"
             ],
             "spanMismatches": ["compound-bangsatlah","obf-goblokkk-stretched","obf-anjing-stretched","abuse-cibai-motor","abuse-bispak-cewek"]
           },
@@ -1256,7 +1289,7 @@
             "betawi": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
             "bugis": {"cases":1,"flag":0,"benign":1,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":1}},
             "english": {"cases":2,"flag":0,"benign":2,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":2,"n":2}},
-            "general": {"cases":93,"flag":48,"benign":45,"recall":{"count":34,"n":48},"falsePositiveRate":{"count":21,"n":45}},
+            "general": {"cases":103,"flag":52,"benign":51,"recall":{"count":34,"n":52},"falsePositiveRate":{"count":23,"n":51}},
             "javanese": {"cases":20,"flag":12,"benign":8,"recall":{"count":9,"n":12},"falsePositiveRate":{"count":6,"n":8}},
             "makassar": {"cases":1,"flag":1,"benign":0,"recall":{"count":1,"n":1},"falsePositiveRate":{"count":0,"n":0}},
             "malay-influenced": {"cases":3,"flag":3,"benign":0,"recall":{"count":3,"n":3},"falsePositiveRate":{"count":0,"n":0}},
@@ -1273,8 +1306,8 @@
             "multiword": {"cases":2,"flag":2,"benign":0,"recall":{"count":0,"n":2},"falsePositiveRate":{"count":0,"n":0}},
             "name-or-loanword": {"cases":9,"flag":0,"benign":9,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":7,"n":9}},
             "near-neighbour": {"cases":14,"flag":0,"benign":14,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":2,"n":14}},
-            "obfuscation": {"cases":11,"flag":11,"benign":0,"recall":{"count":6,"n":11},"falsePositiveRate":{"count":0,"n":0}},
-            "ordinary": {"cases":6,"flag":0,"benign":6,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":0,"n":6}},
+            "obfuscation": {"cases":15,"flag":15,"benign":0,"recall":{"count":6,"n":15},"falsePositiveRate":{"count":0,"n":0}},
+            "ordinary": {"cases":12,"flag":0,"benign":12,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":2,"n":12}},
             "quoted-or-reported": {"cases":1,"flag":0,"benign":1,"recall":{"count":0,"n":0},"falsePositiveRate":{"count":1,"n":1}},
             "regional-abuse": {"cases":25,"flag":25,"benign":0,"recall":{"count":22,"n":25},"falsePositiveRate":{"count":0,"n":0}},
             "social-insult": {"cases":6,"flag":5,"benign":1,"recall":{"count":3,"n":5},"falsePositiveRate":{"count":1,"n":1}}
