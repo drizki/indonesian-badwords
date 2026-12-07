@@ -15,7 +15,9 @@ const cjsPresets = require('../dist/cjs/presets.js');
 const { Badwords: CjsBadwords } = require('../dist/cjs/index.js');
 const names = ['conservative', 'reviewed', 'expanded', 'chat', 'child-safe', 'strict'];
 const evasive = ['chat', 'child-safe', 'strict'];
-const fuzzy = ['child-safe', 'strict'];
+const fuzzy = ['strict'];
+const gated = ['child-safe', 'strict'];
+const substringed = ['child-safe', 'strict'];
 const unguarded = (name) => {
     const { allowPhrases, ...options } = describePreset(name).options;
     return new Badwords(options);
@@ -147,7 +149,7 @@ test('describePreset is frozen all the way down and always the same object', () 
         assert.equal(description.fuzzy === null, !fuzzy.includes(name));
         assert.equal(Boolean(description.options.evasion), evasive.includes(name));
         assert.equal(Boolean(description.options.fuzzy), fuzzy.includes(name));
-        assert.equal(description.classifyGate === null, !fuzzy.includes(name));
+        assert.equal(description.classifyGate === null, !gated.includes(name));
     }
 });
 
@@ -197,25 +199,26 @@ test('dictionary selection per policy, and why a preset is no broader than the d
     assert.deepEqual([...rated4].sort(), [...substring].sort(), 'every severity-4 word is a substring word');
 });
 
-test('child-safe and strict give words shorter than seven letters the rule fuzzy: false, and no other preset has per-entry rules besides', () => {
+test('child-safe has substring rules only; strict also gives words shorter than seven letters the rule fuzzy: false; no other preset has per-entry rules', () => {
     for (const name of names) {
         const description = describePreset(name);
         const rules = description.entries.filter((entry) => typeof entry !== 'string');
-        if (!fuzzy.includes(name)) {
+        if (!substringed.includes(name)) {
             assert.deepEqual(rules, [], name);
             assert.equal(description.dictionary.fuzzyOffBelow, null);
             continue;
         }
-        assert.equal(description.dictionary.fuzzyOffBelow, 7);
+        const strict = fuzzy.includes(name);
+        assert.equal(description.dictionary.fuzzyOffBelow, strict ? 7 : null);
         for (const entry of description.entries) {
             const word = typeof entry === 'string' ? entry : entry.word;
             const substring = description.dictionary.substringWords.includes(word);
-            if (substring) assert.deepEqual({ ...entry }, { word, mode: 'substring', fuzzy: false });
-            else if ([...word].length < 7) assert.deepEqual({ ...entry }, { word, fuzzy: false }, word);
+            if (substring) assert.deepEqual({ ...entry }, strict ? { word, mode: 'substring', fuzzy: false } : { word, mode: 'substring' });
+            else if (strict && [...word].length < 7) assert.deepEqual({ ...entry }, { word, fuzzy: false }, word);
             else assert.equal(typeof entry, 'string', word);
         }
         const checker = createChecker(name);
-        assert.deepEqual(checker.entries.filter(({ word }) => word === 'goblok'), [{ word: 'goblok', fuzzy: false }]);
+        assert.deepEqual(checker.entries.filter(({ word }) => word === 'goblok'), [strict ? { word: 'goblok', fuzzy: false } : { word: 'goblok' }]);
         assert.deepEqual(checker.entries.filter(({ word }) => word === 'bajingan'), [{ word: 'bajingan' }]);
     }
 });
@@ -253,7 +256,7 @@ test('golden examples per policy', () => {
             ['Dasar g-0-b-l-0-k kamu', 'Dasar g-0-b-l-0-k kamu', []]
         ],
         'child-safe': [
-            ['Dasar bajingen kamu', 'Dasar *** kamu', ['bajingan']],
+            ['Dasar bajingen kamu', 'Dasar bajingen kamu', []],
             ['Dasar goblox kamu', 'Dasar goblox kamu', []],
             ['Dasar kamucukimaixx', 'Dasar kamu***xx', ['cukima', 'cukimai']],
             ['Dasar g-0-b-l-0-k kamu', 'Dasar g-0-b-l-0-k kamu', []],
@@ -279,7 +282,7 @@ test('golden examples per policy', () => {
 
 // ---- per-preset consistency suite ----
 const sample = 'Dasar goblok kamu! Lalu kontol, g-o-b-l-o-k, bajingen dan goblok lagi. Aman: tai chi, e. coli, cull ewe.';
-function spansOf(text, found) {
+function spansOf(found) {
     const spans = [];
     for (const { index, end } of [...found].sort((a, b) => a.index - b.index || a.end - b.end)) {
         const last = spans.at(-1);
@@ -304,13 +307,13 @@ for (const name of names) {
             assert.deepEqual(report.locations, found, text);
             assert.equal(report.occurrenceCount, found.length, text);
             assert.equal(report.text, text);
-            const censored = replaceSpans(text, spansOf(text, found), '***');
+            const censored = replaceSpans(text, spansOf(found), '***');
             assert.equal(checker.censor(text), censored, text);
             assert.equal(report.censored, censored, text);
             assert.deepEqual(report.badwords, checker.badwords(text), text);
             assert.deepEqual(checker.badwords(text), checker.dict.filter((word) => found.some((location) => location.word === word)), text);
             assert.equal(report.count, report.badwords.length);
-            assert.equal(checker.filter(text), collapse(replaceSpans(text, spansOf(text, found), '')), text);
+            assert.equal(checker.filter(text), collapse(replaceSpans(text, spansOf(found), '')), text);
             for (const location of found) {
                 assert.equal(text.slice(location.index, location.end), location.match);
                 assert.ok(location.via.kind);
@@ -441,7 +444,7 @@ test('child-safe and strict: classify() gates at mild and above and never read u
         if (result.level === 'unrated' || result.summary.unrated + result.summary.unclassified > 0) return 'review';
         return 'allow';
     };
-    for (const name of fuzzy) {
+    for (const name of gated) {
         const checker = createChecker(name);
         assert.match(describePreset(name).classifyGate, /mild/);
         assert.match(describePreset(name).classifyGate, /unrated/);

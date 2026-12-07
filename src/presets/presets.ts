@@ -73,12 +73,13 @@ interface Spec {
     readonly excluded: readonly string[];
     readonly evasion?: EvasionOptions;
     readonly fuzzy?: FuzzyOptions;
-    /** Words of this selection matched in substring mode, with the fuzzy policy off. */
+    /** Words of this selection matched in substring mode (with `fuzzy: false` when the preset has a fuzzy policy). */
     readonly substring?: DictionarySelection;
     /** Words shorter than this get the per-entry rule `fuzzy: false`, which is also faster than a minLength alone. */
     readonly fuzzyOffBelow?: number;
     readonly classifyGate?: string;
 }
+const classifyGate = 'Treat a classify() level of mild or above as blocked. unrated and unclassified are not clean: send them to review.';
 const specs: Readonly<Record<PresetName, Spec>> = {
     conservative: {
         summary: 'Reviewed-core words with a rated severity of 2 or higher; whole words, guards on, no evasion, no fuzzy matching.',
@@ -97,16 +98,14 @@ const specs: Readonly<Record<PresetName, Spec>> = {
         selection: expandedSelection, excluded: [], evasion: chatEvasion
     },
     'child-safe': {
-        summary: 'The chat policy plus bounded OSA fuzzy matching for words of seven or more letters (shorter words carry fuzzy: false) and substring matching for severity-4 words. Gate results with classify() at mild and above.',
-        selection: expandedSelection, excluded: [], evasion: chatEvasion, fuzzy: childFuzzy,
-        substring: { profiles: expandedSelection.profiles, minSeverity: 4 }, fuzzyOffBelow,
-        classifyGate: 'Treat a classify() level of mild or above as blocked. unrated and unclassified are not clean: send them to review.'
+        summary: 'The chat policy plus substring matching for severity-4 words. No fuzzy matching. Gate results with classify() at mild and above.',
+        selection: expandedSelection, excluded: [], evasion: chatEvasion,
+        substring: { profiles: expandedSelection.profiles, minSeverity: 4 }, classifyGate
     },
     strict: {
-        summary: 'The child-safe policy plus leetspeak folding across separators (g-0-b-l-0-k). More matches, and a higher chance of false positives; not a more correct policy.',
+        summary: 'The child-safe policy plus leetspeak folding across separators (g-0-b-l-0-k) and bounded OSA fuzzy matching for words of seven or more letters (shorter words carry fuzzy: false). More matches, higher cost and a higher chance of false positives; not a more correct policy.',
         selection: expandedSelection, excluded: [], evasion: { ...chatEvasion, leetspeak: { maxTotal: 3 } }, fuzzy: childFuzzy,
-        substring: { profiles: expandedSelection.profiles, minSeverity: 4 }, fuzzyOffBelow,
-        classifyGate: 'Treat a classify() level of mild or above as blocked. unrated and unclassified are not clean: send them to review.'
+        substring: { profiles: expandedSelection.profiles, minSeverity: 4 }, fuzzyOffBelow, classifyGate
     }
 };
 
@@ -131,7 +130,7 @@ function resolve(name: PresetName): PresetDescription {
     const spec = specs[name];
     const skip = new Set<string>(spec.excluded);
     const words = selectDictionary(spec.selection).filter((word) => !skip.has(word));
-    const substring = spec.substring ? entriesFor(spec.substring, { mode: 'substring', fuzzy: false }).filter(({ word }) => !skip.has(word)) : [];
+    const substring = spec.substring ? entriesFor(spec.substring, spec.fuzzy ? { mode: 'substring', fuzzy: false } : { mode: 'substring' }).filter(({ word }) => !skip.has(word)) : [];
     const substringByWord = new Map(substring.map((entry) => [entry.word, entry]));
     const short = spec.fuzzyOffBelow === undefined ? new Map<string, DictionaryInput>()
         : new Map(entriesFrom(words.filter((word) => [...word].length < spec.fuzzyOffBelow!), { fuzzy: false }).map((entry) => [entry.word, entry]));

@@ -574,8 +574,22 @@
    "expected": false
   },
   {
-   "id": "preset-child-safe-fuzzy",
+   "id": "preset-child-safe-substring",
    "preset": "child-safe",
+   "op": "flag",
+   "input": "dasar kamucukimaixx",
+   "expected": true
+  },
+  {
+   "id": "preset-child-safe-no-fuzzy",
+   "preset": "child-safe",
+   "op": "flag",
+   "input": "dasar bajingen",
+   "expected": false
+  },
+  {
+   "id": "preset-strict-fuzzy",
+   "preset": "strict",
    "op": "flag",
    "input": "dasar bajingen",
    "expected": true
