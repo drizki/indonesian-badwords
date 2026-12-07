@@ -96,11 +96,16 @@ inserted separator disables it: `g0blok` and `g0-blok` match, but
 `leetspeak`:
 
 ```ts
-const evasion = boundedEvasion({
-  separators: { characters: [' ', '.', '_', '-'], maxGap: 1, maxTotal: 8 },
-  leetspeak: { maxTotal: 3 }
+import { Badwords } from 'indonesian-badwords';
+import { boundedEvasion } from 'indonesian-badwords/evasion';
+
+const checker = new Badwords({
+  evasion: boundedEvasion({
+    separators: { characters: [' ', '.', '_', '-'], maxGap: 1, maxTotal: 8 },
+    leetspeak: { maxTotal: 3 }
+  })
 });
-new Badwords({ evasion }).censor('wah g-0-b-l-0-k lu'); // => 'wah *** lu'
+checker.censor('wah g-0-b-l-0-k lu'); // => 'wah *** lu'
 ```
 
 Folds have their own `maxTotal`, independent of the separator and repetition
