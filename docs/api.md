@@ -113,6 +113,8 @@ Rules and limits:
 - `checker.entries` lists every word, with only the fields that differ from the
   checker's options; `new Badwords({ ...options, dictionary: checker.entries })`
   rebuilds an equivalent checker, and `addWords(checker.entries)` restores rules on another one.
+  `entries` is a copied list, so a checker built from it gets no built-in guards: pass
+  `allowPhrases: defaultAllowPhrases` too when the original was a default checker.
   `dict` stays a plain `string[]`.
 
 ## Instances and dictionaries

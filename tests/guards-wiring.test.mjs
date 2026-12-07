@@ -240,3 +240,11 @@ test('only a guarded word is ever asked: a guarded word keeps its exemption besi
     for (let round = 0; round < 3; round++) assert.equal(checker.flag('e. coli goblok'), true);
     assert.equal(new Badwords().flag('escherichia coli'), false);
 });
+
+test('entries copy the words, not the guards: a default checker rebuilt from them passes defaultAllowPhrases', () => {
+    const checker = new Badwords();
+    checker.addWords({ word: 'kontol', mode: 'substring' });
+    assert.equal(new Badwords({ dictionary: checker.entries }).flag('latihan tai chi'), true);
+    const rebuilt = new Badwords({ dictionary: checker.entries, allowPhrases: defaultAllowPhrases });
+    for (const input of ['latihan tai chi', 'tai', 'kontolan', 'E. coli dan coli']) assert.deepEqual(rebuilt.find(input), checker.find(input), input);
+});

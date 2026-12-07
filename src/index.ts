@@ -46,7 +46,7 @@ export class Badwords {
 
     /** A snapshot of the words, in insertion order; mutating it does not change the checker. */
     get dict(): string[] { return this.#lanes ? this.#lanes.dict : this.#engine.dict; }
-    /** A snapshot of every word with the rules it differs from the checker's options by; `new Badwords({ ...options, dictionary: checker.entries })` rebuilds it. */
+    /** A snapshot of every word with the rules it differs from the checker's options by; `new Badwords({ ...options, dictionary: checker.entries })` rebuilds it (a copied list gets no built-in guards, so pass `allowPhrases: defaultAllowPhrases` for a default checker). */
     get entries(): readonly DictionaryEntry[] { return this.#lanes ? this.#lanes.entries : Object.freeze(this.#engine.dict.map((word) => Object.freeze({ word }))); }
 
     /** An existing word keeps its rule unless the entry names one; naming a different rule replaces it. */

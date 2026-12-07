@@ -145,7 +145,9 @@ Fields are `mode`, `evasion`, `fuzzy` (both accept `false` to switch the checker
 policy off for that word) and `ignoreRepeatedLetters`; see
 [per-entry rules](../api.md#per-entry-rules) for merging, limits and the 16-rule cap.
 `checker.entries` is the snapshot that keeps rules (`dict` stays a string array), and
-passing it to a new `Badwords` or to `addWords` reproduces the checker. A word has one
+passing it to a new `Badwords` or to `addWords` reproduces the checker; add
+`allowPhrases: defaultAllowPhrases` when the original was a default checker, because a copied
+list gets no built-in guards. A word has one
 rule: the same word twice with different rules in one array throws (so
 start from `addWords` when extending the default list), while `addWords` with a
 different explicit rule replaces the earlier one.
