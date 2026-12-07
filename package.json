@@ -107,6 +107,16 @@
         "types": "./dist/cjs/fuzzy.d.ts",
         "default": "./dist/cjs/fuzzy.js"
       }
+    },
+    "./presets": {
+      "import": {
+        "types": "./dist/esm/presets.d.ts",
+        "default": "./dist/esm/presets.js"
+      },
+      "require": {
+        "types": "./dist/cjs/presets.d.ts",
+        "default": "./dist/cjs/presets.js"
+      }
     }
   },
   "files": [
@@ -144,7 +154,10 @@
     "dist/cjs/fuzzy/policy.d.ts",
     "dist/cjs/evaluate.js",
     "dist/cjs/evaluate.d.ts",
-    "dist/cjs/evaluate/evaluate.d.ts"
+    "dist/cjs/evaluate/evaluate.d.ts",
+    "dist/cjs/presets.js",
+    "dist/cjs/presets.d.ts",
+    "dist/cjs/presets/presets.d.ts"
   ],
   "sideEffects": false,
   "scripts": {

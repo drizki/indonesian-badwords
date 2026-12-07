@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { resolve as resolvePath } from 'node:path';
 import { build } from 'esbuild';
 import { loadCatalog } from './catalog-data.mjs';
 
@@ -16,7 +17,8 @@ const entries = {
     catalog: 'dictionary/catalog',
     evasion: 'evasion/policy',
     fuzzy: 'fuzzy/policy',
-    evaluate: 'evaluate/evaluate'
+    evaluate: 'evaluate/evaluate',
+    presets: 'presets/presets'
 };
 
 // Publish one compact runtime. tsc's individual modules remain available in the
@@ -63,6 +65,37 @@ for (const optional of ['censor', 'evasion', 'fuzzy', 'evaluate']) await build({
     target: 'es2022',
     minify: true,
     logLevel: 'silent'
+});
+
+// Presets reuse the root, evasion, fuzzy and metadata runtimes through require, so the bundle holds only the
+// policy data and `instanceof Badwords` holds across ESM and CommonJS. The guard list is shared with the root
+// export once the root has one; until then the bundle carries its own copy.
+const src = (path) => resolvePath(fileURLToPath(new URL('../src/', import.meta.url)), path);
+const shared = new Map([
+    [src('index.ts'), './index.js'],
+    [src('evasion/policy.ts'), './evasion.js'],
+    [src('fuzzy/policy.ts'), './fuzzy.js'],
+    [src('dictionary/metadata.ts'), './metadata.js']
+]);
+if ('defaultAllowPhrases' in require('../dist/cjs/index.js')) shared.set(src('dictionary/guards.ts'), './index.js');
+await build({
+    entryPoints: [fileURLToPath(new URL(`../src/${entries.presets}.ts`, import.meta.url))],
+    outfile: fileURLToPath(new URL('../dist/cjs/presets.js', import.meta.url)),
+    bundle: true,
+    format: 'cjs',
+    platform: 'neutral',
+    target: 'es2022',
+    minify: true,
+    logLevel: 'silent',
+    plugins: [{
+        name: 'presets-externals',
+        setup(api) {
+            api.onResolve({ filter: /^\./ }, ({ path, resolveDir }) => {
+                const target = shared.get(resolvePath(resolveDir, path));
+                return target ? { path: target, external: true } : undefined;
+            });
+        }
+    }]
 });
 
 // Each ESM facade aliases its CommonJS implementation. Runtime objects and
