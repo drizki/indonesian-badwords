@@ -80,7 +80,8 @@ function parseItem(input: unknown, base: Base): Item {
 function parseItems(input: unknown, base: Base): Item[] {
     if (typeof input === 'string' || (input && typeof input === 'object' && !Array.isArray(input))) return [parseItem(input, base)];
     if (!Array.isArray(input)) throw new TypeError('dictionary words must be a string, an entry object or an array of them');
-    return input.map((item) => parseItem(item, base));
+    // Array.from visits holes, so a sparse list fails validation rather than the destructuring that follows.
+    return Array.from(input, (item) => parseItem(item, base));
 }
 
 interface Lane { engine: Engine; rule: Rule; count: number }

@@ -520,3 +520,12 @@ test('a cluster bridged by another lane lists each contributing word once, as a 
     assert.deepEqual(clusters(lanes), clusters(single));
     assert.equal(lanes.analyze('asuasu', { replacement: (context) => context.words.join('+') }).censored, 'asu+uas');
 });
+
+test('a sparse dictionary with entry objects fails validation, not destructuring', () => {
+    // eslint-disable-next-line no-sparse-arrays
+    assert.throws(() => new Badwords({ dictionary: [, 'asu', { word: 'tai', mode: 'substring' }] }), { name: 'TypeError', message: 'dictionary entries must be strings or entry objects' });
+    const checker = new Badwords({ dictionary: ['asu'] });
+    // eslint-disable-next-line no-sparse-arrays
+    assert.throws(() => checker.addWords([{ word: 'tai', mode: 'substring' }, , 'babi']), { name: 'TypeError', message: 'dictionary entries must be strings or entry objects' });
+    assert.deepEqual(checker.dict, ['asu']);
+});
