@@ -1,5 +1,5 @@
 import { dictionary as defaultDictionary } from '../dictionary/presets.ts';
-import { Matcher, type Match } from './matcher.ts';
+import { Matcher, type CensorSpan, type Match } from './matcher.ts';
 import { occurrencesWithin, type MatchVia, type ProvenanceSettings } from './provenance.ts';
 import type { FuzzyCompiler } from '../fuzzy/types.ts';
 import type { EvasionCompiler, EvasionRuntime } from '../evasion/types.ts';
@@ -10,8 +10,11 @@ import { bangCandidates, prepareNativePatterns, potentialPattern, type NativePat
 import { UnicodeMatcher, UnicodeView } from '../text/unicode.ts';
 import type { DictionaryBudget } from './budget.ts';
 import { MatchWindow, maxMatchesMode, type MaxMatchesMode } from './pipeline.ts';
-import { location, mergeSpan, replaceSpans } from './spans.ts';
+import { location, mergeSpan, renderSpans, replaceSpans } from './spans.ts';
 import type { DetailedCensorContext, CheckOptions, FindOptions, AnalyzeOptions, FindResult, AnalysisReport, MatchMode, BadwordsOptions } from './types.ts';
+
+/** The part of the checker options an engine reads: its own words and the allow phrases. */
+export type EngineOptions = Pick<BadwordsOptions, 'allowPhrases'> & { dictionary?: readonly string[] };
 
 export function validateText(text: unknown): asserts text is string {
     if (typeof text !== 'string') throw new TypeError('string expected');
@@ -25,6 +28,10 @@ export function wordsArray(words: string | readonly string[]): readonly string[]
         if (typeof word !== 'string') throw new TypeError('dictionary entries must be strings');
     }
     return words;
+}
+/** The dictionary key a word is stored under. */
+export function canonicalWord(word: string, normalization: Normalization): string {
+    return trimDictionaryWord(normalizeKey(trimDictionaryWord(word), normalization));
 }
 interface NativeMatcher {
     pattern?: RegExp;
@@ -93,7 +100,7 @@ export class Engine {
     readonly #presetPatterns: NativePatterns | undefined;
 
     /** `options` is already validated; the rest are its resolved defaults and compilers. */
-    constructor(options: BadwordsOptions, mode: MatchMode, normalization: Normalization, ignoreRepeatedLetters: boolean, maxMatches: number,
+    constructor(options: EngineOptions, mode: MatchMode, normalization: Normalization, ignoreRepeatedLetters: boolean, maxMatches: number,
         onMaxMatches: MaxMatchesMode, evasion?: EvasionCompiler, fuzzy?: FuzzyCompiler, presetPatterns?: NativePatterns) {
         this.#onMaxMatches = onMaxMatches;
         this.#evasionCompiler = evasion;
@@ -124,6 +131,10 @@ export class Engine {
 
     /** A snapshot; mutating it does not change the checker. */
     get dict(): string[] { return [...this.#dictionary]; }
+    /** The compiled allow phrases; the default lane owns them for every lane. */
+    get allowed(): AllowedPhrases | undefined { return this.#allowed; }
+    /** Invalidates in-flight censor callbacks after the owning facade restructured its lanes. */
+    bump(): void { this.#version++; }
 
     addWords(words: string | readonly string[]): void {
         if (this.#evasionCompiler || this.#fuzzyCompiler) { this.#changeDictionary(words, true); return; }
@@ -131,7 +142,7 @@ export class Engine {
             // Canonical keys may themselves contain whitespace introduced by
             // compatibility normalization. A snapshot must round-trip unchanged.
             if (this.#dictionary.has(word)) continue;
-            const canonical = trimDictionaryWord(normalizeKey(trimDictionaryWord(word), this.#normalization));
+            const canonical = canonicalWord(word, this.#normalization);
             if (canonical && !this.#dictionary.has(canonical)) {
                 this.#dictionary.add(canonical);
                 this.#maxWordLength = Math.max(this.#maxWordLength, canonical.length);
@@ -146,7 +157,7 @@ export class Engine {
         if (this.#evasionCompiler || this.#fuzzyCompiler) { this.#changeDictionary(words, false); return; }
         for (const word of wordsArray(words)) {
             if (this.#dictionary.delete(word)
-                || this.#dictionary.delete(trimDictionaryWord(normalizeKey(trimDictionaryWord(word), this.#normalization)))) {
+                || this.#dictionary.delete(canonicalWord(word, this.#normalization))) {
                 this.#matcher = undefined;
                 this.#native = undefined;
                 this.#version++;
@@ -206,7 +217,7 @@ export class Engine {
         const changes = new Set<string>();
         for (const word of batch) {
             if (dictionary.has(word)) { if (!add) changes.add(word); continue; }
-            const canonical = trimDictionaryWord(normalizeKey(trimDictionaryWord(word), this.#normalization));
+            const canonical = canonicalWord(word, this.#normalization);
             if (add ? canonical && !dictionary.has(canonical) : dictionary.has(canonical)) changes.add(canonical);
         }
         if (!changes.size) return;
@@ -361,15 +372,21 @@ export class Engine {
         return this.#matcher;
     }
 
-    #acceptance(text: string, options?: CheckOptions): MatchAcceptance | undefined {
+    /** Applies pending updates and enforces the input budget, once per call. */
+    prepare(text: string): void {
         if (this.#stale) this.#refresh();
         if (this.#evasion) { validateText(text); this.#evasion.checkInput(text); }
+    }
+
+    #acceptance(text: string, options?: CheckOptions): MatchAcceptance | undefined {
+        this.prepare(text);
         if (options === undefined && !this.#allowed) return;
         validateText(text);
         return matchAcceptance(text, options, this.#allowed);
     }
 
-    #scan(text: string, visit: (match: Match) => boolean | void, spansOnly = false, skipNative = false,
+    /** Visits every occurrence; `window` receives the scanner's ordering hints. */
+    scan(text: string, visit: (match: Match) => boolean | void, spansOnly = false, skipNative = false,
         accept?: MatchAcceptance, unique = false, knownEvasion?: boolean, detail = false, window?: MatchWindow): void {
         validateText(text);
         if (!text.length || !this.#dictionary.size) return;
@@ -473,10 +490,13 @@ export class Engine {
     /** True if any dictionary word matches. Empty input is clean. */
     flag(text: string, options?: CheckOptions): boolean {
         validateText(text);
-        const accept = this.#acceptance(text, options);
+        return this.test(text, this.#acceptance(text, options));
+    }
+    /** flag() with the call's acceptance already prepared. */
+    test(text: string, accept?: MatchAcceptance): boolean {
         if (accept || this.#evasion) {
             let found = false;
-            this.#scan(text, () => { found = true; return false; }, false, false, accept);
+            this.scan(text, () => { found = true; return false; }, false, false, accept);
             return found;
         }
         if (!text.length || !this.#dictionary.size) return false;
@@ -503,11 +523,12 @@ export class Engine {
             return false;
         }
         let found = false;
-        this.#scan(text, () => { found = true; return false; }, false, true);
+        this.scan(text, () => { found = true; return false; }, false, true);
         return found;
     }
-    #locations(text: string, accept?: MatchAcceptance, window = this.#window()): FindResult {
-        this.#scan(text, (match) => window.add(match), false, false, accept, false, undefined, true, window);
+    locate(text: string, accept?: MatchAcceptance, mode?: MaxMatchesMode): FindResult {
+        const window = this.#window(mode);
+        this.scan(text, (match) => window.add(match), false, false, accept, false, undefined, true, window);
         const seen = new Map<string, MatchVia>();
         const result = window.finish().map((match) => location(text, match, this.#provenance, seen));
         return (window.truncated ? Object.defineProperty(result, 'truncated', { value: true }) : result) as FindResult;
@@ -517,21 +538,24 @@ export class Engine {
      * onMaxMatches: 'truncate' returns the first maxMatches in source order and sets `truncated`.
      */
     find(text: string, options?: FindOptions): FindResult {
-        return this.#locations(text, this.#acceptance(text, options), this.#window(maxMatchesMode(options?.onMaxMatches)));
+        const accept = this.#acceptance(text, options);
+        return this.locate(text, accept, maxMatchesMode(options?.onMaxMatches));
     }
     /** Unique found dictionary words in dictionary insertion order. */
-    badwords(text: string, options?: CheckOptions): string[] {
-        const accept = this.#acceptance(text, options);
+    badwords(text: string, options?: CheckOptions): string[] { return this.names(text, this.#acceptance(text, options)); }
+    /** badwords() with the call's acceptance already prepared. */
+    names(text: string, accept?: MatchAcceptance): string[] {
         const found = new Set<string>();
-        this.#scan(text, ({ word }) => { found.add(word); return found.size < this.#dictionary.size; }, false, false, accept, true);
+        this.scan(text, ({ word }) => { found.add(word); return found.size < this.#dictionary.size; }, false, false, accept, true);
         return [...this.#dictionary].filter((word) => found.has(word));
     }
-    #censorCallback(text: string, replacement: (context: DetailedCensorContext) => string, accept?: MatchAcceptance, mode?: MaxMatchesMode): string {
+    /** Merged censor clusters with their contributing entries; empty when nothing matches. */
+    clusters(text: string, accept?: MatchAcceptance): CensorSpan[] {
         validateText(text);
         const advanced = this.#evasion?.potential(text);
-        if (!text.length || !this.#dictionary.size || (!advanced && this.#longWord(text))) return text;
+        if (!text.length || !this.#dictionary.size || (!advanced && this.#longWord(text))) return [];
         const native = advanced ? undefined : this.#nativeFor(text);
-        if (native === CLEAN) return text;
+        if (native === CLEAN) return [];
         const spans = advanced ? this.#evasion!.censor(this.#normalizeInput(text), this.#mode === 'word', accept)
             : native ? [] : this.#compileMatcher().scanCensor(this.#normalizeInput(text, true), this.#mode === 'word', accept);
         if (native) {
@@ -540,27 +564,42 @@ export class Engine {
             };
             // Unicode views only accept independent simple whole-word matches.
             if (native instanceof UnicodeView) native.scan(collect, accept);
-            else this.#scan(text, collect, false, false, accept);
+            else this.scan(text, collect, false, false, accept);
         }
-        const pieces: string[] = [];
-        let index = 0;
+        return spans;
+    }
+
+    #censorCallback(text: string, replacement: (context: DetailedCensorContext) => string, accept?: MatchAcceptance, mode?: MaxMatchesMode): string {
+        const spans = this.clusters(text, accept);
+        if (!spans.length) return text;
         const version = this.#version;
         const within = occurrencesWithin(() => {
             if (version !== this.#version) throw new TypeError('dictionary changed during censor()');
-            return this.#locations(text, accept, this.#window(mode));
+            return this.locate(text, accept, mode);
         });
-        for (const span of spans) {
-            const words = Object.freeze(span.entries.sort((a, b) => a.order - b.order).map((entry) => entry.word));
-            const context = { text, index: span.start, end: span.end, match: text.slice(span.start, span.end), words };
-            // A closure, not a this-bound method, so destructured callbacks work.
-            Object.defineProperty(context, 'occurrences', { value: () => within(context) });
-            const value = replacement(Object.freeze(context) as DetailedCensorContext);
-            if (typeof value !== 'string') throw new TypeError('censor callback must return a string');
-            pieces.push(text.slice(index, span.start), value);
-            index = span.end;
+        return renderSpans(text, spans, replacement, within);
+    }
+
+    /** Merged source spans of every occurrence, in source order. */
+    spans(text: string, accept?: MatchAcceptance): Array<{ start: number; end: number }> {
+        validateText(text);
+        if (!text.length || !this.#dictionary.size) return [];
+        const advanced = this.#evasion?.potential(text);
+        if (!advanced && this.#longWord(text)) return [];
+        const native = accept || advanced ? undefined : this.#nativeFor(text, true);
+        if (native === CLEAN) return [];
+        if (native && !(native instanceof UnicodeView)) {
+            return Array.from(text.matchAll(native.censorPattern ?? this.#pattern(native)), (m) => ({ start: m.index, end: m.index + m[0].length }));
         }
-        pieces.push(text.slice(index));
-        return pieces.join('');
+        return this.#spanList(text, accept, advanced, native);
+    }
+
+    #spanList(text: string, accept: MatchAcceptance | undefined, advanced: boolean | undefined,
+        native: UnicodeView | undefined): Array<{ start: number; end: number }> {
+        const spans: Array<{ start: number; end: number }> = [];
+        if (native) native.scan((match) => { mergeSpan(spans, match); });
+        else this.scan(text, (match) => { mergeSpan(spans, match); }, true, !accept, accept, false, advanced);
+        return spans;
     }
 
     /** Replace merged spans in source order; adjacent occurrences stay separate. */
@@ -574,20 +613,13 @@ export class Engine {
         if (!advanced && this.#longWord(text)) return text;
         const native = accept || advanced ? undefined : this.#nativeFor(text, true);
         if (native === CLEAN) return text;
-        if (native instanceof UnicodeView) {
-            const spans: Array<{ start: number; end: number }> = [];
-            native.scan((match) => { mergeSpan(spans, match); });
-            return replaceSpans(text, spans, replacement);
-        }
-        if (native) {
+        if (native && !(native instanceof UnicodeView)) {
             // Native replacement strings interpret $&, $1, $` and $'. Escape
             // dollars once so the public replacement remains entirely literal.
             return text.replace(native.censorPattern ?? this.#pattern(native),
                 replacement.includes('$') ? replacement.split('$').join('$$') : replacement);
         }
-        const spans: Array<{ start: number; end: number }> = [];
-        this.#scan(text, (match) => { mergeSpan(spans, match); }, true, !accept, accept, false, advanced);
-        return replaceSpans(text, spans, replacement);
+        return replaceSpans(text, this.#spanList(text, accept, advanced, native), replacement);
     }
     /**
      * Scan once for source spans, unique words, counts and censored output. `censored` always covers every match.
@@ -604,7 +636,7 @@ export class Engine {
         const found = new Set<string>();
         const merge = typeof replacement !== 'function';
         // Without a callback, `censored` needs every span, so the scan continues past a full window (which then ignores the rest).
-        this.#scan(text, merge
+        this.scan(text, merge
             ? (match) => { window.add(match); found.add(match.word); mergeSpan(spans, match); }
             : (match) => window.add(match), false, false, accept, false, undefined, true, window);
         const matches = window.finish();

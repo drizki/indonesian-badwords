@@ -2,7 +2,8 @@ import type { FuzzyCompiler } from './fuzzy/types.ts';
 import type { EvasionCompiler } from './evasion/types.ts';
 import type { NativePatterns } from './core/pattern.ts';
 import { collapseWhitespace, maxMatchesMode } from './core/pipeline.ts';
-import { Engine } from './core/engine.ts';
+import type { Engine, EngineOptions } from './core/engine.ts';
+import { Lanes, compiler, spawn, parseItems, type Base } from './core/lanes.ts';
 
 declare const __BADWORDS_PRESET_PATTERNS__: NativePatterns | undefined;
 const presetPatterns = typeof __BADWORDS_PRESET_PATTERNS__ === 'undefined' ? undefined : __BADWORDS_PRESET_PATTERNS__;
@@ -15,20 +16,14 @@ export type { EvasionPolicy } from './evasion/types.ts';
 export type { EvasionTransforms, MatchVia } from './core/provenance.ts';
 export type { MaxMatchesMode } from './core/pipeline.ts';
 
-export type { BadwordLocation, MatchedLocation, CensorContext, DetailedCensorContext, CensorCallback, CensorReplacement, IgnoreRange, CheckOptions, FilterOptions, FindOptions, AnalyzeOptions, FindResult, AnalysisResult, AnalysisReport, MatchMode, BadwordsOptions } from './core/types.ts';
-import type { DetailedCensorContext, CheckOptions, FilterOptions, FindOptions, AnalyzeOptions, FindResult, AnalysisReport, BadwordsOptions } from './core/types.ts';
-
-function compiler<T>(policy: unknown, symbol: string, name: string, builder: string): T {
-    if (!policy || typeof policy !== 'object' || !Object.isFrozen(policy)) throw new TypeError(`${name} must be created by ${builder}()`);
-    const found = Reflect.get(policy, Symbol.for(symbol)) as { version: number; compile: unknown; checkDictionary: unknown; budget: unknown } | undefined;
-    if (!found || found.version !== 2 || typeof found.compile !== 'function' || typeof found.checkDictionary !== 'function' || typeof found.budget !== 'function')
-        throw new TypeError(`${name} must be created by ${builder}()`);
-    return found as T;
-}
+export type { DictionaryEntry, DictionaryInput, BadwordLocation, MatchedLocation, CensorContext, DetailedCensorContext, CensorCallback, CensorReplacement, IgnoreRange, CheckOptions, FilterOptions, FindOptions, AnalyzeOptions, FindResult, AnalysisResult, AnalysisReport, MatchMode, BadwordsOptions } from './core/types.ts';
+import type { DictionaryEntry, DictionaryInput, DetailedCensorContext, CheckOptions, FilterOptions, FindOptions, AnalyzeOptions, FindResult, AnalysisReport, BadwordsOptions } from './core/types.ts';
 
 /** An isolated dictionary matcher. It does not infer intent or context. */
 export class Badwords {
     readonly #engine: Engine;
+    readonly #base: Base;
+    #lanes: Lanes | undefined;
 
     constructor(options: BadwordsOptions = {}) {
         if (!options || typeof options !== 'object' || Array.isArray(options)) {
@@ -53,40 +48,61 @@ export class Badwords {
             evasion = compiler<EvasionCompiler>(options.evasion, 'indonesian-badwords.evasion.v2', 'evasion', 'boundedEvasion');
         }
         if (options.fuzzy !== undefined) fuzzy = compiler<FuzzyCompiler>(options.fuzzy, 'indonesian-badwords.fuzzy.v2', 'fuzzy', 'boundedFuzzy');
-        this.#engine = new Engine(options, mode, normalization, ignoreRepeatedLetters, maxMatches, onMaxMatches, evasion, fuzzy, presetPatterns);
+        const base: Base = { mode, normalization, repeats: ignoreRepeatedLetters, maxMatches, onMaxMatches, evasion, fuzzy,
+            evasionPolicy: options.evasion, fuzzyPolicy: options.fuzzy, presets: presetPatterns };
+        this.#base = base;
+        if (options.dictionary?.some((word) => typeof word !== 'string')) {
+            // Entry rules: one engine per distinct rule. Without any override this stays one engine and today's code path.
+            const built = Lanes.build(base, options, parseItems(options.dictionary, base));
+            this.#engine = built.engine;
+            if (built.lanes.size > 1) this.#lanes = built.lanes;
+        } else this.#engine = spawn(base, base, options as EngineOptions);
     }
 
-    /** A snapshot; mutating it does not change the checker. */
-    get dict(): string[] { return this.#engine.dict; }
+    /** A snapshot of the words, in insertion order; mutating it does not change the checker. */
+    get dict(): string[] { return this.#lanes ? this.#lanes.dict : this.#engine.dict; }
+    /** A snapshot of every word with the rules it differs from the checker's options by; `new Badwords({ ...options, dictionary: checker.entries })` rebuilds it. */
+    get entries(): readonly DictionaryEntry[] { return this.#lanes ? this.#lanes.entries : Object.freeze(this.#engine.dict.map((word) => Object.freeze({ word }))); }
 
-    addWords(words: string | readonly string[]): void { this.#engine.addWords(words); }
-    removeWords(words: string | readonly string[]): void { this.#engine.removeWords(words); }
+    /** An existing word keeps its rule unless the entry names one; naming a different rule replaces it. */
+    addWords(words: DictionaryInput | readonly DictionaryInput[]): void {
+        if (!this.#lanes && (typeof words === 'string' || (Array.isArray(words) && words.every((word) => typeof word === 'string')))) this.#engine.addWords(words);
+        else this.#change((lanes) => lanes.add(words));
+    }
+    removeWords(words: string | readonly string[]): void {
+        if (this.#lanes) this.#change((lanes) => lanes.remove(words));
+        else this.#engine.removeWords(words);
+    }
+    #change(apply: (lanes: Lanes) => void): void {
+        const lanes = this.#lanes ?? Lanes.seed(this.#base, this.#engine);
+        try { apply(lanes); } finally { this.#lanes = lanes.size > 1 ? lanes : undefined; }
+    }
 
     /** True if any dictionary word matches. Empty input is clean. */
-    flag(text: string, options?: CheckOptions): boolean { return this.#engine.flag(text, options); }
+    flag(text: string, options?: CheckOptions): boolean { return (this.#lanes ?? this.#engine).flag(text, options); }
     /**
      * All occurrences in source order; dictionary order breaks ties. Past maxMatches it throws a RangeError, or with
      * onMaxMatches: 'truncate' returns the first maxMatches in source order and sets `truncated`.
      */
-    find(text: string, options?: FindOptions): FindResult { return this.#engine.find(text, options); }
+    find(text: string, options?: FindOptions): FindResult { return (this.#lanes ?? this.#engine).find(text, options); }
     /** Unique found dictionary words in dictionary insertion order. */
-    badwords(text: string, options?: CheckOptions): string[] { return this.#engine.badwords(text, options); }
+    badwords(text: string, options?: CheckOptions): string[] { return (this.#lanes ?? this.#engine).badwords(text, options); }
     /** Replace merged spans in source order; adjacent occurrences stay separate. */
     censor(text: string, replacement: string | ((context: DetailedCensorContext) => string) = '***', options?: CheckOptions): string {
-        return this.#engine.censor(text, replacement, options);
+        return (this.#lanes ?? this.#engine).censor(text, replacement, options);
     }
     /** Remove matches and collapse whitespace runs to one space (or, with preserveLineBreaks, to their line breaks); the result is trimmed. */
     filter(text: string, options?: FilterOptions): string {
         const keep = options?.preserveLineBreaks;
         if (keep !== undefined && typeof keep !== 'boolean') throw new TypeError('preserveLineBreaks must be a boolean');
-        return collapseWhitespace(this.#engine.censor(text, '', options), keep === true);
+        return collapseWhitespace(this.censor(text, '', options), keep === true);
     }
     /**
      * Scan once for source spans, unique words, counts and censored output. `censored` always covers every match.
      * Past maxMatches it throws a RangeError, or with onMaxMatches: 'truncate' every field except `censored` and
      * `words` describes the first maxMatches occurrences in source order, and `truncated: true` is added.
      */
-    analyze(text: string, options?: AnalyzeOptions): AnalysisReport { return this.#engine.analyze(text, options); }
+    analyze(text: string, options?: AnalyzeOptions): AnalysisReport { return (this.#lanes ?? this.#engine).analyze(text, options); }
 }
 
 const instance = new Badwords();

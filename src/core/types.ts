@@ -99,12 +99,25 @@ export interface AnalysisReport extends AnalysisResult {
 }
 
 export type MatchMode = 'substring' | 'word';
+/**
+ * A dictionary word with its own matching rules. A field left out inherits the checker's option; `evasion: false` and
+ * `fuzzy: false` switch the checker's policy off for this word. At most 16 distinct rules may be in use at once.
+ */
+export interface DictionaryEntry {
+    readonly word: string;
+    readonly mode?: MatchMode;
+    readonly evasion?: EvasionPolicy | false;
+    readonly fuzzy?: FuzzyPolicy | false;
+    readonly ignoreRepeatedLetters?: boolean;
+}
+/** A plain word, or a word with its own rules. */
+export type DictionaryInput = string | DictionaryEntry;
 export interface BadwordsOptions {
     /** Explicit bounded transformations from the optional /evasion module. */
     evasion?: EvasionPolicy;
     /** Explicit bounded edits from the optional /fuzzy module. */
     fuzzy?: FuzzyPolicy;
-    dictionary?: readonly string[];
+    dictionary?: readonly DictionaryInput[];
     /** Literal whole-word phrases exempt only occurrences fully contained inside them. */
     allowPhrases?: readonly string[];
     /** Defaults to whole-word matching. */
