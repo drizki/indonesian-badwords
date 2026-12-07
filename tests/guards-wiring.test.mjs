@@ -192,3 +192,51 @@ test('guards apply to evasion and fuzzy matches and to entry lanes', () => {
     assert.equal(mixed.flag('tai chi azzzb'), true);
     assert.equal(mixed.censor('tai chi tai azzzb', '#'), 'tai chi # a#b');
 });
+
+// The native paths keep the exemptions inside the compiled pattern (or skip the acceptance for words no phrase holds). A call with an
+// ignored sacrificial suffix has a real acceptance function, so it takes the per-occurrence route; both must agree on the text itself.
+const shapes = {
+    default: {},
+    none: { normalization: 'none' },
+    nested: { dictionary: ['tai', 'coli', 'goblok', 'bodoh', 'amat', 'x tai', 'tai chi lu'], allowPhrases: ['tai chi', 'e. coli', 'x tai', 'bodoh amat', 'amat bodoh amat', 'a tai b'] },
+    repeated: { dictionary: ['tai', 'chi', 'goblok'], allowPhrases: ['tai chi tai', 'chi'] },
+    unicodePhrase: { dictionary: ['tai', 'goblok'], allowPhrases: ['café tai', 'tai chi'] },
+    noneCase: { normalization: 'none', dictionary: ['tai', 'Tai', 'goblok'], allowPhrases: ['Tai chi', 'tai chi'] },
+};
+const words = ['tai', 'Tai', 'TAI', 'chi', 'coli', 'e.', 'x', 'a', 'b', 'amat', 'bodoh', 'tai chi', 'goblok', 'lu', 'café', 'cull ewe', 'kontol'];
+for (const [name, options] of Object.entries(shapes)) {
+    test(`native guard paths equal the per-occurrence acceptance: ${name}`, () => {
+        const checker = new Badwords(options);
+        const rng = random(0xc0ffee + name.length + 104729 * Number(process.env.BADWORDS_GUARD_SEED ?? 0));
+        let guarded = 0;
+        for (let round = 0; round < 400; round++) {
+            let text = '';
+            for (let count = 1 + Math.floor(rng() * 6); count--;) text += pick(rng, ['', ' ', ' ', '  ', ', ', '.', '-', '\n', '😀']) + pick(rng, words);
+            const probe = `${text}\n#`;
+            const check = { ignoreRanges: [{ index: text.length + 1, end: text.length + 2 }] };
+            const label = JSON.stringify(text);
+            const cut = value => value.slice(0, -2);
+            assert.equal(checker.flag(text), checker.flag(probe, check), label);
+            assert.deepEqual(checker.find(text), checker.find(probe, check), label);
+            assert.deepEqual(checker.badwords(text), checker.badwords(probe, check), label);
+            assert.equal(checker.censor(text, '*'), cut(checker.censor(probe, '*', check)), label);
+            assert.equal(checker.censor(text, '$&'), cut(checker.censor(probe, '$&', check)), label);
+            assert.deepEqual(checker.analyze(text).locations, checker.analyze(probe, check).locations, label);
+            if (checker.flag(text) !== new Badwords({ ...options, allowPhrases: [] }).flag(text)) guarded++;
+        }
+        assert.ok(guarded > 3, `the generator must exercise the phrases (${guarded})`);
+    });
+}
+
+test('only a guarded word is ever asked: a guarded word keeps its exemption beside unguarded matches', () => {
+    const checker = new Badwords();
+    assert.equal(checker.censor('goblok tai chi kontol'), '*** tai chi ***');
+    assert.equal(checker.censor('goblok tai kontol tai chi'), '*** *** *** tai chi');
+    assert.deepEqual(checker.find('Kontol TAI CHI').map(({ word }) => word), ['kontol']);
+    assert.deepEqual(checker.find('tai chi, tai').map(({ word, index }) => [word, index]), [['tai', 9]]);
+    assert.equal(checker.flag('goblok'), true);
+    assert.equal(new Badwords().flag('tai chi'), false);
+    // Warm checker: the compiled pattern route, then the token route on a fresh one.
+    for (let round = 0; round < 3; round++) assert.equal(checker.flag('e. coli goblok'), true);
+    assert.equal(new Badwords().flag('escherichia coli'), false);
+});

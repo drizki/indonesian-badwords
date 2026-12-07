@@ -48,9 +48,13 @@ interface NativeMatcher {
     bangPotential?: RegExp;
     tokenWork?: number;
     unicode?: UnicodeMatcher;
+    guard?: AllowedPhrases;
+    inline?: { empty: boolean; patterns?: NativePatterns; simple?: RegExp; censor?: RegExp } | null;
 }
 
 const ASCII_TEXT = /^[\x00-\x7f]*$/;
+const ALNUM = /[A-Za-z0-9]/;
+const escapeRegExp = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Pure numbers do not fold. Digits attached to letters, or joining symbols,
 // require the normalization engine and its original-source span mapping.
 const ASCII_WORD = /^[A-Za-z0-9]+$/;
@@ -363,6 +367,50 @@ export class Engine {
         return native;
     }
 
+    /**
+     * With only the built-in phrases to honor, the exemptions can ride inside the native pattern itself: a lookbehind
+     * at the end of a guarded word refuses it exactly where a phrase occurrence contains it, so no match needs a call and only
+     * guarded words cost anything. Undefined when the phrases or entries cannot be written that way; the pattern then needs the acceptance.
+     */
+    #inline(native: NativeMatcher, accept: MatchAcceptance | undefined, censor: boolean): RegExp | undefined {
+        const guard = accept?.guard;
+        if (!guard) return;
+        if (native.guard !== guard) {
+            native.guard = guard;
+            native.inline = this.#exemptions(native, guard);
+        }
+        const inline = native.inline;
+        if (!inline) return;
+        if (inline.empty) return censor ? native.censorPattern : this.#pattern(native);
+        if (censor && !inline.patterns!.censor) return;
+        const flags = this.#normalization === 'standard' ? 'gi' : 'g';
+        const pattern = censor ? inline.censor ??= new RegExp(`\\b(?:${inline.patterns!.censor})\\b`, flags)
+            : inline.simple ??= new RegExp(`\\b(?:${inline.patterns!.simple})\\b`, flags);
+        pattern.lastIndex = 0;
+        return pattern;
+    }
+
+    #exemptions(native: NativeMatcher, guard: AllowedPhrases): NativeMatcher['inline'] {
+        if (guard.normalization !== this.#normalization || !guard.phrases.every((phrase) => ASCII_TEXT.test(phrase))) return null;
+        const words = native.words.filter((word) => guard.mentions(word));
+        if (!words.length) return { empty: true };
+        if (!words.every((word) => /^[a-z]+$/i.test(word))) return null;
+        // Each guarded word carries its own lookbehind at its end in the pattern, so every other entry matches as with no guards.
+        const ends = new Map<string, string>();
+        for (const word of words) {
+            const options: string[] = [];
+            for (const phrase of guard.phrases) {
+                for (let at = phrase.indexOf(word); at >= 0; at = phrase.indexOf(word, at + 1)) {
+                    const end = at + word.length;
+                    if (ALNUM.test(phrase[at - 1] ?? ' ') || ALNUM.test(phrase[end] ?? ' ')) continue;
+                    options.push(`(?<![A-Za-z0-9])${escapeRegExp(phrase.slice(0, end))}(?=${escapeRegExp(phrase.slice(end))}(?![A-Za-z0-9]))`);
+                }
+            }
+            if (options.length) ends.set(word, `(?<!${options.join('|')})`);
+        }
+        return ends.size ? { empty: false, patterns: prepareNativePatterns(native.words, ends) } : { empty: true };
+    }
+
     #pattern(native: NativeMatcher): RegExp {
         return native.pattern ??= new RegExp(`\\b(?:${native.patterns.simple})\\b`,
             this.#normalization === 'standard' ? 'gi' : 'g');
@@ -399,22 +447,24 @@ export class Engine {
         if (!text.length || !this.#dictionary.size) return;
         if (knownEvasion === undefined ? this.#evasion?.potential(text) : knownEvasion) {
             this.#evasion!.scan(this.#normalizeInput(text), this.#mode === 'word', visit,
-                unique ? 'unique' : spansOnly ? 'spans' : 'all', accept, detail);
+                unique ? 'unique' : spansOnly ? 'spans' : 'all', accept?.make(text), detail);
             return;
         }
         if (this.#longWord(text)) return;
         const native = skipNative ? undefined : this.#nativeFor(text);
         if (native === CLEAN) return;
-        if (native instanceof UnicodeView) { native.scan(visit, accept); return; }
+        if (native instanceof UnicodeView) { native.scan(visit, accept?.make(text)); return; }
         if (native) {
-            const pattern = this.#pattern(native);
+            const base = this.#pattern(native);
+            const pattern = this.#inline(native, accept, false) ?? base;
+            const check = pattern === base ? accept?.make(text) : undefined;
             window?.ordered();
             let occurrence: RegExpExecArray | null;
             while ((occurrence = pattern.exec(text)) !== null) {
                 native.orders ??= new Map(native.words.map((word, order) => [word, order]));
                 const start = occurrence.index;
                 const end = start + occurrence[0].length;
-                if (accept && !accept(start, end)) continue;
+                if (check && !check(start, end)) continue;
                 const word = this.#normalization === 'standard' ? occurrence[0].toLowerCase() : occurrence[0];
                 if (visit({ word, start, end, from: start, to: end, order: native.orders.get(word)! }) === false) break;
             }
@@ -423,7 +473,7 @@ export class Engine {
         const matcher = this.#compileMatcher();
         const value = this.#normalizeInput(text, true);
         window?.frontier(value.starts, this.#maxKeyLength);
-        matcher.scan(value, this.#mode === 'word', visit, spansOnly, undefined, accept);
+        matcher.scan(value, this.#mode === 'word', visit, spansOnly, undefined, accept?.make(text));
     }
 
     /** `plain`: the result feeds only the exact matcher, so bangs no word can use may stay literal. */
@@ -514,14 +564,17 @@ export class Engine {
         if (native === CLEAN) return false;
         if (native instanceof UnicodeView) {
             let found = false;
-            native.scan(() => { found = true; return false; }, accept);
+            native.scan(() => { found = true; return false; }, accept?.make(text));
             return found;
         }
         if (native) {
-            if (accept) {
-                const pattern = native.censorPattern ?? this.#pattern(native);
+            if (accept && warm) {
+                const base = native.censorPattern ?? this.#pattern(native);
+                const pattern = this.#inline(native, accept, !!native.censorPattern) ?? base;
                 pattern.lastIndex = 0;
-                for (let hit = pattern.exec(text); hit; hit = pattern.exec(text)) if (accept(hit.index, hit.index + hit[0].length)) { pattern.lastIndex = 0; return true; }
+                if (pattern !== base) return pattern.test(text);
+                const check = accept.make(text);
+                for (let hit = pattern.exec(text); hit; hit = pattern.exec(text)) if (check(hit.index, hit.index + hit[0].length)) { pattern.lastIndex = 0; return true; }
                 return false;
             }
             if (warm) {
@@ -530,13 +583,15 @@ export class Engine {
             native.tokenWork = (native.tokenWork ?? 0) + text.length;
             WORD_TOKENS.lastIndex = 0;
             let token: RegExpExecArray | null;
+            let check: ReturnType<MatchAcceptance['make']> | undefined;
             while ((token = WORD_TOKENS.exec(value)) !== null) {
-                if (this.#dictionary.has(token[0])) return true;
+                // A word no phrase can hold is never exempt, so only the others reach the acceptance.
+                if (this.#dictionary.has(token[0]) && (!accept || (accept.guard && !accept.guard.mentions(token[0])) || (check ??= accept.make(text))(token.index, token.index + token[0].length, token[0]))) return true;
             }
             return false;
         }
         let found = false;
-        this.scan(text, () => { found = true; return false; }, false, !accept, accept);
+        this.scan(text, () => { found = true; return false; }, false, true, accept);
         return found;
     }
     locate(text: string, accept?: MatchAcceptance, mode?: MaxMatchesMode): FindResult {
@@ -569,14 +624,14 @@ export class Engine {
         if (!text.length || !this.#dictionary.size || (!advanced && this.#longWord(text))) return [];
         const native = advanced ? undefined : this.#nativeFor(text);
         if (native === CLEAN) return [];
-        const spans = advanced ? this.#evasion!.censor(this.#normalizeInput(text), this.#mode === 'word', accept)
-            : native ? [] : this.#compileMatcher().scanCensor(this.#normalizeInput(text, true), this.#mode === 'word', accept);
+        const spans = advanced ? this.#evasion!.censor(this.#normalizeInput(text), this.#mode === 'word', accept?.make(text))
+            : native ? [] : this.#compileMatcher().scanCensor(this.#normalizeInput(text, true), this.#mode === 'word', accept?.make(text));
         if (native) {
             const collect = ({ word, start, end, order }: Match) => {
                 spans.push({ start, end, entries: [{ word, key: word, order }] });
             };
             // Unicode views only accept independent simple whole-word matches.
-            if (native instanceof UnicodeView) native.scan(collect, accept);
+            if (native instanceof UnicodeView) native.scan(collect, accept?.make(text));
             else this.scan(text, collect, false, false, accept);
         }
         return spans;
@@ -611,10 +666,12 @@ export class Engine {
     #cover(text: string, accept: MatchAcceptance | undefined, { advanced, native }: { advanced?: boolean; native?: NativeMatcher | UnicodeView }): Array<{ start: number; end: number }> {
         const spans: Array<{ start: number; end: number }> = [];
         if (native && !(native instanceof UnicodeView)) {
-            const pattern = native.censorPattern ?? this.#pattern(native);
+            const base = native.censorPattern ?? this.#pattern(native);
+            const pattern = this.#inline(native, accept, !!native.censorPattern) ?? base;
+            const check = pattern === base ? accept?.make(text) : undefined;
             pattern.lastIndex = 0;
-            for (let found = pattern.exec(text); found; found = pattern.exec(text)) if (!accept || accept(found.index, found.index + found[0].length)) spans.push({ start: found.index, end: found.index + found[0].length });
-        } else if (native) native.scan((match) => { mergeSpan(spans, match); }, accept);
+            for (let found = pattern.exec(text); found; found = pattern.exec(text)) if (!check || check(found.index, found.index + found[0].length)) spans.push({ start: found.index, end: found.index + found[0].length });
+        } else if (native) native.scan((match) => { mergeSpan(spans, match); }, accept?.make(text));
         else this.scan(text, (match) => { mergeSpan(spans, match); }, true, !accept, accept, false, advanced);
         return spans;
     }
@@ -631,12 +688,16 @@ export class Engine {
         if (!plan) return text;
         const { native } = plan;
         if (native && !(native instanceof UnicodeView)) {
-            const pattern = native.censorPattern ?? this.#pattern(native);
+            const base = native.censorPattern ?? this.#pattern(native);
+            const pattern = this.#inline(native, accept, !!native.censorPattern) ?? base;
             // An accepted occurrence keeps its text; the callback form never interprets $ in the replacement.
-            if (accept) return text.replace(pattern, (...found: unknown[]) => {
-                const at = found[found.length - 2] as number, hit = found[0] as string;
-                return accept(at, at + hit.length) ? replacement : hit;
-            });
+            if (accept && pattern === base) {
+                const check = accept.make(text);
+                return text.replace(pattern, (...found: unknown[]) => {
+                    const at = found[found.length - 2] as number, hit = found[0] as string;
+                    return check(at, at + hit.length) ? replacement : hit;
+                });
+            }
             // Native replacement strings interpret $&, $1, $` and $'. Escape
             // dollars once so the public replacement remains entirely literal.
             return text.replace(pattern, replacement.includes('$') ? replacement.split('$').join('$$') : replacement);
