@@ -28,6 +28,11 @@ updates:
     directory: /examples
     schedule:
       interval: weekly
+    ignore:
+      # svelte-check 4.x declares a peer of typescript ^5 || ^6, so TypeScript 7 breaks `npm ci` in the examples.
+      # Remove this once svelte-check accepts TypeScript 7.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: chore(deps)
     groups:
