@@ -122,6 +122,7 @@
     "dist/cjs/dictionary/types.d.ts",
     "dist/cjs/dictionary/registry.d.ts",
     "dist/cjs/dictionary/presets.d.ts",
+    "dist/cjs/dictionary/guards.d.ts",
     "dist/cjs/text/normalize.d.ts",
     "dist/cjs/package.json",
     "dist/esm",
