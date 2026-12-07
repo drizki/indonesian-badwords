@@ -35,7 +35,7 @@ so a boolean check need not be faster than censorship on every input. Cold start
 
 ## Bundle size
 
-A browser bundle using the default checker is about 17 KB (17,375 B in 2.8.0; 14,223 B in 2.7.0) after minification and
+A browser bundle using the default checker is about 17 KB (17,391 B in 2.8.0; 14,223 B in 2.7.0) after minification and
 gzip. This describes an ES2022 consumer bundle, not the npm download or the size
 of every optional feature combined. The package has zero runtime dependencies.
 
