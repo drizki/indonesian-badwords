@@ -28,6 +28,53 @@ and trailing complete whitespace graphemes are trimmed from configured phrases.
 Empty entries after the configured normalization throw `RangeError`; invalid
 types throw `TypeError`. An empty list disables phrase exceptions.
 
+## Built-in guards
+
+The default checker ships a short list of literal guard phrases, exported as
+`defaultAllowPhrases`. They exempt known harmless uses of default terms:
+`tai chi`, `e. coli`, `escherichia coli`, `cull ewe`, `idiot savant`,
+`tari sontoloyo`, `bala-bala dan cibay` and `bodoh amat` (2.8.0). Terms with no verified harmless phrase stay
+matched everywhere. The list is generated from the guard data in the
+[catalog](../metadata.md) and follows the rules above: whole words, literal text,
+occurrence-scoped.
+
+```ts
+import { Badwords, defaultAllowPhrases, dictionary } from 'indonesian-badwords';
+
+new Badwords().flag('latihan tai chi');                  // false: inside a guard phrase
+new Badwords().flag('latihan tai chi, dasar tai');       // true: the second tai is outside it
+new Badwords({ allowPhrases: [] }).flag('tai chi');      // true: guards switched off
+new Badwords({ allowPhrases: [...defaultAllowPhrases, 'tai cuek'] }).flag('tai cuek'); // false: extended
+new Badwords({ allowPhrases: defaultAllowPhrases.filter((phrase) => phrase !== 'tai chi') }).flag('tai chi'); // true: one removed
+```
+
+When they apply: a checker uses the guards when `allowPhrases` is `undefined` and
+`dictionary` is omitted or is the exported `dictionary` array itself (the same
+array, by identity). That covers `new Badwords()` and the module-level default
+instance. Anything else gets no guards implicitly:
+
+- `allowPhrases: []` turns them off; any other array replaces them, so
+  `[...defaultAllowPhrases, 'x']` extends and a filtered copy removes some.
+- A custom dictionary never gets guards, and neither does a copy of the default
+  list such as `[...dictionary, 'bodo']` or `expandedDictionary`: the check is by
+  identity, so a copied list is a custom list. To keep the guards with one, pass
+  them: `new Badwords({ dictionary: [...dictionary, 'bodo'], allowPhrases: defaultAllowPhrases })`.
+  To add a word and keep the guards without passing them, start from
+  `new Badwords()` and call `addWords('bodo')`: guards follow the checker's
+  construction options, not later word changes.
+- Guards are literal, like every allow phrase. `t4i chi`, `tai  chi` (two
+  spaces) and `tai-chi` are not exempt, and neither is a spelling that only an
+  evasion or fuzzy policy matches. The exact phrase is exempt in any case and in
+  compatibility forms such as fullwidth letters or with zero-width characters,
+  which standard normalization removes from both sides.
+- Guards also apply to evasion and fuzzy matches and to per-entry lanes, and they
+  combine with `ignoreRanges` and `maxMatches` like any `allowPhrases` entry:
+  exempt occurrences count for nothing.
+
+The guards cost nothing on text without a match. A matched occurrence is checked
+against the phrases by its own text first, so only a match that could sit inside
+a phrase takes the full phrase scan.
+
 Pass `CheckOptions` to ignore spans such as code or quotes identified by your
 application. Every text method accepts it as the second argument, except
 `censor(text, replacement?, options?)`, which accepts it as the third.

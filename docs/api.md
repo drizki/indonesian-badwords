@@ -29,7 +29,7 @@ checker.flag('dasar g0bl0k!'); // => true
 | Option | Default | Meaning |
 | --- | --- | --- |
 | `dictionary` | `dictionary` export | Readonly array of terms to match: strings, or [entry objects](#per-entry-rules) with their own matching options. An empty array detects nothing. |
-| `allowPhrases` | No exceptions | Readonly string array of literal phrases whose contained matches are exempt. See [scoped exceptions](#scoped-exceptions). |
+| `allowPhrases` | `defaultAllowPhrases` for the default list, otherwise no exceptions | Readonly string array of literal phrases whose contained matches are exempt; `[]` disables the built-in guards. See [scoped exceptions](#scoped-exceptions) and [built-in guards](guides/exceptions.md#built-in-guards). |
 | `mode` | `'word'` | `'word'` checks whole words; `'substring'` also checks fragments. |
 | `normalization` | `'standard'` | Unicode normalization and substitutions. `'none'` keeps exact spelling and case. |
 | `ignoreRepeatedLetters` | `false` | Collapse repeated letters in dictionary keys and input. Incompatible with bounded evasion. |

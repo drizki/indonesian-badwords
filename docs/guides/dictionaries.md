@@ -25,6 +25,34 @@ uses such as `anjing` and `babi`. It includes regional profanity, including
 Javanese `jancuk` and Sundanese `kehed`; this is not a claim of complete dialect
 coverage.
 
+## Guards and removed terms
+
+The default checker also carries built-in [guard phrases](exceptions.md#built-in-guards),
+`defaultAllowPhrases`, for known harmless uses of default terms such as `tai chi`
+and `e. coli`. They apply only to `new Badwords()`, the module-level functions and
+a checker whose `dictionary` is the exported `dictionary` array itself with
+`allowPhrases` left undefined. A custom list, including a copy of the default list
+(`[...dictionary, 'bodo']`) or `expandedDictionary`, gets no guards unless you pass
+`allowPhrases: defaultAllowPhrases`. Disable them with `allowPhrases: []`.
+
+2.8.0 removed five terms from `dictionary` and `expandedDictionary` (`bodo`,
+`kemplu`, `gebleh`, `tolir`, `tiembokne`) and ten from `expandedDictionary`
+(`cibrit`, `mukil`, `bengek`, `benges`, `buntal`, `cepu`, `cilaka`, `jambret`,
+`mewek`, `nggateli`). The catalog keeps them, and their types still compile. To
+bring one back:
+
+```ts
+import { Badwords, defaultAllowPhrases, dictionary, expandedDictionary } from 'indonesian-badwords';
+
+// Keeps the default guards: extend a default checker.
+const restored = new Badwords();
+restored.addWords('bodo');
+
+// A copied list is a custom list, so pass the guards if you want them.
+const copied = new Badwords({ dictionary: [...dictionary, 'bodo'], allowPhrases: defaultAllowPhrases });
+const expandedAgain = new Badwords({ dictionary: [...expandedDictionary, 'cibrit'], allowPhrases: defaultAllowPhrases });
+```
+
 ## Select reviewed words
 
 The optional metadata module provides separate source-reviewed profiles. Choose
