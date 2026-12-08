@@ -9,6 +9,8 @@ export interface EvasionTransforms {
     repetitions: number;
     /** Configured confusable letters mapped, such as Cyrillic look-alikes. */
     confusables: number;
+    /** Digits or symbols folded into letters; present only when the evasion policy enables `leetspeak`. */
+    folds?: number;
 }
 
 /** How one occurrence matched. Kinds run from the most literal to the loosest. */
@@ -25,8 +27,8 @@ const ASCII = /^[\x00-\x7f]*$/;
 const EXACT: MatchVia = Object.freeze({ kind: 'exact' });
 const NORMALIZED: MatchVia = Object.freeze({ kind: 'normalized' });
 const collapse = (text: string) => normalize(text, 'none', true).text;
-const counts = (separators: number, repetitions: number, confusables: number): EvasionTransforms =>
-    Object.freeze({ separators, repetitions, confusables });
+const counts = (separators: number, repetitions: number, confusables: number, folds?: number): EvasionTransforms =>
+    Object.freeze(folds === undefined ? { separators, repetitions, confusables } : { separators, repetitions, confusables, folds });
 
 // Common non-ASCII spellings (fullwidth, invisible characters) normalize with the built-ins alone.
 const INVISIBLE = /[\u00ad\u034f\u061c\u115f\u1160\u17b4\u17b5\u180b-\u180f\u200b-\u200f\u202a-\u202e\u2060-\u206f\u3164\ufe00-\ufe0f\ufeff\uffa0]/g;
@@ -44,7 +46,7 @@ export interface ProvenanceSettings { normalization: Normalization; ignoreRepeat
  */
 export function describe(source: string, match: Match, settings: ProvenanceSettings): MatchVia {
     const trace = match.trace;
-    const transforms = trace && trace.gaps + trace.repeats + trace.maps > 0 ? counts(trace.gaps, trace.repeats, trace.maps) : undefined;
+    const transforms = trace && trace.gaps + trace.repeats + trace.maps + (trace.folds ?? 0) > 0 ? counts(trace.gaps, trace.repeats, trace.maps, trace.folds) : undefined;
     if (trace && trace.edits > 0) return Object.freeze({ kind: 'fuzzy', edits: trace.edits, model: trace.model!, ...(transforms && { transforms }) });
     if (transforms) return Object.freeze({ kind: 'evasion', transforms });
     const word = match.word;

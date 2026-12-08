@@ -90,6 +90,26 @@ editing registries. Every build validates claim references, selector IDs, profil
 eligibility, and the generated registry types before creating separate thin
 metadata and rich catalog bundles. The default engine never imports either.
 
+### Guards, recommendations and presets
+
+A default-list change has three parts, reviewed together:
+
+1. Record the maintainer's keep, guard or remove decision on the variant
+   (`recommendation`, `recommendationStatus: 'decided'`, `recommendationReview`). A
+   `draft` recommendation changes no list.
+2. For a guard, add `guards` with literal phrases and the read source in
+   `guardEvidence`, and record who decided the phrases in `guardReview`. A decided
+   guard with no verified harmless phrase stays `guardStatus: 'none-verified'`;
+   never invent a phrase. Add a benign corpus case for each phrase, then run
+   `npm run evaluate:corpus`.
+3. Add a "Default list changes" entry to the changelog naming every removed term and
+   every guarded term with its phrases, and a restore recipe in the release notes.
+
+A preset is data and changes only in a minor release, with a changelog notice and
+the corpus re-evaluated against the previous version under the
+[evaluation protocol](evaluation-protocol.md); a patch release never changes one.
+See [policy evolution](guides/presets.md#semver-and-policy-evolution).
+
 The corpus has 80 hand-authored examples with balanced clean and flagged default
 cases. These check expected behavior; they do not measure real-world precision
 or recall. Engine tests also cover Unicode spans, boundaries, overlaps, and limits.

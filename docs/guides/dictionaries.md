@@ -19,11 +19,53 @@ conservative.flag('jancuk'); // => true
 conservative.flag('kehed'); // => true
 ```
 
-The root exports 227 default terms and variants, 117 contextual additions, and
-their combined 344-entry expanded list. The default list excludes common literal
+The root exports 222 default terms and variants, 107 contextual additions, and
+their combined 329-entry expanded list. The default list excludes common literal
 uses such as `anjing` and `babi`. It includes regional profanity, including
 Javanese `jancuk` and Sundanese `kehed`; this is not a claim of complete dialect
 coverage.
+
+## Guards and removed terms
+
+The default checker also carries built-in [guard phrases](exceptions.md#built-in-guards),
+`defaultAllowPhrases`, for known harmless uses of default terms such as `tai chi`
+and `e. coli`. They apply only to `new Badwords()`, the module-level functions and
+a checker whose `dictionary` is the exported `dictionary` array itself with
+`allowPhrases` left undefined. A custom list, including a copy of the default list
+(`[...dictionary, 'bodo']`) or `expandedDictionary`, gets no guards unless you pass
+`allowPhrases: defaultAllowPhrases`. Disable them with `allowPhrases: []`.
+
+Guarded terms and their phrases: `tai` (`tai chi`), `coli` (`e. coli`,
+`escherichia coli`), `ewe` (`cull ewe`), `idiot` (`idiot savant`), `sontoloyo`
+(`tari sontoloyo`), `cibay` (`bala-bala dan cibay`) and `bodoh` (`bodoh amat`).
+Other terms reviewed as GUARD have no verified harmless phrase yet and stay flagged
+everywhere, as in 2.7.0. To drop or change one guard, filter the exported list:
+`allowPhrases: defaultAllowPhrases.filter((phrase) => phrase !== 'tai chi')`.
+
+2.8.0 removed five terms from `dictionary` and `expandedDictionary` (`bodo`,
+`kemplu`, `gebleh`, `tolir`, `tiembokne`) and ten from `expandedDictionary`
+(`cibrit`, `mukil`, `bengek`, `benges`, `buntal`, `cepu`, `cilaka`, `jambret`,
+`mewek`, `nggateli`). The catalog keeps them, and their types still compile. To
+bring one back:
+
+```ts
+import { Badwords, defaultAllowPhrases, dictionary, expandedDictionary } from 'indonesian-badwords';
+
+// Keeps the default guards: extend a default checker.
+const restored = new Badwords();
+restored.addWords('bodo');
+
+// A copied list is a custom list, so pass the guards if you want them.
+const copied = new Badwords({ dictionary: [...dictionary, 'bodo'], allowPhrases: defaultAllowPhrases });
+const expandedAgain = new Badwords({ dictionary: [...expandedDictionary, 'cibrit'], allowPhrases: defaultAllowPhrases });
+```
+
+## Start from a preset
+
+Instead of choosing a list and every option yourself, [start from a
+preset](presets.md) (`createChecker('reviewed')` is the suggested one) and adjust it
+one word at a time with `addWords` and `removeWords`. Measure each change with
+[`evaluate()` and `compare()`](evaluation.md) before keeping it.
 
 ## Select reviewed words
 
@@ -45,7 +87,7 @@ checker.flag('kontol'); // => true
 ```
 
 `reviewedDictionary` contains 172 core spellings; `reviewedExpandedDictionary`
-adds 94 contextual spellings. Reviewed profiles do not change the root lists.
+adds 93 contextual spellings. Reviewed profiles do not change the root lists.
 A selector can narrow by documented abusive-use region too. Values within one
 array are alternatives; different selectors must all match. Empty arrays
 select nothing. Unknown values throw instead of broadening the policy.
@@ -79,6 +121,36 @@ With a bounded `evasion` or `fuzzy` policy, `addWords` and `removeWords` still t
 the policy's limit error (for example `maxCompileStates`) from the call that would
 exceed it, and leave the dictionary unchanged, so loading words one at a time and
 skipping the rejected ones works. The matcher itself is built once, on the next scan.
+
+## Tune one word at a time
+
+A string is matched with the checker's options. To change that for a single word,
+use an entry object instead of the string; the rest of the list is untouched.
+
+```ts
+import { Badwords } from 'indonesian-badwords';
+import { boundedFuzzy } from 'indonesian-badwords/fuzzy';
+
+const checker = new Badwords();
+checker.addWords([
+  { word: 'tai', mode: 'substring' }, // also inside other words
+  { word: 'bangsat', fuzzy: boundedFuzzy({ maxEdits: 1 }) }, // tolerate a typo for this word only
+]);
+checker.flag('Pantai'); // => true
+checker.flag('bangzat'); // => true
+console.log(checker.entries.filter((entry) => Object.keys(entry).length > 1)); // only the words with rules
+```
+
+Fields are `mode`, `evasion`, `fuzzy` (both accept `false` to switch the checker-level
+policy off for that word) and `ignoreRepeatedLetters`; see
+[per-entry rules](../api.md#per-entry-rules) for merging, limits and the 16-rule cap.
+`checker.entries` is the snapshot that keeps rules (`dict` stays a string array), and
+passing it to a new `Badwords` or to `addWords` reproduces the checker; add
+`allowPhrases: defaultAllowPhrases` when the original was a default checker, because a copied
+list gets no built-in guards. A word has one
+rule: the same word twice with different rules in one array throws (so
+start from `addWords` when extending the default list), while `addWords` with a
+different explicit rule replaces the earlier one.
 
 ## Inspect why a term is included
 

@@ -28,8 +28,8 @@ checker.flag('dasar g0bl0k!'); // => true
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `dictionary` | `dictionary` export | Readonly string array of terms to match. An empty array detects nothing. |
-| `allowPhrases` | No exceptions | Readonly string array of literal phrases whose contained matches are exempt. See [scoped exceptions](#scoped-exceptions). |
+| `dictionary` | `dictionary` export | Readonly array of terms to match: strings, or [entry objects](#per-entry-rules) with their own matching options. An empty array detects nothing. |
+| `allowPhrases` | `defaultAllowPhrases` for the default list, otherwise no exceptions | Readonly string array of literal phrases whose contained matches are exempt; `[]` disables the built-in guards. See [scoped exceptions](#scoped-exceptions) and [built-in guards](guides/exceptions.md#built-in-guards). |
 | `mode` | `'word'` | `'word'` checks whole words; `'substring'` also checks fragments. |
 | `normalization` | `'standard'` | Unicode normalization and substitutions. `'none'` keeps exact spelling and case. |
 | `ignoreRepeatedLetters` | `false` | Collapse repeated letters in dictionary keys and input. Incompatible with bounded evasion. |
@@ -56,14 +56,66 @@ per-call `ignoreRanges`; `filter`, `find` and `analyze` accept extensions of it
 | `censor(text, replacement?, options?)` | `string` | Replace matching spans; default replacement is `'***'`. |
 | `filter(text, options?)` | `string` | Remove matching spans, collapse whitespace, and trim. `options.preserveLineBreaks` keeps [line breaks](#filter-and-line-breaks). |
 | `analyze(text, options?)` | `AnalysisReport` | Original text, censorship (`options.replacement`), counts, unique terms, and locations. An `AnalysisResult` plus an optional `truncated`. |
-| `addWords(words)` | `void` | Add a string or readonly string array to this checker. Enforces every limit now; [builds the matcher on the next scan](#dictionary-updates). |
+| `addWords(words)` | `void` | Add a string, an entry object or a readonly array of them to this checker. Enforces every limit now; [builds the matcher on the next scan](#dictionary-updates). |
 | `removeWords(words)` | `void` | Remove a string or readonly string array from this checker. Enforces every limit now; [builds the matcher on the next scan](#dictionary-updates). |
-| `dict` | `string[]` | A normalized dictionary snapshot; changing the array does not change the checker. |
+| `dict` | `string[]` | A normalized dictionary snapshot (words only, in insertion order); changing the array does not change the checker. |
+| `entries` | `readonly DictionaryEntry[]` | A frozen snapshot of every word with the [rules](#per-entry-rules) that differ from the checker's options. |
 
 All methods above are also named exports except the `dict` property. Named
 functions and the default export use the same instance. The module-level
 `addWords` and `removeWords` are deprecated (see below). See
 [instance ownership](#instances-and-dictionaries) before changing its dictionary.
+
+## Per-entry rules
+
+A dictionary item is a string, or a `DictionaryEntry` that overrides the checker's
+matching options for one word. A field left out inherits the checker option.
+
+| Field | Meaning |
+| --- | --- |
+| `word` | The term, required. Normalized like a string item. |
+| `mode` | `'word'` or `'substring'` for this word only. |
+| `evasion` | A `boundedEvasion()` policy for this word, or `false` to never apply the checker's evasion to it. |
+| `fuzzy` | A `boundedFuzzy()` policy for this word, or `false` to never apply the checker's fuzzy matching to it. |
+| `ignoreRepeatedLetters` | Collapse repeated letters for this word. Cannot be combined with an evasion policy, as at checker level. |
+
+```ts
+import { Badwords } from 'indonesian-badwords';
+
+const checker = new Badwords();
+checker.addWords({ word: 'kontol', mode: 'substring' }); // replaces the default rule of 'kontol'
+checker.flag('kontolnya'); // => true
+checker.flag('Pantai'); // => false
+```
+
+Words that share a rule share one matcher (a "lane"); a checker without any
+override has exactly one lane and behaves as in 2.7.0. Results of all lanes are
+merged: occurrences in source order with dictionary insertion order breaking ties,
+one shared `allowPhrases`/`ignoreRanges` decision per occurrence, one `maxMatches`
+limit over the merged total (`'throw'` or `'truncate'`), and one merged censor span
+per overlapping group (`context.words` and `context.occurrences()` cover every lane).
+`via` stays accurate: a word with `fuzzy: false` never reports `kind: 'fuzzy'`, and a
+word with `evasion: false` never reports `kind: 'evasion'`.
+
+Rules and limits:
+
+- Entries accept only the fields above; an unknown key, a wrong type or a policy not
+  created by `boundedEvasion()`/`boundedFuzzy()` throws a `TypeError`.
+- At most 16 distinct rules (the checker's own included) may be in use at once;
+  policy objects count by identity, so build a policy once and share it. More throws a `RangeError`.
+- A word has one rule. Listing the same word twice with different rules in one array
+  throws a `TypeError`; `addWords` of an existing word with an explicit, different
+  rule replaces its rule, and `addWords('word')` or an entry without options keeps it.
+  `removeWords(word)` removes the word from whichever lane holds it.
+- Each lane enforces its own policy limits (`maxInputLength`, `maxDictionaryLength`,
+  `maxCompileStates`, step budgets) with the same typed errors; step budgets apply per
+  lane per call, so a call with several evasion or fuzzy lanes can do up to that many steps in each.
+- `checker.entries` lists every word, with only the fields that differ from the
+  checker's options; `new Badwords({ ...options, dictionary: checker.entries })`
+  rebuilds an equivalent checker, and `addWords(checker.entries)` restores rules on another one.
+  `entries` is a copied list, so a checker built from it gets no built-in guards: pass
+  `allowPhrases: defaultAllowPhrases` too when the original was a default checker.
+  `dict` stays a plain `string[]`.
 
 ## Instances and dictionaries
 
@@ -84,9 +136,9 @@ The package exports three frozen lists:
 
 | Export | Contents |
 | --- | --- |
-| `dictionary` | 227 default profanity terms and spelling variants. |
-| `contextualDictionary` | 117 additional terms with common literal uses. |
-| `expandedDictionary` | Both lists, 344 entries in total. |
+| `dictionary` | 222 default profanity terms and spelling variants. |
+| `contextualDictionary` | 107 additional terms with common literal uses. |
+| `expandedDictionary` | Both lists, 329 entries in total. |
 
 Contextual terms include `anjing`, `babi`, `asu`, `monyet`, `buta`, and `homo`.
 The expanded list flags these words in ordinary sentences too. Names and unrelated
@@ -95,7 +147,9 @@ slang such as `Riyad`, `item`, `suhu`, and `sepuh` are absent from both lists.
 The optional [`indonesian-badwords/metadata` entry point](metadata.md) adds
 reviewed profiles and selection by lexical category, documented abusive-use
 region, and editorial severity, and `classify()` to attach categories, severity,
-regions, and a register-intensity score to matches. `indonesian-badwords/catalog` provides source
+regions, and a register-intensity score to matches. `entriesFor()` and `entriesFrom()` turn a
+selection or any word list into dictionary entries that share one per-entry rule.
+`indonesian-badwords/catalog` provides source
 claims and policy explanations. Both are separate from the root runtime; they
 do not change the three existing lists.
 
@@ -125,6 +179,64 @@ const snapshot = custom.dict; // a copy; changing it does not mutate the checker
 Entries are trimmed, normalized using the configured settings, and deduplicated.
 Blank entries are ignored. Invalid types throw `TypeError` before any mutation.
 `addWords` and `removeWords` are also named exports that change the shared default.
+
+## Upgrading to 2.8
+
+2.8.0 is a minor release with one intentional behavior change: the default list
+changed. Types and call signatures are unchanged; `via` only gains `folds` when you
+opt in to `leetspeak` in an evasion policy.
+
+- Removed from `dictionary` and `expandedDictionary`: `bodo`, `kemplu`, `gebleh`,
+  `tolir`, `tiembokne`. Removed from `expandedDictionary` only: `cibrit`, `mukil`,
+  `bengek`, `benges`, `buntal`, `cepu`, `cilaka`, `jambret`, `mewek`, `nggateli`.
+- Guarded in the default checker (not flagged inside the listed phrase, flagged
+  everywhere else): `tai` (`tai chi`), `coli` (`e. coli`, `escherichia coli`), `ewe`
+  (`cull ewe`), `idiot` (`idiot savant`), `sontoloyo` (`tari sontoloyo`), `cibay`
+  (`bala-bala dan cibay`) and `bodoh` (`bodoh amat`).
+
+To keep the 2.7.0 behavior for a term, restore it or switch the guards off:
+
+```ts
+import { Badwords } from 'indonesian-badwords';
+
+const checker = new Badwords({ allowPhrases: [] }); // no guards, as in 2.7.0
+checker.addWords(['bodo', 'kemplu']); // restore removed terms
+checker.flag('latihan tai chi'); // => true
+checker.flag('dasar bodo'); // => true
+```
+
+See [dictionaries](guides/dictionaries.md#guards-and-removed-terms) and
+[allow phrases](guides/exceptions.md#built-in-guards) for the details, including why a
+copied list gets no guards.
+
+## Presets
+
+`indonesian-badwords/presets` returns named, documented policies; the
+[presets guide](guides/presets.md) has the settings of each.
+
+| Export | Description |
+| --- | --- |
+| `createChecker(name, options?)` | A new isolated `Badwords` for `'conservative'`, `'reviewed'`, `'expanded'`, `'chat'`, `'child-safe'` or `'strict'`. `options` accepts only `maxMatches` and `onMaxMatches`. An unknown name or option throws a `TypeError`. |
+| `presetNames` | The frozen list of names, in the order above. |
+| `describePreset(name)` | The frozen settings of a preset: dictionary selection, normalization, `evasion` and `fuzzy` settings or `null`, `allowPhrases`, budgets, `classifyGate`, the frozen `entries` and ready-to-spread `options`. The same object on every call. |
+| `commonFalsePositives` | The frozen guard-phrase array of the default checker (the same array, not a copy). |
+| `PresetName`, `PresetDescription`, `PresetCheckerOptions` | Types. A name that is not a `PresetName` is a type error. |
+
+```ts
+import { createChecker, describePreset } from 'indonesian-badwords/presets';
+
+const checker = createChecker('chat', { maxMatches: 50, onMaxMatches: 'truncate' });
+checker.censor('dasar g-o-b-l-o-k'); // => 'dasar ***'
+checker.addWords('sompret'); // this checker only
+describePreset('chat').dictionary.words; // => 265
+```
+
+Every call builds a new checker from fresh options; the resolved entry lists are
+computed once per process, frozen, and shared, so one checker's `addWords()` never
+changes another checker, the root default instance or a later call. Tune a
+returned checker with `addWords` and `removeWords`, or build your own from
+`describePreset(name).options`. A preset changes only in a minor release (see
+[policy evolution](guides/presets.md#semver-and-policy-evolution)).
 
 ## Classifying matches
 
@@ -258,7 +370,7 @@ infer intent.
 | `{ kind: 'exact' }` | `match` equals the dictionary word. |
 | `{ kind: 'normalized' }` | Only case, width, compatibility or invisible-character normalization differs. |
 | `{ kind: 'leetspeak', folds }` | Digits or symbols were folded into letters; `folds` counts them. |
-| `{ kind: 'evasion', transforms }` | Bounded evasion applied; `transforms` is `{ separators, repetitions, confusables }` counts. `ignoreRepeatedLetters` reports `repetitions`. |
+| `{ kind: 'evasion', transforms }` | Bounded evasion applied; `transforms` is `{ separators, repetitions, confusables }` counts, plus `folds` when the policy enables `leetspeak`. `ignoreRepeatedLetters` reports `repetitions`. |
 | `{ kind: 'fuzzy', edits, model, transforms? }` | `edits` edits under `'levenshtein'` or `'osa'`; `transforms` appears when evasion was also used. |
 
 When several paths reach the same word and span, the most literal wins:

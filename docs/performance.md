@@ -6,7 +6,8 @@
 
 These measurements were recorded on 2026-10-30 for `indonesian-badwords@2.7.0`
 (measured on its release candidate; the later 2.7.0 changes do not affect these
-default word-mode workloads) with the default dictionary and matching settings, using
+default word-mode workloads; for 2.8.0, `npm run benchmark:paired` against 2.7.0 on
+2026-12-07 showed no clear change on the default workloads, so the snapshot stands) with the default dictionary and matching settings, using
 `npm run benchmark` (all 142 workloads, not `--quick`) on Node.js 26.10.0, an
 AMD Ryzen 7 9700X (16 threads) and Linux 7.2.6. The machine was not idle: other
 desktop programs were running, so treat the last digit as noise and repeat the run
@@ -35,7 +36,7 @@ so a boolean check need not be faster than censorship on every input. Cold start
 
 ## Bundle size
 
-A browser bundle using the default checker is about 14 KB (14,223 B) after minification and
+A browser bundle using the default checker is about 17 KB (17,391 B in 2.8.0; 14,223 B in 2.7.0) after minification and
 gzip. This describes an ES2022 consumer bundle, not the npm download or the size
 of every optional feature combined. The package has zero runtime dependencies.
 
@@ -44,6 +45,38 @@ metadata, source catalogs, evasion, and fuzzy policies have separate entrypoints
 Measure the imports and configuration your application actually uses. The
 checked size budgets for each entrypoint are in
 [`benchmarks/budgets.json`](../benchmarks/budgets.json).
+
+### Presets
+
+`indonesian-badwords/presets` is 5,874 B minified (2,425 B gzip) on its own; it
+requires the root, evasion, fuzzy and metadata modules, which a bundler
+shares with your own imports. Presets plus those modules measure 167,472 B
+minified (37,241 B gzip), of which the metadata module is the largest part. It
+is a separate entrypoint: the root import does not include it, and a browser
+bundle of only `flag` from the root contains none of it (checked by
+`npm run test:package`).
+
+Construction, first query, clean query and heap are workloads of
+`scripts/benchmark.mjs` (`presets-<name>-clean-280-flag`, `-clean-4000-flag`,
+`-matched-middle-280-censor`, the `cold-presets` scenario and one `memory-presets-<name>` scenario per
+preset). On the maintainer workstation (Node.js 26.13.1, fresh process per figure; the
+numbers are for orders of magnitude):
+
+| Preset | `createChecker` | First clean query | Clean `flag()`, 280 characters | Clean `flag()`, 4,000 characters | Heap kept | Peak RSS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `conservative`, `reviewed`, `expanded` | 0.75 to 0.82 ms | 0.2 to 0.7 ms | 0.45 to 0.50 µs | 4.9 to 5.5 µs | 0.9 MiB | 60 MiB |
+| `chat` | 10.2 ms | 2.6 ms | 4.0 µs | 44 µs | 1.6 MiB | 66 MiB |
+| `child-safe` | 10.8 ms | 3.1 ms | 10.3 µs | 120 µs | 1.9 MiB | 76 MiB |
+| `strict` | 13.6 ms | 4.4 ms | 834 µs | 11.2 ms | 2.3 MiB | 149 MiB |
+
+`strict` costs most because OSA matching runs over the composed evasion paths of a
+265-word dictionary; giving words shorter than seven letters the per-entry rule
+`fuzzy: false` makes it 2.4 times faster than a `minLength` alone. `child-safe` has
+no fuzzy matching, so it is about 80 times faster than `strict` on a clean chat
+message. Importing the subpath takes about 6 ms in a fresh process, mostly loading
+the metadata module. The resolved lists are computed once and cached; every
+`createChecker` call pays the construction time again, so build a checker once and
+reuse it.
 
 ## Run the benchmarks
 
@@ -57,7 +90,7 @@ npm run benchmark -- --json summary.json   # also persist one JSON summary
 npm run benchmark -- --cases=clean-280-find,classify-chat-280
 ```
 
-The command builds the library and prints newline-delimited JSON for 142
+The command builds the library and prints newline-delimited JSON for 184
 self-checking workloads. Each workload runs in a fresh process, and its expected
 output is asserted on every result outside the timed region. The workloads cover
 match positions, Unicode, `find()` and `analyze()` (which pay for `via`

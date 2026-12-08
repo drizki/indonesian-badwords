@@ -15,8 +15,22 @@ choosing a policy.
 | Flag ambiguous vocabulary too | `dictionary: expandedDictionary` | Also flags literal uses such as `anjing peliharaan`. |
 | Select source-reviewed vocabulary | `dictionary: selectDictionary(...)` | Explicit profiles, categories, documented usage regions, and editorial severity. |
 
-These are choices you configure, rather than built-in light/moderate/strict
-presets. A severity threshold describes a dictionary sense, not the toxicity or
+For a ready-made combination, [start from a preset](presets.md) and tune it one
+word at a time:
+
+```ts
+import { createChecker } from 'indonesian-badwords/presets';
+
+const checker = createChecker('reviewed');
+checker.removeWords('goblok'); // your community uses it affectionately
+checker.addWords('sompret');
+checker.flag('dasar sompret'); // => true
+checker.flag('dasar goblok'); // => false
+```
+
+Change one word or one category, run [`evaluate()` and `compare()`](evaluation.md)
+on your own examples, and keep the change only if it fixes cases without breaking
+others. A severity threshold describes a dictionary sense, not the toxicity or
 intent of a message. [Dictionary selection](dictionaries.md) explains the tradeoffs.
 
 ## Keep exceptions local
@@ -25,9 +39,9 @@ This example allows a known phrase and ignores a quote the application has
 already identified. It still checks the new comment:
 
 ```ts
-import { Badwords } from 'indonesian-badwords';
+import { Badwords, dictionary } from 'indonesian-badwords';
 
-const checker = new Badwords({ allowPhrases: ['Baju Bodo'] });
+const checker = new Badwords({ dictionary: [...dictionary, 'bodo'], allowPhrases: ['Baju Bodo'] });
 const quote = 'goblok';
 const comment = 'Baju Bodo goblok bodo';
 const text = `${quote}\n${comment}`;
@@ -36,7 +50,7 @@ const options = { ignoreRanges: [{ index: 0, end: quote.length + 1 }] };
 const result = checker.analyze(text, options);
 result.censored; // => 'goblok\nBaju Bodo *** ***'
 result.occurrenceCount; // => 2
-result.badwords; // => ['bodo', 'goblok']
+result.badwords; // => ['goblok', 'bodo']
 ```
 
 Your application must decide which text is quoted. Do not let an untrusted

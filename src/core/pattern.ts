@@ -21,11 +21,13 @@ function asciiWord(code: number): boolean {
     return (code >= 65 && code <= 90) || (code >= 97 && code <= 122) || (code >= 48 && code <= 57);
 }
 
-function literalPattern(words: readonly string[]): string {
+function literalPattern(words: readonly string[], ends?: ReadonlyMap<string, string>): string {
     const sorted = [...words].sort();
     function branch(from: number, to: number, offset: number): string {
         const optional = sorted[from].length === offset;
-        if (optional && ++from === to) return '';
+        // A word that ends here may carry an assertion that only it pays for.
+        const ending = optional ? ends?.get(sorted[from]) : undefined;
+        if (optional && ++from === to) return ending ?? '';
         const alternatives: string[] = [];
         while (from < to) {
             let end = from + 1;
@@ -37,14 +39,14 @@ function literalPattern(words: readonly string[]): string {
             from = end;
         }
         const value = alternatives.length === 1 ? alternatives[0] : `(?:${alternatives.join('|')})`;
-        return optional ? `(?:${value})?` : value;
+        return ending !== undefined ? `(?:${value}|${ending})` : optional ? `(?:${value})?` : value;
     }
     return sorted.length ? branch(0, sorted.length, 0) : '(?!)';
 }
 
 /** Literal, bounded regex sources; shared by runtime custom dictionaries and the package build. */
-export function prepareNativePatterns(words: readonly string[]): NativePatterns {
-    const simple = literalPattern(words.filter((word) => NATIVE_WORD.test(word)));
+export function prepareNativePatterns(words: readonly string[], ends?: ReadonlyMap<string, string>): NativePatterns {
+    const simple = literalPattern(words.filter((word) => NATIVE_WORD.test(word)), ends);
     const complex = words.filter((word) => !NATIVE_WORD.test(word));
     const patterns: NativePatterns = { simple };
     if (complex.length) {

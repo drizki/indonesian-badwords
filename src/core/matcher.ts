@@ -3,11 +3,13 @@ import type { TrieLimit } from '../evasion/types.ts';
 
 export interface Entry { word: string; key: string; order: number }
 /** Transform and edit counts surfaced by the optional scanners for detailed results. */
-export interface Trace { edits: number; model?: 'levenshtein' | 'osa'; gaps: number; repeats: number; maps: number }
-/** Strictly more literal: no edit before few transforms, then fewer edits, confusables, repetitions, separators. */
+export interface Trace { edits: number; model?: 'levenshtein' | 'osa'; gaps: number; repeats: number; maps: number;
+    /** Present only when the policy enables leetspeak folding. */
+    folds?: number }
+/** Strictly more literal: no edit before few transforms, then fewer edits, confusables, folds, repetitions, separators. */
 export function moreLiteral(a: Trace, b: Trace): boolean {
-    const x = [Number(a.edits > 0), a.gaps + a.repeats + a.maps, a.edits, a.maps, a.repeats, a.gaps];
-    const y = [Number(b.edits > 0), b.gaps + b.repeats + b.maps, b.edits, b.maps, b.repeats, b.gaps];
+    const x = [Number(a.edits > 0), a.gaps + a.repeats + a.maps + (a.folds ?? 0), a.edits, a.maps, a.folds ?? 0, a.repeats, a.gaps];
+    const y = [Number(b.edits > 0), b.gaps + b.repeats + b.maps + (b.folds ?? 0), b.edits, b.maps, b.folds ?? 0, b.repeats, b.gaps];
     for (let index = 0; index < x.length; index++) if (x[index] !== y[index]) return x[index] < y[index];
     return false;
 }

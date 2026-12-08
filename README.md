@@ -48,11 +48,14 @@ Requires Node.js 22+ (browser bundles need ES2022 and `Intl.Segmenter`). ESM, Co
 | --- | --- |
 | Whole-word matching with Unicode, case, width and invisible-character normalization, plus leetspeak (`g0bl0k`) | On by default (`mode: 'word'`, `normalization: 'standard'`) |
 | A conservative default list, an expanded list, and your own words | `dictionary`, `expandedDictionary`, `new Badwords({ dictionary: [...] })` |
+| Named presets, from `conservative` to `strict`, that you then tune one word at a time | `createChecker('reviewed')` from `indonesian-badwords/presets` |
 | Reviewed lists, selected by category, severity and region | `selectDictionary()` from `indonesian-badwords/metadata` |
 | How each match was found: `exact`, `normalized`, `leetspeak`, `evasion` or `fuzzy` | `via` on every item from `find()` and `analyze().locations` |
 | Category, editorial severity, region, and a 0-100 `score` with a `level` | `classify()` from `indonesian-badwords/metadata` |
-| Inserted separators, stretched letters and lookalike characters (opt-in, bounded) | `boundedEvasion()` from `indonesian-badwords/evasion` |
+| Inserted separators, stretched letters, lookalike characters and leetspeak between separators such as `g-0-b-l-0-k` (opt-in, bounded) | `boundedEvasion()` from `indonesian-badwords/evasion` |
 | Typos and swapped letters (opt-in, bounded) | `boundedFuzzy()` from `indonesian-badwords/fuzzy` |
+| Rules for one word: its own mode, evasion, fuzzy or repeated-letter setting | Entry objects `{ word, mode, fuzzy, ... }` in `dictionary` and `addWords()` |
+| Built-in guards for known harmless phrases such as `tai chi` and `e. coli` | On for the default checker; `defaultAllowPhrases`, `allowPhrases: []` |
 | Exceptions at the narrowest scope: a phrase, or a range in one call | `allowPhrases` option, `ignoreRanges` call option |
 | Censoring with `***`, `mask()`, `grawlix()` or your own callback | `indonesian-badwords/censor` |
 | Exact UTF-16 offsets into your original text, for highlights | `find()`, `analyze()` |
@@ -120,6 +123,24 @@ decide('dasar gebleg'); // => 'review'
 
 [How the score and level are defined](https://github.com/drizki/indonesian-badwords/blob/main/docs/metadata.md#the-score)
 
+### Start from a preset, then tune one word at a time
+
+```ts
+import { createChecker } from 'indonesian-badwords/presets';
+
+const checker = createChecker('reviewed');
+checker.flag('latihan tai chi'); // => false
+checker.addWords('sompret');
+checker.addWords({ word: 'kontol', mode: 'substring' }); // one word with its own rule
+checker.removeWords('goblok');
+checker.flag('dasar sompret'); // => true
+checker.flag('kontolnya'); // => true
+checker.flag('Pantai'); // => false
+checker.flag('dasar goblok'); // => false
+```
+
+`reviewed` is the suggested starting point: the reviewed core list plus the built-in guards. Other presets add separators and typos, or gate on `classify()`; each has its own false-positive trade-off. [Presets guide](https://github.com/drizki/indonesian-badwords/blob/main/docs/guides/presets.md)
+
 ### Choose your vocabulary
 
 ```ts
@@ -161,14 +182,14 @@ tolerant.censor('dasar g-o-b-l-o-x!'); // => 'dasar ***!'
 ### Decide how it looks, and what it leaves alone
 
 ```ts
-import { Badwords } from 'indonesian-badwords';
+import { Badwords, dictionary } from 'indonesian-badwords';
 import { mask } from 'indonesian-badwords/censor';
 
 const plain = new Badwords();
 plain.censor('dasar g0bl0k!', mask({ keepFirst: 1, keepLast: 1 })); // => 'dasar g****k!'
 plain.censor('dasar g0bl0k!', ({ words }) => `[${words[0]}]`); // => 'dasar [goblok]!'
 
-const checker = new Badwords({ allowPhrases: ['Baju Bodo'] });
+const checker = new Badwords({ dictionary: [...dictionary, 'bodo'], allowPhrases: ['Baju Bodo'] });
 checker.censor('Baju Bodo goblok bodo'); // => 'Baju Bodo *** ***'
 checker.censor('goblok\nBaju Bodo goblok', '***', { ignoreRanges: [{ index: 0, end: 7 }] }); // => 'goblok\nBaju Bodo ***'
 ```

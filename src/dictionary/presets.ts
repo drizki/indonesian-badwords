@@ -48,7 +48,6 @@ export const dictionary = Object.freeze([
     "blo'on",
     "bloon",
     "bngst",
-    "bodo",
     "bodoh",
     "bokep",
     "boloho",
@@ -95,7 +94,6 @@ export const dictionary = Object.freeze([
     "ewean",
     "gblk",
     "gebleg",
-    "gebleh",
     "gendek",
     "goblik",
     "goblo",
@@ -131,7 +129,6 @@ export const dictionary = Object.freeze([
     "kampang",
     "kehed",
     "kemem",
-    "kemplu",
     "kenthu",
     "kentod",
     "kentot",
@@ -217,10 +214,8 @@ export const dictionary = Object.freeze([
     "telasonu",
     "tempek",
     "tempik",
-    "tiembokne",
     "toket",
     "tolil",
-    "tolir",
     "tolol",
     "tololnya",
     "toteng",
@@ -248,8 +243,6 @@ export const contextualDictionary = Object.freeze([
     "bebeungeutanana",
     "belekok",
     "bencong",
-    "bengek",
-    "benges",
     "beungeut",
     "bodat",
     "bolot",
@@ -258,15 +251,11 @@ export const contextualDictionary = Object.freeze([
     "budug",
     "buduk",
     "bulug",
-    "buntal",
     "buriq",
     "buta",
     "buyan",
     "cacat",
     "celeng",
-    "cepu",
-    "cibrit",
-    "cilaka",
     "cino",
     "cocot",
     "cocote",
@@ -292,7 +281,6 @@ export const contextualDictionary = Object.freeze([
     "gigolo",
     "homo",
     "jalang",
-    "jambret",
     "jangkrik",
     "jaran",
     "jir",
@@ -317,16 +305,13 @@ export const contextualDictionary = Object.freeze([
     "matamu",
     "matane",
     "memble",
-    "mewek",
     "mmk",
     "monyet",
     "mpek",
-    "mukil",
     "ndas",
     "ndasmu",
     "ndeso",
     "nggapleki",
-    "nggateli",
     "nggatheli",
     "ngocok",
     "njr",
@@ -356,6 +341,9 @@ export const expandedDictionary: readonly (DictionaryWord | ContextualDictionary
     ...contextualDictionary
 ]);
 
-export type DictionaryWord = (typeof dictionary)[number];
-export type ContextualDictionaryWord = (typeof contextualDictionary)[number];
+// 2.7.0 literal unions stay valid after the 2.8.0 removals; these members exist only in the type system.
+type RemovedDefaultWord = 'bodo' | 'kemplu' | 'gebleh' | 'tolir' | 'tiembokne';
+type RemovedContextualWord = 'cibrit' | 'mukil' | 'bengek' | 'benges' | 'buntal' | 'cepu' | 'cilaka' | 'jambret' | 'mewek' | 'nggateli';
+export type DictionaryWord = (typeof dictionary)[number] | RemovedDefaultWord;
+export type ContextualDictionaryWord = (typeof contextualDictionary)[number] | RemovedContextualWord;
 export type ExpandedDictionaryWord = (typeof expandedDictionary)[number];

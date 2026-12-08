@@ -1,6 +1,6 @@
 {
   "name": "indonesian-badwords",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "Indonesian profanity filter with severity, category and region classification, leetspeak, evasion and fuzzy matching, scoped exceptions, censor strategies and exact offsets. Zero dependencies, TypeScript.",
   "keywords": [
     "indonesian",
@@ -107,6 +107,16 @@
         "types": "./dist/cjs/fuzzy.d.ts",
         "default": "./dist/cjs/fuzzy.js"
       }
+    },
+    "./presets": {
+      "import": {
+        "types": "./dist/esm/presets.d.ts",
+        "default": "./dist/esm/presets.js"
+      },
+      "require": {
+        "types": "./dist/cjs/presets.d.ts",
+        "default": "./dist/cjs/presets.js"
+      }
     }
   },
   "files": [
@@ -122,6 +132,7 @@
     "dist/cjs/dictionary/types.d.ts",
     "dist/cjs/dictionary/registry.d.ts",
     "dist/cjs/dictionary/presets.d.ts",
+    "dist/cjs/dictionary/guards.d.ts",
     "dist/cjs/text/normalize.d.ts",
     "dist/cjs/package.json",
     "dist/esm",
@@ -144,7 +155,10 @@
     "dist/cjs/fuzzy/policy.d.ts",
     "dist/cjs/evaluate.js",
     "dist/cjs/evaluate.d.ts",
-    "dist/cjs/evaluate/evaluate.d.ts"
+    "dist/cjs/evaluate/evaluate.d.ts",
+    "dist/cjs/presets.js",
+    "dist/cjs/presets.d.ts",
+    "dist/cjs/presets/presets.d.ts"
   ],
   "sideEffects": false,
   "scripts": {

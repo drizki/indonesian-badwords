@@ -1,4 +1,4 @@
-import { Badwords, type AnalysisResult, type BadwordLocation } from 'indonesian-badwords';
+import { Badwords, dictionary, type AnalysisResult, type BadwordLocation } from 'indonesian-badwords';
 import { boundedFuzzy } from 'indonesian-badwords/fuzzy';
 
 export const initialMessage = '👩🏽‍💻 g0bl0k! Baju Bodo';
@@ -29,6 +29,7 @@ export function segments(text: string, locations: readonly BadwordLocation[]): S
 export function createModerator(extraWords: readonly string[] = []) {
   // One compiled policy per app/component instance, reused on input updates.
   const checker = new Badwords({
+    dictionary: [...dictionary, 'bodo'],
     allowPhrases: ['Baju Bodo'],
     fuzzy: boundedFuzzy({ model: 'osa', limits: { maxInputLength: 1000 } }),
   });
