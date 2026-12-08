@@ -14,7 +14,7 @@ const representativeVariants = [
     'anjer', 'anjeng', 'anjim', 'anjis', 'anzeng',
     'bahlul', 'bajindul', 'bangsad', 'berengsek', 'brengsek',
     'cukimak', 'dancuk', 'diancuk', 'diamput', 'dyancok',
-    'encuk', 'entod', 'gebleh', 'goblik', 'hancik', 'hancok',
+    'encuk', 'entod', 'goblik', 'hancik', 'hancok',
     'jamput', 'jancik', 'jiancuk', 'kentod', 'konthol', 'naskleng',
     'ngencuk', 'ngenthu', 'ngentod', 'ngentu', 'ngloco', 'pukimai',
     'sundel', 'telaso', 'tolil', 'wancok'

@@ -40,13 +40,13 @@ it is repeated for each minor release.
 <!-- benchmarks:begin environment -->
 | Item | Value |
 | --- | --- |
-| Run date | 2026-10-30 |
+| Run date | 2026-12-07 |
 | CPU | AMD Ryzen 7 9700X 8-Core Processor (16 threads) |
-| OS | Linux 7.2.6-arch2-1 |
-| Node.js | v26.10.0 (V8 14.6.202.34-node.34) |
-| zlib (gzip sizes) | 1.3.2 |
+| OS | Linux 7.3.6-arch1-1 |
+| Node.js | v26.13.1 (V8 14.6.202.34-node.40) |
+| zlib (gzip sizes) | 1.4 |
 | Architecture | x64 |
-| This package | indonesian-badwords 2.7.0 (the 2.7.0 runtime, built from the repository working tree) |
+| This package | indonesian-badwords 2.8.0 (the 2.8.0 runtime, built from the repository working tree) |
 | @sideid/id-profanity-filter | 1.13.0 (latest on npm on 2026-10-30) |
 | @fldx/sopan | 1.0.1 (latest on npm on 2026-10-30) |
 | censorship-id | 2.0.3 (latest on npm on 2026-10-30) |
@@ -58,8 +58,8 @@ Compared configurations (the column titles used below):
 <!-- benchmarks:begin configurations -->
 | Column | Package | Effective options |
 | --- | --- | --- |
-| indonesian-badwords | indonesian-badwords@2.7.0 | defaults (word mode, standard normalization, leetspeak folding) |
-| indonesian-badwords + evasion | indonesian-badwords@2.7.0 | `boundedEvasion`: single separators `- _ . *`, up to 2 repeated letters per letter |
+| indonesian-badwords | indonesian-badwords@2.8.0 | defaults (word mode, standard normalization, leetspeak folding) |
+| indonesian-badwords + evasion | indonesian-badwords@2.8.0 | `boundedEvasion`: single separators `- _ . *`, up to 2 repeated letters per letter |
 | @sideid/id-profanity-filter | @sideid/id-profanity-filter@1.13.0 | defaults |
 | @sideid/id-profanity-filter + split | @sideid/id-profanity-filter@1.13.0 | `detectSplit: true` |
 | @fldx/sopan | @fldx/sopan@1.0.1 | defaults |
@@ -101,40 +101,40 @@ Equivalent calls: this package `flag()`, `isProfane()` (both censorship-id and @
 
 | Input | indonesian-badwords | indonesian-badwords + evasion | @sideid/id-profanity-filter | @sideid/id-profanity-filter + split | @fldx/sopan | censorship-id | censorship-id + smart |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| clean-short (32 chars: clean ASCII) | **0.09 µs** | 0.37 µs | 329.2 µs | differs | 2.44 µs | 16.1 µs | 326.2 µs |
-| clean-chat (280 chars: clean ASCII) | **0.44 µs** | 2.35 µs | 350.6 µs | differs | 16.9 µs | 16.9 µs | 331.4 µs |
-| match-chat (280 chars: one plain match in the middle) | **0.32 µs** | 2.69 µs | 358.9 µs | 596.1 µs | 17.2 µs | 17.0 µs | 333.8 µs |
-| leet-chat (280 chars: one leetspeak match) | **4.14 µs** | 7.57 µs | 646.0 µs | 641.0 µs | 17.3 µs | differs | 319.6 µs |
-| unicode-clean-chat (280 chars: clean, accents and emoji) | **1.60 µs** | 13.4 µs | 584.7 µs | differs | 16.5 µs | 16.5 µs | 327.9 µs |
-| unicode-match-chat (280 chars: one match, accents and emoji) | **2.52 µs** | 17.2 µs | 369.8 µs | 600.9 µs | 16.6 µs | 17.0 µs | 332.5 µs |
-| fullwidth-chat (280 chars: one full-width match) | **6.32 µs** | 9.41 µs | differs | 587.0 µs | differs | differs | differs |
-| invisible-chat (280 chars: one match split by a zero-width space) | **8.27 µs** | 21.8 µs | 348.9 µs | 578.9 µs | differs | differs | 324.8 µs |
-| separator-chat (280 chars: one match spelled with hyphens) | differs | **10.7 µs** | 353.2 µs | 1.12 ms | 16.9 µs | differs | 323.0 µs |
+| clean-short (32 chars: clean ASCII) | **0.09 µs** | 0.38 µs | 278.7 µs | differs | 2.21 µs | 14.8 µs | 287.3 µs |
+| clean-chat (280 chars: clean ASCII) | **0.40 µs** | 2.06 µs | 299.9 µs | differs | 15.0 µs | 15.2 µs | 290.8 µs |
+| match-chat (280 chars: one plain match in the middle) | **0.31 µs** | 2.31 µs | 305.4 µs | 510.5 µs | 15.2 µs | 15.6 µs | 292.4 µs |
+| leet-chat (280 chars: one leetspeak match) | **3.70 µs** | 6.55 µs | 303.8 µs | 513.1 µs | 15.1 µs | differs | 296.2 µs |
+| unicode-clean-chat (280 chars: clean, accents and emoji) | **1.45 µs** | 12.1 µs | 299.5 µs | differs | 15.7 µs | 15.1 µs | 293.4 µs |
+| unicode-match-chat (280 chars: one match, accents and emoji) | **2.33 µs** | 15.4 µs | 305.7 µs | 526.7 µs | 15.7 µs | 15.4 µs | 293.2 µs |
+| fullwidth-chat (280 chars: one full-width match) | **5.62 µs** | 8.35 µs | differs | 517.8 µs | differs | differs | differs |
+| invisible-chat (280 chars: one match split by a zero-width space) | **7.31 µs** | 19.5 µs | 298.4 µs | 523.5 µs | differs | differs | 295.6 µs |
+| separator-chat (280 chars: one match spelled with hyphens) | differs | **9.47 µs** | 300.5 µs | 503.7 µs | 15.1 µs | differs | 297.3 µs |
 
 #### Paragraph (4,000 characters)
 
 | Input | indonesian-badwords | indonesian-badwords + evasion | @sideid/id-profanity-filter | @sideid/id-profanity-filter + split | @fldx/sopan | censorship-id | censorship-id + smart |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| clean-paragraph (4,000 chars: clean ASCII) | **5.40 µs** | 29.5 µs | 876.1 µs | differs | 235.8 µs | 28.4 µs | 394.3 µs |
-| unicode-clean-paragraph (4,000 chars: clean, accents and emoji) | **16.3 µs** | 176.4 µs | 633.8 µs | differs | 230.5 µs | 27.5 µs | 394.9 µs |
-| match-start-paragraph (4,000 chars: one match at the start) | **1.74 µs** | 28.0 µs | 613.2 µs | 1.32 ms | 229.3 µs | 28.8 µs | 386.8 µs |
-| match-middle-paragraph (4,000 chars: one match at the middle) | **3.53 µs** | 28.4 µs | 662.5 µs | 2.57 ms | 229.9 µs | 28.6 µs | 405.0 µs |
-| match-end-paragraph (4,000 chars: one match at the end) | **5.28 µs** | 34.0 µs | 1.09 ms | 1.31 ms | 228.2 µs | 30.1 µs | 403.4 µs |
+| clean-paragraph (4,000 chars: clean ASCII) | **4.78 µs** | 26.0 µs | 513.3 µs | differs | 204.2 µs | 26.4 µs | 361.8 µs |
+| unicode-clean-paragraph (4,000 chars: clean, accents and emoji) | **14.6 µs** | 154.7 µs | 505.7 µs | differs | 216.8 µs | 26.0 µs | 367.2 µs |
+| match-start-paragraph (4,000 chars: one match at the start) | **1.57 µs** | 23.3 µs | 523.4 µs | 1.16 ms | 201.6 µs | 26.8 µs | 358.5 µs |
+| match-middle-paragraph (4,000 chars: one match at the middle) | **3.17 µs** | 26.5 µs | 528.1 µs | 1.17 ms | 200.6 µs | 26.6 µs | 366.5 µs |
+| match-end-paragraph (4,000 chars: one match at the end) | **4.75 µs** | 29.4 µs | 521.1 µs | 1.16 ms | 201.2 µs | 26.9 µs | 366.1 µs |
 
 #### Long text (64,000 characters)
 
 | Input | indonesian-badwords | indonesian-badwords + evasion | @sideid/id-profanity-filter | @sideid/id-profanity-filter + split | @fldx/sopan | censorship-id | censorship-id + smart |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| clean-long (64,000 chars: clean ASCII) | **86.2 µs** | 467.2 µs | 4.56 ms | differs | 4.14 ms | 230.3 µs | 1.60 ms |
+| clean-long (64,000 chars: clean ASCII) | **76.8 µs** | 414.2 µs | 3.95 ms | differs | 3.26 ms | 216.4 µs | 1.50 ms |
 
 #### Adversarial inputs
 
 | Input | indonesian-badwords | indonesian-badwords + evasion | @sideid/id-profanity-filter | @sideid/id-profanity-filter + split | @fldx/sopan | censorship-id | censorship-id + smart |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| clean-long-token (64,000 chars: one unbroken 64,000-letter token) | **66.9 µs** | 391.4 µs | 5.12 ms | 10.96 ms | 1.57 ms | 133.1 µs | 467.6 µs |
-| dense-paragraph (4,000 chars: a match every 7 characters) | **1.74 µs** | 28.3 µs | 4.78 ms | 4.75 ms | 230.4 µs | 203.0 µs | 564.5 µs |
-| bang-dense-paragraph (4,000 chars: `!` repeated (no letters)) | 7.14 µs | 25.0 µs | 566.4 µs | 990.1 µs | **5.36 µs** | 16.2 µs | 8.6 s † |
-| separator-run-paragraph (4,000 chars: letters joined by hyphens, no match) | **4.24 µs** | 46.8 µs | 574.5 µs | 1.01 ms | 80.9 µs | 15.2 µs | 380.5 µs |
+| clean-long-token (64,000 chars: one unbroken 64,000-letter token) | **59.1 µs** | 358.7 µs | 3.95 ms | 9.89 ms | 1.36 ms | 139.3 µs | 406.1 µs |
+| dense-paragraph (4,000 chars: a match every 7 characters) | **1.57 µs** | 26.4 µs | 2.13 ms | 3.76 ms | 209.0 µs | 174.1 µs | 482.7 µs |
+| bang-dense-paragraph (4,000 chars: `!` repeated (no letters)) | 6.46 µs | 22.4 µs | 494.5 µs | 857.5 µs | **4.74 µs** | 14.8 µs | 7.7 s † |
+| separator-run-paragraph (4,000 chars: letters joined by hyphens, no match) | **3.95 µs** | 42.8 µs | 479.2 µs | 888.9 µs | 69.3 µs | 14.8 µs | 362.2 µs |
 
 ### Censor
 
@@ -144,40 +144,40 @@ Equivalent calls: this package `censor(text)`, `filter(text).filtered` (@sideid)
 
 | Input | indonesian-badwords | indonesian-badwords + evasion | @sideid/id-profanity-filter | @sideid/id-profanity-filter + split | @fldx/sopan | censorship-id | censorship-id + smart |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| clean-short (32 chars: clean ASCII) | **0.10 µs** | 0.35 µs | 340.7 µs | 994.9 µs | 2.44 µs | 15.1 µs | 326.1 µs |
-| clean-chat (280 chars: clean ASCII) | **0.45 µs** | 2.12 µs | 367.7 µs | 1.20 ms | 17.4 µs | 15.4 µs | 347.8 µs |
-| match-chat (280 chars: one plain match in the middle) | **0.48 µs** | 2.53 µs | 731.5 µs | 1.24 ms | 17.0 µs | 16.0 µs | 320.1 µs |
-| leet-chat (280 chars: one leetspeak match) | **5.58 µs** | 8.49 µs | 736.2 µs | 1.24 ms | 16.8 µs | differs | 351.3 µs |
-| unicode-clean-chat (280 chars: clean, accents and emoji) | **1.59 µs** | 13.0 µs | 641.3 µs | 1.21 ms | 16.6 µs | 16.0 µs | 335.2 µs |
-| unicode-match-chat (280 chars: one match, accents and emoji) | **3.15 µs** | 17.8 µs | 728.2 µs | 1.31 ms | 16.7 µs | 15.6 µs | 341.4 µs |
-| fullwidth-chat (280 chars: one full-width match) | **7.73 µs** | 10.8 µs | differs | differs | differs | differs | differs |
-| invisible-chat (280 chars: one match split by a zero-width space) | **9.83 µs** | 23.1 µs | differs | differs | differs | differs | 357.1 µs |
-| separator-chat (280 chars: one match spelled with hyphens) | differs | **14.8 µs** | differs | 1.17 ms | 16.9 µs | differs | 345.8 µs |
+| clean-short (32 chars: clean ASCII) | **0.11 µs** | 0.38 µs | 276.2 µs | 838.2 µs | 2.22 µs | 13.5 µs | 282.2 µs |
+| clean-chat (280 chars: clean ASCII) | **0.44 µs** | 1.98 µs | 296.6 µs | 986.1 µs | 14.8 µs | 14.2 µs | 286.5 µs |
+| match-chat (280 chars: one plain match in the middle) | **0.46 µs** | 2.29 µs | 609.4 µs | 1.02 ms | 15.4 µs | 14.9 µs | 288.2 µs |
+| leet-chat (280 chars: one leetspeak match) | **5.68 µs** | 8.33 µs | 610.1 µs | 1.01 ms | 15.5 µs | differs | 284.0 µs |
+| unicode-clean-chat (280 chars: clean, accents and emoji) | **1.47 µs** | 11.7 µs | 299.2 µs | 999.4 µs | 15.6 µs | 14.2 µs | 284.0 µs |
+| unicode-match-chat (280 chars: one match, accents and emoji) | **2.85 µs** | 15.7 µs | 612.8 µs | 1.03 ms | 15.7 µs | 15.0 µs | 286.0 µs |
+| fullwidth-chat (280 chars: one full-width match) | **7.42 µs** | 10.1 µs | differs | differs | differs | differs | differs |
+| invisible-chat (280 chars: one match split by a zero-width space) | **9.18 µs** | 21.1 µs | differs | differs | differs | differs | 285.7 µs |
+| separator-chat (280 chars: one match spelled with hyphens) | differs | **12.0 µs** | differs | 996.8 µs | 15.1 µs | differs | 285.6 µs |
 
 #### Paragraph (4,000 characters)
 
 | Input | indonesian-badwords | indonesian-badwords + evasion | @sideid/id-profanity-filter | @sideid/id-profanity-filter + split | @fldx/sopan | censorship-id | censorship-id + smart |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| clean-paragraph (4,000 chars: clean ASCII) | **5.37 µs** | 28.2 µs | 1.15 ms | 2.62 ms | 220.2 µs | 27.5 µs | 430.4 µs |
-| unicode-clean-paragraph (4,000 chars: clean, accents and emoji) | **16.1 µs** | 177.5 µs | 582.7 µs | 2.75 ms | 225.3 µs | 27.1 µs | 428.9 µs |
-| match-start-paragraph (4,000 chars: one match at the start) | **5.31 µs** | 31.3 µs | 1.24 ms | 2.61 ms | 219.0 µs | 28.5 µs | 455.5 µs |
-| match-middle-paragraph (4,000 chars: one match at the middle) | **5.22 µs** | 30.4 µs | 1.54 ms | 2.67 ms | 226.4 µs | 28.8 µs | 424.7 µs |
-| match-end-paragraph (4,000 chars: one match at the end) | **5.36 µs** | 30.6 µs | 1.48 ms | 2.66 ms | 222.0 µs | 28.6 µs | 748.9 µs |
+| clean-paragraph (4,000 chars: clean ASCII) | **4.84 µs** | 24.7 µs | 515.6 µs | 2.25 ms | 205.4 µs | 25.8 µs | 354.4 µs |
+| unicode-clean-paragraph (4,000 chars: clean, accents and emoji) | **14.7 µs** | 152.7 µs | 505.5 µs | 2.45 ms | 212.7 µs | 25.3 µs | 361.9 µs |
+| match-start-paragraph (4,000 chars: one match at the start) | **4.93 µs** | 27.9 µs | 1.06 ms | 2.31 ms | 202.1 µs | 26.3 µs | 360.7 µs |
+| match-middle-paragraph (4,000 chars: one match at the middle) | **4.94 µs** | 28.0 µs | 1.04 ms | 2.35 ms | 203.1 µs | 26.5 µs | 357.7 µs |
+| match-end-paragraph (4,000 chars: one match at the end) | **4.92 µs** | 27.2 µs | 1.05 ms | 2.32 ms | 201.0 µs | 26.4 µs | 358.4 µs |
 
 #### Long text (64,000 characters)
 
 | Input | indonesian-badwords | indonesian-badwords + evasion | @sideid/id-profanity-filter | @sideid/id-profanity-filter + split | @fldx/sopan | censorship-id | censorship-id + smart |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| clean-long (64,000 chars: clean ASCII) | **84.3 µs** | 428.7 µs | 4.67 ms | 23.78 ms | 4.31 ms | 221.3 µs | 1.68 ms |
+| clean-long (64,000 chars: clean ASCII) | **76.7 µs** | 398.6 µs | 3.94 ms | 21.26 ms | 3.35 ms | 211.6 µs | 1.49 ms |
 
 #### Adversarial inputs
 
 | Input | indonesian-badwords | indonesian-badwords + evasion | @sideid/id-profanity-filter | @sideid/id-profanity-filter + split | @fldx/sopan | censorship-id | censorship-id + smart |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| clean-long-token (64,000 chars: one unbroken 64,000-letter token) | **68.0 µs** | 389.9 µs | 4.48 ms | 9.42 ms | 1.43 ms | 143.4 µs | 436.9 µs |
-| dense-paragraph (4,000 chars: a match every 7 characters) | **7.94 µs** | 34.4 µs | 5.17 ms | 9.16 ms | 226.8 µs | 191.2 µs | 622.3 µs |
-| bang-dense-paragraph (4,000 chars: `!` repeated (no letters)) | 7.19 µs | 50.2 µs | 539.7 µs | 961.8 µs | **5.42 µs** | 15.0 µs | 13.8 s † |
-| separator-run-paragraph (4,000 chars: letters joined by hyphens, no match) | **4.29 µs** | 40.1 µs | 538.4 µs | 1.04 ms | 79.5 µs | 15.9 µs | 877.7 µs |
+| clean-long-token (64,000 chars: one unbroken 64,000-letter token) | **59.1 µs** | 380.1 µs | 3.95 ms | 10.01 ms | 1.38 ms | 136.4 µs | 410.9 µs |
+| dense-paragraph (4,000 chars: a match every 7 characters) | **7.16 µs** | 32.7 µs | 4.38 ms | 7.66 ms | 204.1 µs | 185.0 µs | 495.8 µs |
+| bang-dense-paragraph (4,000 chars: `!` repeated (no letters)) | 5.63 µs | 22.7 µs | 500.4 µs | 883.1 µs | **4.77 µs** | 14.2 µs | 7.7 s † |
+| separator-run-paragraph (4,000 chars: letters joined by hyphens, no match) | **4.01 µs** | 35.9 µs | 471.5 µs | 907.0 µs | 71.8 µs | 14.2 µs | 365.9 µs |
 
 ### Locate
 
@@ -187,40 +187,40 @@ Equivalent calls: this package `find()`, `findProfanity()` (sopan), `detect()` (
 
 | Input | indonesian-badwords | indonesian-badwords + evasion | @sideid/id-profanity-filter | @sideid/id-profanity-filter + split | @fldx/sopan | censorship-id | censorship-id + smart |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| clean-short (32 chars: clean ASCII) | **0.12 µs** | 0.55 µs | n/a | n/a | 2.35 µs | 15.7 µs | 678.4 µs |
-| clean-chat (280 chars: clean ASCII) | **0.63 µs** | 2.40 µs | n/a | n/a | 16.8 µs | 17.4 µs | 683.6 µs |
-| match-chat (280 chars: one plain match in the middle) | **0.79 µs** | 3.14 µs | n/a | n/a | 17.0 µs | 17.5 µs | 644.5 µs |
-| leet-chat (280 chars: one leetspeak match) | **6.00 µs** | 9.18 µs | n/a | n/a | 16.6 µs | differs | 520.2 µs |
-| unicode-clean-chat (280 chars: clean, accents and emoji) | **1.77 µs** | 13.5 µs | n/a | n/a | 16.6 µs | 16.4 µs | 621.6 µs |
-| unicode-match-chat (280 chars: one match, accents and emoji) | **3.08 µs** | 18.0 µs | n/a | n/a | 16.1 µs | 17.3 µs | 569.7 µs |
-| fullwidth-chat (280 chars: one full-width match) | **8.24 µs** | 11.4 µs | n/a | n/a | differs | differs | differs |
-| invisible-chat (280 chars: one match split by a zero-width space) | **10.1 µs** | 47.0 µs | n/a | n/a | differs | differs | 669.3 µs |
-| separator-chat (280 chars: one match spelled with hyphens) | differs | 27.6 µs | n/a | n/a | **16.3 µs** | differs | 618.2 µs |
+| clean-short (32 chars: clean ASCII) | **0.13 µs** | 0.43 µs | n/a | n/a | 2.20 µs | 14.5 µs | 284.2 µs |
+| clean-chat (280 chars: clean ASCII) | **0.62 µs** | 2.31 µs | n/a | n/a | 14.8 µs | 15.3 µs | 285.6 µs |
+| match-chat (280 chars: one plain match in the middle) | **0.83 µs** | 2.68 µs | n/a | n/a | 15.1 µs | 15.6 µs | 289.5 µs |
+| leet-chat (280 chars: one leetspeak match) | **5.46 µs** | 8.05 µs | n/a | n/a | 15.3 µs | differs | 286.1 µs |
+| unicode-clean-chat (280 chars: clean, accents and emoji) | **1.61 µs** | 11.8 µs | n/a | n/a | 15.8 µs | 15.3 µs | 287.7 µs |
+| unicode-match-chat (280 chars: one match, accents and emoji) | **2.80 µs** | 15.8 µs | n/a | n/a | 15.8 µs | 15.6 µs | 294.3 µs |
+| fullwidth-chat (280 chars: one full-width match) | **7.33 µs** | 10.1 µs | n/a | n/a | differs | differs | differs |
+| invisible-chat (280 chars: one match split by a zero-width space) | **9.01 µs** | 21.2 µs | n/a | n/a | differs | differs | 287.1 µs |
+| separator-chat (280 chars: one match spelled with hyphens) | differs | **12.7 µs** | n/a | n/a | 15.2 µs | differs | 286.5 µs |
 
 #### Paragraph (4,000 characters)
 
 | Input | indonesian-badwords | indonesian-badwords + evasion | @sideid/id-profanity-filter | @sideid/id-profanity-filter + split | @fldx/sopan | censorship-id | censorship-id + smart |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| clean-paragraph (4,000 chars: clean ASCII) | **8.05 µs** | 29.4 µs | n/a | n/a | 221.6 µs | 27.2 µs | 724.5 µs |
-| unicode-clean-paragraph (4,000 chars: clean, accents and emoji) | **17.6 µs** | 182.1 µs | n/a | n/a | 222.2 µs | 27.6 µs | 741.8 µs |
-| match-start-paragraph (4,000 chars: one match at the start) | **8.28 µs** | 33.5 µs | n/a | n/a | 231.8 µs | 29.5 µs | 729.4 µs |
-| match-middle-paragraph (4,000 chars: one match at the middle) | **8.21 µs** | 33.9 µs | n/a | n/a | 241.0 µs | 29.3 µs | 707.7 µs |
-| match-end-paragraph (4,000 chars: one match at the end) | **8.13 µs** | 33.0 µs | n/a | n/a | 232.9 µs | 29.8 µs | 800.9 µs |
+| clean-paragraph (4,000 chars: clean ASCII) | **7.10 µs** | 26.7 µs | n/a | n/a | 202.4 µs | 26.8 µs | 355.7 µs |
+| unicode-clean-paragraph (4,000 chars: clean, accents and emoji) | **16.0 µs** | 154.2 µs | n/a | n/a | 214.6 µs | 26.4 µs | 360.3 µs |
+| match-start-paragraph (4,000 chars: one match at the start) | **7.29 µs** | 30.2 µs | n/a | n/a | 200.9 µs | 27.2 µs | 369.9 µs |
+| match-middle-paragraph (4,000 chars: one match at the middle) | **7.40 µs** | 30.2 µs | n/a | n/a | 201.0 µs | 27.2 µs | 356.3 µs |
+| match-end-paragraph (4,000 chars: one match at the end) | **7.38 µs** | 30.3 µs | n/a | n/a | 201.2 µs | 27.1 µs | 348.8 µs |
 
 #### Long text (64,000 characters)
 
 | Input | indonesian-badwords | indonesian-badwords + evasion | @sideid/id-profanity-filter | @sideid/id-profanity-filter + split | @fldx/sopan | censorship-id | censorship-id + smart |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| clean-long (64,000 chars: clean ASCII) | **130.6 µs** | 989.5 µs | n/a | n/a | 4.25 ms | 214.1 µs | 3.26 ms |
+| clean-long (64,000 chars: clean ASCII) | **111.5 µs** | 434.1 µs | n/a | n/a | 3.35 ms | 213.4 µs | 1.49 ms |
 
 #### Adversarial inputs
 
 | Input | indonesian-badwords | indonesian-badwords + evasion | @sideid/id-profanity-filter | @sideid/id-profanity-filter + split | @fldx/sopan | censorship-id | censorship-id + smart |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| clean-long-token (64,000 chars: one unbroken 64,000-letter token) | **67.8 µs** | 415.3 µs | n/a | n/a | 1.54 ms | 139.5 µs | 941.4 µs |
-| dense-paragraph (4,000 chars: a match every 7 characters) | **62.5 µs** | 102.9 µs | n/a | n/a | 226.0 µs | 190.7 µs | 1.15 ms |
-| bang-dense-paragraph (4,000 chars: `!` repeated (no letters)) | 6.03 µs | 24.7 µs | n/a | n/a | **5.32 µs** | 15.1 µs | 18.1 s † |
-| separator-run-paragraph (4,000 chars: letters joined by hyphens, no match) | **12.3 µs** | 48.6 µs | n/a | n/a | 78.3 µs | 17.3 µs | 382.4 µs |
+| clean-long-token (64,000 chars: one unbroken 64,000-letter token) | **60.9 µs** | 386.2 µs | n/a | n/a | 1.34 ms | 154.4 µs | 408.9 µs |
+| dense-paragraph (4,000 chars: a match every 7 characters) | **56.9 µs** | 81.0 µs | n/a | n/a | 207.6 µs | 174.0 µs | 482.4 µs |
+| bang-dense-paragraph (4,000 chars: `!` repeated (no letters)) | 6.51 µs | 20.9 µs | n/a | n/a | **4.75 µs** | 15.2 µs | 7.7 s † |
+| separator-run-paragraph (4,000 chars: letters joined by hyphens, no match) | **11.3 µs** | 43.1 µs | n/a | n/a | 72.0 µs | 15.2 µs | 361.9 µs |
 
 † Reduced protocol: one call took over 200 ms, so the cell is the median of three single calls on different inputs (not 31 calibrated batches), and only those three variants were checked against the expected result. Such a cell shows a package that degrades on that input, not a precise timing.
 
@@ -241,36 +241,33 @@ to weigh when judging this package for your workload.
 
 | Operation | Input | indonesian-badwords | Fastest other | Ratio |
 | --- | --- | ---: | --- | ---: |
-| Boolean check | bang-dense-paragraph (4,000 chars: `!` repeated (no letters)) | 7.14 µs | @fldx/sopan 5.36 µs | 1.3x |
-| Censor | bang-dense-paragraph (4,000 chars: `!` repeated (no letters)) | 7.19 µs | @fldx/sopan 5.42 µs | 1.3x |
-| Locate | bang-dense-paragraph (4,000 chars: `!` repeated (no letters)) | 6.03 µs | @fldx/sopan 5.32 µs | 1.1x |
+| Boolean check | bang-dense-paragraph (4,000 chars: `!` repeated (no letters)) | 6.46 µs | @fldx/sopan 4.74 µs | 1.4x |
+| Censor | bang-dense-paragraph (4,000 chars: `!` repeated (no letters)) | 5.63 µs | @fldx/sopan 4.77 µs | 1.2x |
+| Locate | bang-dense-paragraph (4,000 chars: `!` repeated (no letters)) | 6.51 µs | @fldx/sopan 4.75 µs | 1.4x |
 
 **Evasion policy against the other packages' opt-in modes (sopan has no separate mode)**
 
 | Operation | Input | indonesian-badwords + evasion | Fastest other | Ratio |
 | --- | --- | ---: | --- | ---: |
-| Boolean check | unicode-match-chat (280 chars: one match, accents and emoji) | 17.2 µs | @fldx/sopan 16.6 µs | 1.0x |
-| Boolean check | bang-dense-paragraph (4,000 chars: `!` repeated (no letters)) | 25.0 µs | @fldx/sopan 5.36 µs | 4.7x |
-| Censor | unicode-match-chat (280 chars: one match, accents and emoji) | 17.8 µs | @fldx/sopan 16.7 µs | 1.1x |
-| Censor | bang-dense-paragraph (4,000 chars: `!` repeated (no letters)) | 50.2 µs | @fldx/sopan 5.42 µs | 9.3x |
-| Locate | unicode-match-chat (280 chars: one match, accents and emoji) | 18.0 µs | @fldx/sopan 16.1 µs | 1.1x |
-| Locate | separator-chat (280 chars: one match spelled with hyphens) | 27.6 µs | @fldx/sopan 16.3 µs | 1.7x |
-| Locate | bang-dense-paragraph (4,000 chars: `!` repeated (no letters)) | 24.7 µs | @fldx/sopan 5.32 µs | 4.7x |
+| Boolean check | bang-dense-paragraph (4,000 chars: `!` repeated (no letters)) | 22.4 µs | @fldx/sopan 4.74 µs | 4.7x |
+| Censor | unicode-match-chat (280 chars: one match, accents and emoji) | 15.7 µs | @fldx/sopan 15.7 µs | 1.0x |
+| Censor | bang-dense-paragraph (4,000 chars: `!` repeated (no letters)) | 22.7 µs | @fldx/sopan 4.77 µs | 4.8x |
+| Locate | bang-dense-paragraph (4,000 chars: `!` repeated (no letters)) | 20.9 µs | @fldx/sopan 4.75 µs | 4.4x |
 
 **Startup, memory and bundle size: where another configuration is lower**
 
 | Measure | This package | Value | Lower in |
 | --- | --- | ---: | --- |
-| Load and construct | indonesian-badwords | 1.60 ms | censorship-id + smart 1.27 ms |
-| First clean boolean check | indonesian-badwords | 0.36 ms | @fldx/sopan 0.15 ms |
-| Retained JS heap after load | indonesian-badwords | 0.2 MiB | @fldx/sopan 0.1 MiB; censorship-id 0.1 MiB |
-| Load and construct | indonesian-badwords + evasion | 4.98 ms | censorship-id + smart 1.27 ms; @fldx/sopan 1.66 ms; censorship-id 1.96 ms; @sideid/id-profanity-filter 2.69 ms |
-| First clean boolean check | indonesian-badwords + evasion | 2.11 ms | @fldx/sopan 0.15 ms; censorship-id 0.88 ms |
-| Retained JS heap after load | indonesian-badwords + evasion | 0.6 MiB | @fldx/sopan 0.1 MiB; censorship-id 0.1 MiB; censorship-id + smart 0.2 MiB |
-| Bundle, minified | indonesian-badwords (default import) | 40,709 B | @fldx/sopan 3,553 B; censorship-id 8,641 B |
-| Bundle, gzip level 9 | indonesian-badwords (default import) | 14,223 B | @fldx/sopan 1,622 B; censorship-id 2,006 B; @sideid/id-profanity-filter 13,142 B |
-| Bundle, minified | indonesian-badwords + evasion + fuzzy | 72,916 B | @fldx/sopan 3,553 B; censorship-id 8,641 B; @sideid/id-profanity-filter 63,083 B |
-| Bundle, gzip level 9 | indonesian-badwords + evasion + fuzzy | 24,932 B | @fldx/sopan 1,622 B; censorship-id 2,006 B; @sideid/id-profanity-filter 13,142 B |
+| Load and construct | indonesian-badwords | 1.98 ms | censorship-id + smart 0.97 ms; censorship-id 1.00 ms; @fldx/sopan 1.33 ms |
+| First clean boolean check | indonesian-badwords | 0.86 ms | @fldx/sopan 0.13 ms; censorship-id 0.60 ms |
+| Retained JS heap after load | indonesian-badwords | 0.3 MiB | @fldx/sopan 0.1 MiB; censorship-id 0.1 MiB; censorship-id + smart 0.2 MiB |
+| Load and construct | indonesian-badwords + evasion | 4.85 ms | censorship-id + smart 0.97 ms; censorship-id 1.00 ms; @fldx/sopan 1.33 ms; @sideid/id-profanity-filter + split 2.10 ms; @sideid/id-profanity-filter 2.11 ms |
+| First clean boolean check | indonesian-badwords + evasion | 2.81 ms | @fldx/sopan 0.13 ms; censorship-id 0.60 ms |
+| Retained JS heap after load | indonesian-badwords + evasion | 0.8 MiB | @fldx/sopan 0.1 MiB; censorship-id 0.1 MiB; censorship-id + smart 0.2 MiB |
+| Bundle, minified | indonesian-badwords (default import) | 50,453 B | @fldx/sopan 3,553 B; censorship-id 8,641 B |
+| Bundle, gzip level 9 | indonesian-badwords (default import) | 17,391 B | @fldx/sopan 1,622 B; censorship-id 2,006 B; @sideid/id-profanity-filter 13,142 B |
+| Bundle, minified | indonesian-badwords + evasion + fuzzy | 84,753 B | @fldx/sopan 3,553 B; censorship-id 8,641 B; @sideid/id-profanity-filter 63,083 B |
+| Bundle, gzip level 9 | indonesian-badwords + evasion + fuzzy | 28,634 B | @fldx/sopan 1,622 B; censorship-id 2,006 B; @sideid/id-profanity-filter 13,142 B |
 <!-- benchmarks:end slower -->
 
 ## Correctness
@@ -386,7 +383,7 @@ the limits first; they decide how much the numbers can support.
   the intervals are not evidence that one package is better.
 
 <!-- benchmarks:begin accuracyCorpus -->
-Corpus: `evaluation/corpus.json`, SHA-256 `5e6277f580d42cab4df46f611ba9f8ba6634c038e8058763668ce0802d9ba4fc`: 142 cases, of which 137 are scored (flag or benign) and 5 are `uncertain` and never scored. Labels: The maintainer, as a single native-speaker reviewer.
+Corpus: `evaluation/corpus.json`, SHA-256 `b4b35fd0c2d7e408d31c83bec92af5f897017116ff99d51bec04782e73b70c7f`: 158 cases, of which 152 are scored (flag or benign) and 6 are `uncertain` and never scored. Labels: The maintainer, as a single native-speaker reviewer.
 <!-- benchmarks:end accuracyCorpus -->
 
 The corpus hash is stored in `benchmarks/comparison.json`; `npm run benchmark:compare --
@@ -398,18 +395,18 @@ The holdout is 30% of the case families, chosen by a pinned, salted hash; the pr
 tuning on it (rule T8), so it is the figure to read first.
 
 <!-- benchmarks:begin accuracyHoldout -->
-Scored cases: 26 flag, 15 benign.
+Scored cases: 26 flag, 20 benign.
 
 | Configuration | Precision | Recall | Benign false-positive rate | Span recall |
 | --- | --- | --- | --- | --- |
-| indonesian-badwords | 86% (67%–95%) 19/22 | 73% (54%–86%) 19/26 | 20% (7%–45%) 3/15 | 74% (55%–87%) 20/27 |
-| indonesian-badwords + evasion | 86% (67%–95%) 19/22 | 73% (54%–86%) 19/26 | 20% (7%–45%) 3/15 | 74% (55%–87%) 20/27 |
-| indonesian-badwords + README `tolerant` | 73% (54%–86%) 19/26 | 73% (54%–86%) 19/26 | 47% (25%–70%) 7/15 | 74% (55%–87%) 20/27 |
-| @sideid/id-profanity-filter | 88% (64%–97%) 14/16 | 54% (35%–71%) 14/26 | 13% (4%–38%) 2/15 | n/a |
-| @sideid/id-profanity-filter + split | 81% (60%–92%) 17/21 | 65% (46%–81%) 17/26 | 27% (11%–52%) 4/15 | n/a |
-| @fldx/sopan | 86% (60%–96%) 12/14 | 46% (29%–65%) 12/26 | 13% (4%–38%) 2/15 | 44% (28%–63%) 12/27 |
-| censorship-id | 89% (56%–98%) 8/9 † | 31% (17%–50%) 8/26 | 7% (1%–30%) 1/15 | 30% (16%–48%) 8/27 |
-| censorship-id + smart | 92% (65%–99%) 11/12 | 42% (26%–61%) 11/26 | 7% (1%–30%) 1/15 | 41% (25%–59%) 11/27 |
+| indonesian-badwords | 95% (76%–99%) 19/20 | 73% (54%–86%) 19/26 | 5% (1%–24%) 1/20 | 74% (55%–87%) 20/27 |
+| indonesian-badwords + evasion | 95% (76%–99%) 19/20 | 73% (54%–86%) 19/26 | 5% (1%–24%) 1/20 | 74% (55%–87%) 20/27 |
+| indonesian-badwords + README `tolerant` | 79% (60%–91%) 19/24 | 73% (54%–86%) 19/26 | 25% (11%–47%) 5/20 | 74% (55%–87%) 20/27 |
+| @sideid/id-profanity-filter | 82% (59%–94%) 14/17 | 54% (35%–71%) 14/26 | 15% (5%–36%) 3/20 | n/a |
+| @sideid/id-profanity-filter + split | 71% (51%–85%) 17/24 | 65% (46%–81%) 17/26 | 35% (18%–57%) 7/20 | n/a |
+| @fldx/sopan | 86% (60%–96%) 12/14 | 46% (29%–65%) 12/26 | 10% (3%–30%) 2/20 | 44% (28%–63%) 12/27 |
+| censorship-id | 89% (56%–98%) 8/9 † | 31% (17%–50%) 8/26 | 5% (1%–24%) 1/20 | 30% (16%–48%) 8/27 |
+| censorship-id + smart | 92% (65%–99%) 11/12 | 42% (26%–61%) 11/26 | 5% (1%–24%) 1/20 | 41% (25%–59%) 11/27 |
 <!-- benchmarks:end accuracyHoldout -->
 
 ### All scored cases
@@ -418,18 +415,18 @@ Dev and holdout together. The protocol says changes to this package are designed
 against the dev split, so this figure is less independent of the package than the holdout.
 
 <!-- benchmarks:begin accuracyAll -->
-Scored cases: 81 flag, 56 benign.
+Scored cases: 85 flag, 67 benign.
 
 | Configuration | Precision | Recall | Benign false-positive rate | Span recall | Uncertain cases flagged |
 | --- | --- | --- | --- | --- | --- |
-| indonesian-badwords | 78% (67%–86%) 56/72 | 69% (58%–78%) 56/81 | 29% (18%–41%) 16/56 | 70% (59%–78%) 57/82 | 4 of 5 |
-| indonesian-badwords + evasion | 79% (69%–87%) 60/76 | 74% (64%–82%) 60/81 | 29% (18%–41%) 16/56 | 73% (63%–82%) 60/82 | 4 of 5 |
-| indonesian-badwords + README `tolerant` | 68% (58%–77%) 64/94 | 79% (69%–86%) 64/81 | 54% (41%–66%) 30/56 | 79% (69%–87%) 65/82 | 5 of 5 |
-| @sideid/id-profanity-filter | 72% (58%–83%) 36/50 | 44% (34%–55%) 36/81 | 25% (16%–38%) 14/56 | n/a | 4 of 5 |
-| @sideid/id-profanity-filter + split | 67% (56%–77%) 49/73 | 60% (50%–70%) 49/81 | 43% (31%–56%) 24/56 | n/a | 5 of 5 |
-| @fldx/sopan | 70% (58%–80%) 44/63 | 54% (44%–65%) 44/81 | 34% (23%–47%) 19/56 | 52% (42%–63%) 43/82 | 5 of 5 |
-| censorship-id | 69% (51%–83%) 20/29 | 25% (17%–35%) 20/81 | 16% (9%–28%) 9/56 | 23% (15%–33%) 19/82 | 4 of 5 |
-| censorship-id + smart | 77% (62%–87%) 30/39 | 37% (27%–48%) 30/81 | 16% (9%–28%) 9/56 | 35% (26%–46%) 29/82 | 4 of 5 |
+| indonesian-badwords | 82% (71%–90%) 51/62 | 60% (49%–70%) 51/85 | 16% (9%–27%) 11/67 | 60% (50%–70%) 52/86 | 4 of 6 |
+| indonesian-badwords + evasion | 83% (73%–90%) 55/66 | 65% (54%–74%) 55/85 | 16% (9%–27%) 11/67 | 64% (53%–73%) 55/86 | 4 of 6 |
+| indonesian-badwords + README `tolerant` | 70% (60%–78%) 63/90 | 74% (64%–82%) 63/85 | 40% (29%–52%) 27/67 | 73% (63%–81%) 63/86 | 5 of 6 |
+| @sideid/id-profanity-filter | 71% (58%–82%) 37/52 | 44% (34%–54%) 37/85 | 22% (14%–34%) 15/67 | n/a | 4 of 6 |
+| @sideid/id-profanity-filter + split | 63% (52%–73%) 50/79 | 59% (48%–69%) 50/85 | 43% (32%–55%) 29/67 | n/a | 5 of 6 |
+| @fldx/sopan | 70% (58%–79%) 48/69 | 56% (46%–67%) 48/85 | 31% (22%–43%) 21/67 | 55% (44%–65%) 47/86 | 5 of 6 |
+| censorship-id | 67% (49%–81%) 20/30 | 24% (16%–34%) 20/85 | 15% (8%–25%) 10/67 | 22% (15%–32%) 19/86 | 4 of 6 |
+| censorship-id + smart | 77% (63%–87%) 34/44 | 40% (30%–51%) 34/85 | 15% (8%–25%) 10/67 | 38% (29%–49%) 33/86 | 4 of 6 |
 <!-- benchmarks:end accuracyAll -->
 
 ### Where another configuration does better
@@ -440,15 +437,10 @@ the intervals shown are within the noise of this small corpus.
 <!-- benchmarks:begin accuracyBetter -->
 | Split | Configuration | Better than this package's default on |
 | --- | --- | --- |
-| holdout | @sideid/id-profanity-filter | higher precision (88% against 86%); lower benign false-positive rate (13% against 20%) |
-| holdout | @fldx/sopan | lower benign false-positive rate (13% against 20%) |
-| holdout | censorship-id | higher precision (89% against 86%); lower benign false-positive rate (7% against 20%) |
-| holdout | censorship-id + smart | higher precision (92% against 86%); lower benign false-positive rate (7% against 20%) |
-| all cases | indonesian-badwords + evasion | higher recall (74% against 69%); higher precision (79% against 78%) |
-| all cases | indonesian-badwords + README `tolerant` | higher recall (79% against 69%) |
-| all cases | @sideid/id-profanity-filter | lower benign false-positive rate (25% against 29%) |
-| all cases | censorship-id | lower benign false-positive rate (16% against 29%) |
-| all cases | censorship-id + smart | lower benign false-positive rate (16% against 29%) |
+| all cases | indonesian-badwords + evasion | higher recall (65% against 60%); higher precision (83% against 82%) |
+| all cases | indonesian-badwords + README `tolerant` | higher recall (74% against 60%) |
+| all cases | censorship-id | lower benign false-positive rate (15% against 16%) |
+| all cases | censorship-id + smart | lower benign false-positive rate (15% against 16%) |
 <!-- benchmarks:end accuracyBetter -->
 
 ## Bundle size
@@ -463,10 +455,10 @@ gzips to 13,099 B (rather than 13,022 B) with the zlib of Node.js 22 and 24, so
 read gzip figures as accurate to about one percent.
 
 <!-- benchmarks:begin bundles -->
-| Import | Minified | Gzip level 9 (zlib 1.3.2) |
+| Import | Minified | Gzip level 9 (zlib 1.4) |
 | --- | ---: | ---: |
-| indonesian-badwords (default import) | 40,709 B (39.8 KB) | 14,223 B (13.9 KB) |
-| indonesian-badwords + evasion + fuzzy | 72,916 B (71.2 KB) | 24,932 B (24.3 KB) |
+| indonesian-badwords (default import) | 50,453 B (49.3 KB) | 17,391 B (17.0 KB) |
+| indonesian-badwords + evasion + fuzzy | 84,753 B (82.8 KB) | 28,634 B (28.0 KB) |
 | @sideid/id-profanity-filter | 63,083 B (61.6 KB) | 13,142 B (12.8 KB) |
 | @fldx/sopan | 3,553 B (3.5 KB) | 1,622 B (1.6 KB) |
 | censorship-id | 8,641 B (8.4 KB) | 2,006 B (2.0 KB) |
@@ -486,13 +478,13 @@ workloads of the run; it is not the memory cost of the library alone.
 <!-- benchmarks:begin startup -->
 | Package | Load and construct | First clean boolean check (own call) | Retained JS heap after load | Process peak RSS |
 | --- | ---: | ---: | ---: | ---: |
-| indonesian-badwords | 1.60 ms | 0.36 ms | 0.2 MiB | 197 MiB |
-| indonesian-badwords + evasion | 4.98 ms | 2.11 ms | 0.6 MiB | 197 MiB |
-| @sideid/id-profanity-filter | 2.69 ms | 5.59 ms | 1.2 MiB | 188 MiB |
-| @sideid/id-profanity-filter + split | 6.69 ms | 36.86 ms | 2.6 MiB | 208 MiB |
-| @fldx/sopan | 1.66 ms | 0.15 ms | 0.1 MiB | 184 MiB |
-| censorship-id | 1.96 ms | 0.88 ms | 0.1 MiB | 186 MiB |
-| censorship-id + smart | 1.27 ms | 7.15 ms | 0.2 MiB | 187 MiB |
+| indonesian-badwords | 1.98 ms | 0.86 ms | 0.3 MiB | 201 MiB |
+| indonesian-badwords + evasion | 4.85 ms | 2.81 ms | 0.8 MiB | 212 MiB |
+| @sideid/id-profanity-filter | 2.11 ms | 4.41 ms | 1.2 MiB | 193 MiB |
+| @sideid/id-profanity-filter + split | 2.10 ms | 26.65 ms | 2.6 MiB | 212 MiB |
+| @fldx/sopan | 1.33 ms | 0.13 ms | 0.1 MiB | 189 MiB |
+| censorship-id | 1.00 ms | 0.60 ms | 0.1 MiB | 189 MiB |
+| censorship-id + smart | 0.97 ms | 6.06 ms | 0.2 MiB | 189 MiB |
 <!-- benchmarks:end startup -->
 
 ## Features

@@ -24,6 +24,7 @@ export interface EvasionPlan {
     readonly gaps: ReadonlySet<number>; readonly mappings: ReadonlyMap<number, number>;
     readonly maxGap: number; readonly maxGaps: number; readonly extra: number; readonly maxRepeats: number;
     readonly maxConfusables: number; readonly requireAsciiLetter: boolean;
+    readonly leet: ReadonlyMap<number, number>; readonly maxFolds: number;
     readonly maxInputLength: number; readonly maxStates: number; readonly maxSteps: number;
     readonly maxCompileStates: number; readonly maxDictionaryLength: number;
     /** Internal test hook: `false` disables sound prefilters so differential tests can scan exhaustively. */

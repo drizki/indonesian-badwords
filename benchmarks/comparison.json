@@ -1,24 +1,24 @@
 {
  "schema": 2,
- "date": "2026-10-30",
+ "date": "2026-12-07",
  "pinsCheckedOn": "2026-10-30",
  "quick": false,
  "command": "npm run benchmark:compare -- --write",
  "environment": {
-  "node": "v26.10.0",
-  "v8": "14.6.202.34-node.34",
-  "zlib": "1.3.2",
-  "os": "Linux 7.2.6-arch2-1",
+  "node": "v26.13.1",
+  "v8": "14.6.202.34-node.40",
+  "zlib": "1.4",
+  "os": "Linux 7.3.6-arch1-1",
   "architecture": "x64",
   "cpuModel": "AMD Ryzen 7 9700X 8-Core Processor",
   "cpuCount": 16,
-  "libraryVersion": "2.7.0",
+  "libraryVersion": "2.8.0",
   "build": "built from the repository working tree"
  },
  "packages": [
   {
    "package": "indonesian-badwords",
-   "version": "2.7.0"
+   "version": "2.8.0"
   },
   {
    "package": "@sideid/id-profanity-filter",
@@ -340,10 +340,10 @@
   "accuracy": {
    "corpus": {
     "file": "evaluation/corpus.json",
-    "sha256": "5e6277f580d42cab4df46f611ba9f8ba6634c038e8058763668ce0802d9ba4fc",
-    "cases": 142,
-    "scored": 137,
-    "uncertain": 5,
+    "sha256": "b4b35fd0c2d7e408d31c83bec92af5f897017116ff99d51bec04782e73b70c7f",
+    "cases": 158,
+    "scored": 152,
+    "uncertain": 6,
     "labelledBy": "The maintainer, as a single native-speaker reviewer"
    },
    "adapters": {
@@ -388,50 +388,50 @@
     "clean-short": {
      "id": "clean-short",
      "status": "measured",
-     "medianUs": 0.09261,
-     "p95Us": 0.1157
+     "medianUs": 0.0901,
+     "p95Us": 0.09893
     },
     "clean-chat": {
      "id": "clean-chat",
      "status": "measured",
-     "medianUs": 0.4442,
-     "p95Us": 0.4693
+     "medianUs": 0.3993,
+     "p95Us": 0.4206
     },
     "match-chat": {
      "id": "match-chat",
      "status": "measured",
-     "medianUs": 0.3208,
-     "p95Us": 0.3454
+     "medianUs": 0.3113,
+     "p95Us": 0.3213
     },
     "leet-chat": {
      "id": "leet-chat",
      "status": "measured",
-     "medianUs": 4.141,
-     "p95Us": 4.237
+     "medianUs": 3.704,
+     "p95Us": 3.898
     },
     "unicode-clean-chat": {
      "id": "unicode-clean-chat",
      "status": "measured",
-     "medianUs": 1.602,
-     "p95Us": 1.634
+     "medianUs": 1.446,
+     "p95Us": 1.522
     },
     "unicode-match-chat": {
      "id": "unicode-match-chat",
      "status": "measured",
-     "medianUs": 2.523,
-     "p95Us": 2.644
+     "medianUs": 2.334,
+     "p95Us": 2.373
     },
     "fullwidth-chat": {
      "id": "fullwidth-chat",
      "status": "measured",
-     "medianUs": 6.319,
-     "p95Us": 6.654
+     "medianUs": 5.621,
+     "p95Us": 6.551
     },
     "invisible-chat": {
      "id": "invisible-chat",
      "status": "measured",
-     "medianUs": 8.268,
-     "p95Us": 8.441
+     "medianUs": 7.31,
+     "p95Us": 8.29
     },
     "separator-chat": {
      "id": "separator-chat",
@@ -454,112 +454,112 @@
     "clean-paragraph": {
      "id": "clean-paragraph",
      "status": "measured",
-     "medianUs": 5.399,
-     "p95Us": 5.673
+     "medianUs": 4.779,
+     "p95Us": 5.429
     },
     "unicode-clean-paragraph": {
      "id": "unicode-clean-paragraph",
      "status": "measured",
-     "medianUs": 16.27,
-     "p95Us": 17.09
+     "medianUs": 14.62,
+     "p95Us": 14.79
     },
     "match-start-paragraph": {
      "id": "match-start-paragraph",
      "status": "measured",
-     "medianUs": 1.744,
-     "p95Us": 1.865
+     "medianUs": 1.57,
+     "p95Us": 1.639
     },
     "match-middle-paragraph": {
      "id": "match-middle-paragraph",
      "status": "measured",
-     "medianUs": 3.527,
-     "p95Us": 3.751
+     "medianUs": 3.174,
+     "p95Us": 3.284
     },
     "match-end-paragraph": {
      "id": "match-end-paragraph",
      "status": "measured",
-     "medianUs": 5.281,
-     "p95Us": 5.374
+     "medianUs": 4.751,
+     "p95Us": 4.958
     },
     "clean-long": {
      "id": "clean-long",
      "status": "measured",
-     "medianUs": 86.15,
-     "p95Us": 89.33
+     "medianUs": 76.76,
+     "p95Us": 85.01
     },
     "clean-long-token": {
      "id": "clean-long-token",
      "status": "measured",
-     "medianUs": 66.92,
-     "p95Us": 69.18
+     "medianUs": 59.07,
+     "p95Us": 61.07
     },
     "dense-paragraph": {
      "id": "dense-paragraph",
      "status": "measured",
-     "medianUs": 1.743,
-     "p95Us": 1.772
+     "medianUs": 1.574,
+     "p95Us": 1.599
     },
     "bang-dense-paragraph": {
      "id": "bang-dense-paragraph",
      "status": "measured",
-     "medianUs": 7.139,
-     "p95Us": 7.226
+     "medianUs": 6.457,
+     "p95Us": 6.518
     },
     "separator-run-paragraph": {
      "id": "separator-run-paragraph",
      "status": "measured",
-     "medianUs": 4.238,
-     "p95Us": 4.644
+     "medianUs": 3.948,
+     "p95Us": 4.153
     }
    },
    "censor": {
     "clean-short": {
      "id": "clean-short",
      "status": "measured",
-     "medianUs": 0.1045,
-     "p95Us": 0.1057
+     "medianUs": 0.1071,
+     "p95Us": 0.1118
     },
     "clean-chat": {
      "id": "clean-chat",
      "status": "measured",
-     "medianUs": 0.45,
-     "p95Us": 0.4754
+     "medianUs": 0.4369,
+     "p95Us": 0.4555
     },
     "match-chat": {
      "id": "match-chat",
      "status": "measured",
-     "medianUs": 0.4786,
-     "p95Us": 0.5361
+     "medianUs": 0.4624,
+     "p95Us": 0.4676
     },
     "leet-chat": {
      "id": "leet-chat",
      "status": "measured",
-     "medianUs": 5.58,
-     "p95Us": 5.823
+     "medianUs": 5.677,
+     "p95Us": 5.786
     },
     "unicode-clean-chat": {
      "id": "unicode-clean-chat",
      "status": "measured",
-     "medianUs": 1.589,
-     "p95Us": 1.633
+     "medianUs": 1.471,
+     "p95Us": 1.641
     },
     "unicode-match-chat": {
      "id": "unicode-match-chat",
      "status": "measured",
-     "medianUs": 3.154,
-     "p95Us": 3.358
+     "medianUs": 2.852,
+     "p95Us": 3.077
     },
     "fullwidth-chat": {
      "id": "fullwidth-chat",
      "status": "measured",
-     "medianUs": 7.734,
-     "p95Us": 7.959
+     "medianUs": 7.419,
+     "p95Us": 7.539
     },
     "invisible-chat": {
      "id": "invisible-chat",
      "status": "measured",
-     "medianUs": 9.829,
-     "p95Us": 10.48
+     "medianUs": 9.178,
+     "p95Us": 9.424
     },
     "separator-chat": {
      "id": "separator-chat",
@@ -582,112 +582,112 @@
     "clean-paragraph": {
      "id": "clean-paragraph",
      "status": "measured",
-     "medianUs": 5.367,
-     "p95Us": 5.635
+     "medianUs": 4.845,
+     "p95Us": 4.923
     },
     "unicode-clean-paragraph": {
      "id": "unicode-clean-paragraph",
      "status": "measured",
-     "medianUs": 16.15,
-     "p95Us": 16.49
+     "medianUs": 14.69,
+     "p95Us": 15.12
     },
     "match-start-paragraph": {
      "id": "match-start-paragraph",
      "status": "measured",
-     "medianUs": 5.312,
-     "p95Us": 5.409
+     "medianUs": 4.927,
+     "p95Us": 5.195
     },
     "match-middle-paragraph": {
      "id": "match-middle-paragraph",
      "status": "measured",
-     "medianUs": 5.217,
-     "p95Us": 5.333
+     "medianUs": 4.938,
+     "p95Us": 4.992
     },
     "match-end-paragraph": {
      "id": "match-end-paragraph",
      "status": "measured",
-     "medianUs": 5.357,
-     "p95Us": 6.264
+     "medianUs": 4.922,
+     "p95Us": 5.019
     },
     "clean-long": {
      "id": "clean-long",
      "status": "measured",
-     "medianUs": 84.33,
-     "p95Us": 103.1
+     "medianUs": 76.68,
+     "p95Us": 77.95
     },
     "clean-long-token": {
      "id": "clean-long-token",
      "status": "measured",
-     "medianUs": 68,
-     "p95Us": 80.37
+     "medianUs": 59.15,
+     "p95Us": 59.69
     },
     "dense-paragraph": {
      "id": "dense-paragraph",
      "status": "measured",
-     "medianUs": 7.943,
-     "p95Us": 8.66
+     "medianUs": 7.155,
+     "p95Us": 7.23
     },
     "bang-dense-paragraph": {
      "id": "bang-dense-paragraph",
      "status": "measured",
-     "medianUs": 7.187,
-     "p95Us": 7.685
+     "medianUs": 5.625,
+     "p95Us": 5.647
     },
     "separator-run-paragraph": {
      "id": "separator-run-paragraph",
      "status": "measured",
-     "medianUs": 4.295,
-     "p95Us": 4.889
+     "medianUs": 4.008,
+     "p95Us": 4.051
     }
    },
    "locate": {
     "clean-short": {
      "id": "clean-short",
      "status": "measured",
-     "medianUs": 0.1247,
-     "p95Us": 0.1306
+     "medianUs": 0.1296,
+     "p95Us": 0.1337
     },
     "clean-chat": {
      "id": "clean-chat",
      "status": "measured",
-     "medianUs": 0.6347,
-     "p95Us": 0.6675
+     "medianUs": 0.619,
+     "p95Us": 0.6299
     },
     "match-chat": {
      "id": "match-chat",
      "status": "measured",
-     "medianUs": 0.7929,
-     "p95Us": 0.8363
+     "medianUs": 0.8332,
+     "p95Us": 0.8529
     },
     "leet-chat": {
      "id": "leet-chat",
      "status": "measured",
-     "medianUs": 6,
-     "p95Us": 6.523
+     "medianUs": 5.46,
+     "p95Us": 5.572
     },
     "unicode-clean-chat": {
      "id": "unicode-clean-chat",
      "status": "measured",
-     "medianUs": 1.775,
-     "p95Us": 1.852
+     "medianUs": 1.611,
+     "p95Us": 1.637
     },
     "unicode-match-chat": {
      "id": "unicode-match-chat",
      "status": "measured",
-     "medianUs": 3.08,
-     "p95Us": 5.416
+     "medianUs": 2.802,
+     "p95Us": 2.933
     },
     "fullwidth-chat": {
      "id": "fullwidth-chat",
      "status": "measured",
-     "medianUs": 8.237,
-     "p95Us": 9.049
+     "medianUs": 7.332,
+     "p95Us": 7.601
     },
     "invisible-chat": {
      "id": "invisible-chat",
      "status": "measured",
-     "medianUs": 10.12,
-     "p95Us": 10.68
+     "medianUs": 9.01,
+     "p95Us": 9.289
     },
     "separator-chat": {
      "id": "separator-chat",
@@ -710,62 +710,62 @@
     "clean-paragraph": {
      "id": "clean-paragraph",
      "status": "measured",
-     "medianUs": 8.055,
-     "p95Us": 9.249
+     "medianUs": 7.096,
+     "p95Us": 7.326
     },
     "unicode-clean-paragraph": {
      "id": "unicode-clean-paragraph",
      "status": "measured",
-     "medianUs": 17.55,
-     "p95Us": 21.19
+     "medianUs": 15.99,
+     "p95Us": 16.92
     },
     "match-start-paragraph": {
      "id": "match-start-paragraph",
      "status": "measured",
-     "medianUs": 8.278,
-     "p95Us": 8.655
+     "medianUs": 7.29,
+     "p95Us": 7.496
     },
     "match-middle-paragraph": {
      "id": "match-middle-paragraph",
      "status": "measured",
-     "medianUs": 8.212,
-     "p95Us": 10.24
+     "medianUs": 7.397,
+     "p95Us": 8.019
     },
     "match-end-paragraph": {
      "id": "match-end-paragraph",
      "status": "measured",
-     "medianUs": 8.126,
-     "p95Us": 8.217
+     "medianUs": 7.384,
+     "p95Us": 8.366
     },
     "clean-long": {
      "id": "clean-long",
      "status": "measured",
-     "medianUs": 130.6,
-     "p95Us": 139.7
+     "medianUs": 111.5,
+     "p95Us": 116.1
     },
     "clean-long-token": {
      "id": "clean-long-token",
      "status": "measured",
-     "medianUs": 67.76,
-     "p95Us": 68.6
+     "medianUs": 60.92,
+     "p95Us": 61.4
     },
     "dense-paragraph": {
      "id": "dense-paragraph",
      "status": "measured",
-     "medianUs": 62.49,
-     "p95Us": 104.8
+     "medianUs": 56.9,
+     "p95Us": 57.99
     },
     "bang-dense-paragraph": {
      "id": "bang-dense-paragraph",
      "status": "measured",
-     "medianUs": 6.032,
-     "p95Us": 7.386
+     "medianUs": 6.51,
+     "p95Us": 6.568
     },
     "separator-run-paragraph": {
      "id": "separator-run-paragraph",
      "status": "measured",
-     "medianUs": 12.3,
-     "p95Us": 12.71
+     "medianUs": 11.29,
+     "p95Us": 11.33
     }
    }
   },
@@ -774,348 +774,348 @@
     "clean-short": {
      "id": "clean-short",
      "status": "measured",
-     "medianUs": 0.3694,
-     "p95Us": 0.4172
+     "medianUs": 0.3791,
+     "p95Us": 0.3939
     },
     "clean-chat": {
      "id": "clean-chat",
      "status": "measured",
-     "medianUs": 2.349,
-     "p95Us": 3.103
+     "medianUs": 2.059,
+     "p95Us": 2.096
     },
     "match-chat": {
      "id": "match-chat",
      "status": "measured",
-     "medianUs": 2.688,
-     "p95Us": 3.011
+     "medianUs": 2.309,
+     "p95Us": 2.324
     },
     "leet-chat": {
      "id": "leet-chat",
      "status": "measured",
-     "medianUs": 7.57,
-     "p95Us": 8.843
+     "medianUs": 6.549,
+     "p95Us": 6.744
     },
     "unicode-clean-chat": {
      "id": "unicode-clean-chat",
      "status": "measured",
-     "medianUs": 13.45,
-     "p95Us": 14.73
+     "medianUs": 12.05,
+     "p95Us": 12.23
     },
     "unicode-match-chat": {
      "id": "unicode-match-chat",
      "status": "measured",
-     "medianUs": 17.17,
-     "p95Us": 18.49
+     "medianUs": 15.37,
+     "p95Us": 16.01
     },
     "fullwidth-chat": {
      "id": "fullwidth-chat",
      "status": "measured",
-     "medianUs": 9.414,
-     "p95Us": 10.9
+     "medianUs": 8.348,
+     "p95Us": 8.451
     },
     "invisible-chat": {
      "id": "invisible-chat",
      "status": "measured",
-     "medianUs": 21.78,
-     "p95Us": 22.98
+     "medianUs": 19.52,
+     "p95Us": 19.82
     },
     "separator-chat": {
      "id": "separator-chat",
      "status": "measured",
-     "medianUs": 10.72,
-     "p95Us": 11.65
+     "medianUs": 9.466,
+     "p95Us": 9.768
     },
     "clean-paragraph": {
      "id": "clean-paragraph",
      "status": "measured",
-     "medianUs": 29.48,
-     "p95Us": 31.06
+     "medianUs": 26.04,
+     "p95Us": 26.41
     },
     "unicode-clean-paragraph": {
      "id": "unicode-clean-paragraph",
      "status": "measured",
-     "medianUs": 176.4,
-     "p95Us": 192.2
+     "medianUs": 154.7,
+     "p95Us": 161.9
     },
     "match-start-paragraph": {
      "id": "match-start-paragraph",
      "status": "measured",
-     "medianUs": 28.02,
-     "p95Us": 46.97
+     "medianUs": 23.33,
+     "p95Us": 23.79
     },
     "match-middle-paragraph": {
      "id": "match-middle-paragraph",
      "status": "measured",
-     "medianUs": 28.41,
-     "p95Us": 29.38
+     "medianUs": 26.54,
+     "p95Us": 27.11
     },
     "match-end-paragraph": {
      "id": "match-end-paragraph",
      "status": "measured",
-     "medianUs": 33.96,
-     "p95Us": 36.35
+     "medianUs": 29.41,
+     "p95Us": 31.05
     },
     "clean-long": {
      "id": "clean-long",
      "status": "measured",
-     "medianUs": 467.2,
-     "p95Us": 523
+     "medianUs": 414.2,
+     "p95Us": 439.9
     },
     "clean-long-token": {
      "id": "clean-long-token",
      "status": "measured",
-     "medianUs": 391.4,
-     "p95Us": 420.7
+     "medianUs": 358.7,
+     "p95Us": 378.1
     },
     "dense-paragraph": {
      "id": "dense-paragraph",
      "status": "measured",
-     "medianUs": 28.27,
-     "p95Us": 28.75
+     "medianUs": 26.35,
+     "p95Us": 26.52
     },
     "bang-dense-paragraph": {
      "id": "bang-dense-paragraph",
      "status": "measured",
-     "medianUs": 24.98,
-     "p95Us": 25.82
+     "medianUs": 22.39,
+     "p95Us": 22.56
     },
     "separator-run-paragraph": {
      "id": "separator-run-paragraph",
      "status": "measured",
-     "medianUs": 46.76,
-     "p95Us": 49.51
+     "medianUs": 42.81,
+     "p95Us": 43.87
     }
    },
    "censor": {
     "clean-short": {
      "id": "clean-short",
      "status": "measured",
-     "medianUs": 0.3514,
-     "p95Us": 0.3557
+     "medianUs": 0.3828,
+     "p95Us": 0.3856
     },
     "clean-chat": {
      "id": "clean-chat",
      "status": "measured",
-     "medianUs": 2.117,
-     "p95Us": 2.288
+     "medianUs": 1.977,
+     "p95Us": 1.988
     },
     "match-chat": {
      "id": "match-chat",
      "status": "measured",
-     "medianUs": 2.53,
-     "p95Us": 2.681
+     "medianUs": 2.293,
+     "p95Us": 2.314
     },
     "leet-chat": {
      "id": "leet-chat",
      "status": "measured",
-     "medianUs": 8.495,
-     "p95Us": 9.487
+     "medianUs": 8.326,
+     "p95Us": 8.876
     },
     "unicode-clean-chat": {
      "id": "unicode-clean-chat",
      "status": "measured",
-     "medianUs": 12.96,
-     "p95Us": 13.53
+     "medianUs": 11.71,
+     "p95Us": 11.76
     },
     "unicode-match-chat": {
      "id": "unicode-match-chat",
      "status": "measured",
-     "medianUs": 17.75,
-     "p95Us": 18.77
+     "medianUs": 15.71,
+     "p95Us": 16.57
     },
     "fullwidth-chat": {
      "id": "fullwidth-chat",
      "status": "measured",
-     "medianUs": 10.76,
-     "p95Us": 11.43
+     "medianUs": 10.12,
+     "p95Us": 10.38
     },
     "invisible-chat": {
      "id": "invisible-chat",
      "status": "measured",
-     "medianUs": 23.14,
-     "p95Us": 25.66
+     "medianUs": 21.15,
+     "p95Us": 21.75
     },
     "separator-chat": {
      "id": "separator-chat",
      "status": "measured",
-     "medianUs": 14.76,
-     "p95Us": 18.12
+     "medianUs": 12.04,
+     "p95Us": 13.82
     },
     "clean-paragraph": {
      "id": "clean-paragraph",
      "status": "measured",
-     "medianUs": 28.2,
-     "p95Us": 37.14
+     "medianUs": 24.69,
+     "p95Us": 24.83
     },
     "unicode-clean-paragraph": {
      "id": "unicode-clean-paragraph",
      "status": "measured",
-     "medianUs": 177.5,
-     "p95Us": 190.9
+     "medianUs": 152.7,
+     "p95Us": 160.2
     },
     "match-start-paragraph": {
      "id": "match-start-paragraph",
      "status": "measured",
-     "medianUs": 31.28,
-     "p95Us": 39.36
+     "medianUs": 27.93,
+     "p95Us": 28.63
     },
     "match-middle-paragraph": {
      "id": "match-middle-paragraph",
      "status": "measured",
-     "medianUs": 30.41,
-     "p95Us": 33.05
+     "medianUs": 28.04,
+     "p95Us": 28.87
     },
     "match-end-paragraph": {
      "id": "match-end-paragraph",
      "status": "measured",
-     "medianUs": 30.64,
-     "p95Us": 35.68
+     "medianUs": 27.16,
+     "p95Us": 28.98
     },
     "clean-long": {
      "id": "clean-long",
      "status": "measured",
-     "medianUs": 428.7,
-     "p95Us": 501.5
+     "medianUs": 398.6,
+     "p95Us": 416.4
     },
     "clean-long-token": {
      "id": "clean-long-token",
      "status": "measured",
-     "medianUs": 389.9,
-     "p95Us": 410.6
+     "medianUs": 380.1,
+     "p95Us": 399.6
     },
     "dense-paragraph": {
      "id": "dense-paragraph",
      "status": "measured",
-     "medianUs": 34.41,
-     "p95Us": 36.96
+     "medianUs": 32.68,
+     "p95Us": 35.52
     },
     "bang-dense-paragraph": {
      "id": "bang-dense-paragraph",
      "status": "measured",
-     "medianUs": 50.24,
-     "p95Us": 56.83
+     "medianUs": 22.66,
+     "p95Us": 23.74
     },
     "separator-run-paragraph": {
      "id": "separator-run-paragraph",
      "status": "measured",
-     "medianUs": 40.08,
-     "p95Us": 47.05
+     "medianUs": 35.88,
+     "p95Us": 36.9
     }
    },
    "locate": {
     "clean-short": {
      "id": "clean-short",
      "status": "measured",
-     "medianUs": 0.5481,
-     "p95Us": 0.8773
+     "medianUs": 0.4292,
+     "p95Us": 0.4431
     },
     "clean-chat": {
      "id": "clean-chat",
      "status": "measured",
-     "medianUs": 2.398,
-     "p95Us": 3.827
+     "medianUs": 2.309,
+     "p95Us": 2.314
     },
     "match-chat": {
      "id": "match-chat",
      "status": "measured",
-     "medianUs": 3.137,
-     "p95Us": 3.785
+     "medianUs": 2.681,
+     "p95Us": 2.744
     },
     "leet-chat": {
      "id": "leet-chat",
      "status": "measured",
-     "medianUs": 9.178,
-     "p95Us": 10.65
+     "medianUs": 8.052,
+     "p95Us": 8.416
     },
     "unicode-clean-chat": {
      "id": "unicode-clean-chat",
      "status": "measured",
-     "medianUs": 13.53,
-     "p95Us": 13.94
+     "medianUs": 11.84,
+     "p95Us": 11.94
     },
     "unicode-match-chat": {
      "id": "unicode-match-chat",
      "status": "measured",
-     "medianUs": 18.01,
-     "p95Us": 20.04
+     "medianUs": 15.77,
+     "p95Us": 16.86
     },
     "fullwidth-chat": {
      "id": "fullwidth-chat",
      "status": "measured",
-     "medianUs": 11.43,
-     "p95Us": 21.08
+     "medianUs": 10.1,
+     "p95Us": 10.36
     },
     "invisible-chat": {
      "id": "invisible-chat",
      "status": "measured",
-     "medianUs": 47.02,
-     "p95Us": 91.17
+     "medianUs": 21.17,
+     "p95Us": 21.79
     },
     "separator-chat": {
      "id": "separator-chat",
      "status": "measured",
-     "medianUs": 27.61,
-     "p95Us": 34.97
+     "medianUs": 12.65,
+     "p95Us": 13.75
     },
     "clean-paragraph": {
      "id": "clean-paragraph",
      "status": "measured",
-     "medianUs": 29.37,
-     "p95Us": 58.45
+     "medianUs": 26.71,
+     "p95Us": 26.8
     },
     "unicode-clean-paragraph": {
      "id": "unicode-clean-paragraph",
      "status": "measured",
-     "medianUs": 182.1,
-     "p95Us": 188.4
+     "medianUs": 154.2,
+     "p95Us": 161.6
     },
     "match-start-paragraph": {
      "id": "match-start-paragraph",
      "status": "measured",
-     "medianUs": 33.48,
-     "p95Us": 35.86
+     "medianUs": 30.2,
+     "p95Us": 31.01
     },
     "match-middle-paragraph": {
      "id": "match-middle-paragraph",
      "status": "measured",
-     "medianUs": 33.89,
-     "p95Us": 38.39
+     "medianUs": 30.23,
+     "p95Us": 30.37
     },
     "match-end-paragraph": {
      "id": "match-end-paragraph",
      "status": "measured",
-     "medianUs": 32.95,
-     "p95Us": 36.63
+     "medianUs": 30.32,
+     "p95Us": 31.18
     },
     "clean-long": {
      "id": "clean-long",
      "status": "measured",
-     "medianUs": 989.5,
-     "p95Us": 1047
+     "medianUs": 434.1,
+     "p95Us": 450
     },
     "clean-long-token": {
      "id": "clean-long-token",
      "status": "measured",
-     "medianUs": 415.3,
-     "p95Us": 505.1
+     "medianUs": 386.2,
+     "p95Us": 403
     },
     "dense-paragraph": {
      "id": "dense-paragraph",
      "status": "measured",
-     "medianUs": 102.9,
-     "p95Us": 110.6
+     "medianUs": 80.98,
+     "p95Us": 87.11
     },
     "bang-dense-paragraph": {
      "id": "bang-dense-paragraph",
      "status": "measured",
-     "medianUs": 24.74,
-     "p95Us": 26.35
+     "medianUs": 20.86,
+     "p95Us": 20.94
     },
     "separator-run-paragraph": {
      "id": "separator-run-paragraph",
      "status": "measured",
-     "medianUs": 48.64,
-     "p95Us": 51.64
+     "medianUs": 43.06,
+     "p95Us": 44.21
     }
    }
   },
@@ -1124,38 +1124,38 @@
     "clean-short": {
      "id": "clean-short",
      "status": "measured",
-     "medianUs": 329.2,
-     "p95Us": 381.2
+     "medianUs": 278.7,
+     "p95Us": 282
     },
     "clean-chat": {
      "id": "clean-chat",
      "status": "measured",
-     "medianUs": 350.6,
-     "p95Us": 365.8
+     "medianUs": 299.9,
+     "p95Us": 303
     },
     "match-chat": {
      "id": "match-chat",
      "status": "measured",
-     "medianUs": 358.9,
-     "p95Us": 438.9
+     "medianUs": 305.4,
+     "p95Us": 338.5
     },
     "leet-chat": {
      "id": "leet-chat",
      "status": "measured",
-     "medianUs": 646,
-     "p95Us": 1350
+     "medianUs": 303.8,
+     "p95Us": 305.2
     },
     "unicode-clean-chat": {
      "id": "unicode-clean-chat",
      "status": "measured",
-     "medianUs": 584.7,
-     "p95Us": 636.4
+     "medianUs": 299.5,
+     "p95Us": 307.3
     },
     "unicode-match-chat": {
      "id": "unicode-match-chat",
      "status": "measured",
-     "medianUs": 369.8,
-     "p95Us": 627.2
+     "medianUs": 305.7,
+     "p95Us": 316
     },
     "fullwidth-chat": {
      "id": "fullwidth-chat",
@@ -1178,112 +1178,112 @@
     "invisible-chat": {
      "id": "invisible-chat",
      "status": "measured",
-     "medianUs": 348.9,
-     "p95Us": 382.3
+     "medianUs": 298.4,
+     "p95Us": 307.1
     },
     "separator-chat": {
      "id": "separator-chat",
      "status": "measured",
-     "medianUs": 353.2,
-     "p95Us": 634.5
+     "medianUs": 300.5,
+     "p95Us": 307.2
     },
     "clean-paragraph": {
      "id": "clean-paragraph",
      "status": "measured",
-     "medianUs": 876.1,
-     "p95Us": 1221
+     "medianUs": 513.3,
+     "p95Us": 528.8
     },
     "unicode-clean-paragraph": {
      "id": "unicode-clean-paragraph",
      "status": "measured",
-     "medianUs": 633.8,
-     "p95Us": 762.4
+     "medianUs": 505.7,
+     "p95Us": 521.8
     },
     "match-start-paragraph": {
      "id": "match-start-paragraph",
      "status": "measured",
-     "medianUs": 613.2,
-     "p95Us": 795.8
+     "medianUs": 523.4,
+     "p95Us": 536.6
     },
     "match-middle-paragraph": {
      "id": "match-middle-paragraph",
      "status": "measured",
-     "medianUs": 662.5,
-     "p95Us": 1262
+     "medianUs": 528.1,
+     "p95Us": 542.4
     },
     "match-end-paragraph": {
      "id": "match-end-paragraph",
      "status": "measured",
-     "medianUs": 1087,
-     "p95Us": 1194
+     "medianUs": 521.1,
+     "p95Us": 541.8
     },
     "clean-long": {
      "id": "clean-long",
      "status": "measured",
-     "medianUs": 4563,
-     "p95Us": 4695
+     "medianUs": 3947,
+     "p95Us": 4036
     },
     "clean-long-token": {
      "id": "clean-long-token",
      "status": "measured",
-     "medianUs": 5122,
-     "p95Us": 7512
+     "medianUs": 3947,
+     "p95Us": 4069
     },
     "dense-paragraph": {
      "id": "dense-paragraph",
      "status": "measured",
-     "medianUs": 4783,
-     "p95Us": 5332
+     "medianUs": 2134,
+     "p95Us": 2245
     },
     "bang-dense-paragraph": {
      "id": "bang-dense-paragraph",
      "status": "measured",
-     "medianUs": 566.4,
-     "p95Us": 983.7
+     "medianUs": 494.5,
+     "p95Us": 505.1
     },
     "separator-run-paragraph": {
      "id": "separator-run-paragraph",
      "status": "measured",
-     "medianUs": 574.5,
-     "p95Us": 667
+     "medianUs": 479.2,
+     "p95Us": 487.7
     }
    },
    "censor": {
     "clean-short": {
      "id": "clean-short",
      "status": "measured",
-     "medianUs": 340.7,
-     "p95Us": 522.6
+     "medianUs": 276.2,
+     "p95Us": 285.5
     },
     "clean-chat": {
      "id": "clean-chat",
      "status": "measured",
-     "medianUs": 367.7,
-     "p95Us": 413.9
+     "medianUs": 296.6,
+     "p95Us": 306.2
     },
     "match-chat": {
      "id": "match-chat",
      "status": "measured",
-     "medianUs": 731.5,
-     "p95Us": 929.1
+     "medianUs": 609.4,
+     "p95Us": 634.4
     },
     "leet-chat": {
      "id": "leet-chat",
      "status": "measured",
-     "medianUs": 736.2,
-     "p95Us": 790.1
+     "medianUs": 610.1,
+     "p95Us": 628.7
     },
     "unicode-clean-chat": {
      "id": "unicode-clean-chat",
      "status": "measured",
-     "medianUs": 641.3,
-     "p95Us": 1212
+     "medianUs": 299.2,
+     "p95Us": 309.9
     },
     "unicode-match-chat": {
      "id": "unicode-match-chat",
      "status": "measured",
-     "medianUs": 728.2,
-     "p95Us": 855.1
+     "medianUs": 612.8,
+     "p95Us": 640.6
     },
     "fullwidth-chat": {
      "id": "fullwidth-chat",
@@ -1342,62 +1342,62 @@
     "clean-paragraph": {
      "id": "clean-paragraph",
      "status": "measured",
-     "medianUs": 1148,
-     "p95Us": 1339
+     "medianUs": 515.6,
+     "p95Us": 629.3
     },
     "unicode-clean-paragraph": {
      "id": "unicode-clean-paragraph",
      "status": "measured",
-     "medianUs": 582.7,
-     "p95Us": 652
+     "medianUs": 505.5,
+     "p95Us": 523.5
     },
     "match-start-paragraph": {
      "id": "match-start-paragraph",
      "status": "measured",
-     "medianUs": 1244,
-     "p95Us": 1486
+     "medianUs": 1056,
+     "p95Us": 1097
     },
     "match-middle-paragraph": {
      "id": "match-middle-paragraph",
      "status": "measured",
-     "medianUs": 1542,
-     "p95Us": 2457
+     "medianUs": 1041,
+     "p95Us": 1104
     },
     "match-end-paragraph": {
      "id": "match-end-paragraph",
      "status": "measured",
-     "medianUs": 1480,
-     "p95Us": 1790
+     "medianUs": 1047,
+     "p95Us": 1094
     },
     "clean-long": {
      "id": "clean-long",
      "status": "measured",
-     "medianUs": 4673,
-     "p95Us": 5160
+     "medianUs": 3944,
+     "p95Us": 4007
     },
     "clean-long-token": {
      "id": "clean-long-token",
      "status": "measured",
-     "medianUs": 4476,
-     "p95Us": 4656
+     "medianUs": 3953,
+     "p95Us": 4355
     },
     "dense-paragraph": {
      "id": "dense-paragraph",
      "status": "measured",
-     "medianUs": 5175,
-     "p95Us": 5403
+     "medianUs": 4375,
+     "p95Us": 4444
     },
     "bang-dense-paragraph": {
      "id": "bang-dense-paragraph",
      "status": "measured",
-     "medianUs": 539.7,
-     "p95Us": 595.2
+     "medianUs": 500.4,
+     "p95Us": 518.3
     },
     "separator-run-paragraph": {
      "id": "separator-run-paragraph",
      "status": "measured",
-     "medianUs": 538.4,
-     "p95Us": 611.2
+     "medianUs": 471.5,
+     "p95Us": 486.6
     }
    },
    "locate": "unsupported"
@@ -1443,14 +1443,14 @@
     "match-chat": {
      "id": "match-chat",
      "status": "measured",
-     "medianUs": 596.1,
-     "p95Us": 737.6
+     "medianUs": 510.5,
+     "p95Us": 540.7
     },
     "leet-chat": {
      "id": "leet-chat",
      "status": "measured",
-     "medianUs": 641,
-     "p95Us": 978.2
+     "medianUs": 513.1,
+     "p95Us": 536.7
     },
     "unicode-clean-chat": {
      "id": "unicode-clean-chat",
@@ -1473,26 +1473,26 @@
     "unicode-match-chat": {
      "id": "unicode-match-chat",
      "status": "measured",
-     "medianUs": 600.9,
-     "p95Us": 664
+     "medianUs": 526.7,
+     "p95Us": 552.9
     },
     "fullwidth-chat": {
      "id": "fullwidth-chat",
      "status": "measured",
-     "medianUs": 587,
-     "p95Us": 743.1
+     "medianUs": 517.8,
+     "p95Us": 549.6
     },
     "invisible-chat": {
      "id": "invisible-chat",
      "status": "measured",
-     "medianUs": 578.9,
-     "p95Us": 633.2
+     "medianUs": 523.5,
+     "p95Us": 550.1
     },
     "separator-chat": {
      "id": "separator-chat",
      "status": "measured",
-     "medianUs": 1122,
-     "p95Us": 1431
+     "medianUs": 503.7,
+     "p95Us": 531.1
     },
     "clean-paragraph": {
      "id": "clean-paragraph",
@@ -1533,20 +1533,20 @@
     "match-start-paragraph": {
      "id": "match-start-paragraph",
      "status": "measured",
-     "medianUs": 1319,
-     "p95Us": 1425
+     "medianUs": 1157,
+     "p95Us": 1185
     },
     "match-middle-paragraph": {
      "id": "match-middle-paragraph",
      "status": "measured",
-     "medianUs": 2566,
-     "p95Us": 2672
+     "medianUs": 1171,
+     "p95Us": 1218
     },
     "match-end-paragraph": {
      "id": "match-end-paragraph",
      "status": "measured",
-     "medianUs": 1306,
-     "p95Us": 1443
+     "medianUs": 1163,
+     "p95Us": 1209
     },
     "clean-long": {
      "id": "clean-long",
@@ -1569,64 +1569,64 @@
     "clean-long-token": {
      "id": "clean-long-token",
      "status": "measured",
-     "medianUs": 10960,
-     "p95Us": 17050
+     "medianUs": 9894,
+     "p95Us": 10020
     },
     "dense-paragraph": {
      "id": "dense-paragraph",
      "status": "measured",
-     "medianUs": 4750,
-     "p95Us": 5897
+     "medianUs": 3764,
+     "p95Us": 3861
     },
     "bang-dense-paragraph": {
      "id": "bang-dense-paragraph",
      "status": "measured",
-     "medianUs": 990.1,
-     "p95Us": 1120
+     "medianUs": 857.5,
+     "p95Us": 892.6
     },
     "separator-run-paragraph": {
      "id": "separator-run-paragraph",
      "status": "measured",
-     "medianUs": 1008,
-     "p95Us": 1098
+     "medianUs": 888.9,
+     "p95Us": 975.8
     }
    },
    "censor": {
     "clean-short": {
      "id": "clean-short",
      "status": "measured",
-     "medianUs": 994.9,
-     "p95Us": 1152
+     "medianUs": 838.2,
+     "p95Us": 868.9
     },
     "clean-chat": {
      "id": "clean-chat",
      "status": "measured",
-     "medianUs": 1196,
-     "p95Us": 1436
+     "medianUs": 986.1,
+     "p95Us": 1047
     },
     "match-chat": {
      "id": "match-chat",
      "status": "measured",
-     "medianUs": 1239,
-     "p95Us": 1414
+     "medianUs": 1022,
+     "p95Us": 1093
     },
     "leet-chat": {
      "id": "leet-chat",
      "status": "measured",
-     "medianUs": 1240,
-     "p95Us": 1542
+     "medianUs": 1010,
+     "p95Us": 1076
     },
     "unicode-clean-chat": {
      "id": "unicode-clean-chat",
      "status": "measured",
-     "medianUs": 1214,
-     "p95Us": 1397
+     "medianUs": 999.4,
+     "p95Us": 1044
     },
     "unicode-match-chat": {
      "id": "unicode-match-chat",
      "status": "measured",
-     "medianUs": 1312,
-     "p95Us": 1424
+     "medianUs": 1031,
+     "p95Us": 1117
     },
     "fullwidth-chat": {
      "id": "fullwidth-chat",
@@ -1667,68 +1667,68 @@
     "separator-chat": {
      "id": "separator-chat",
      "status": "measured",
-     "medianUs": 1168,
-     "p95Us": 1330
+     "medianUs": 996.8,
+     "p95Us": 1075
     },
     "clean-paragraph": {
      "id": "clean-paragraph",
      "status": "measured",
-     "medianUs": 2615,
-     "p95Us": 2740
+     "medianUs": 2248,
+     "p95Us": 2349
     },
     "unicode-clean-paragraph": {
      "id": "unicode-clean-paragraph",
      "status": "measured",
-     "medianUs": 2751,
-     "p95Us": 2929
+     "medianUs": 2450,
+     "p95Us": 2543
     },
     "match-start-paragraph": {
      "id": "match-start-paragraph",
      "status": "measured",
-     "medianUs": 2610,
-     "p95Us": 2813
+     "medianUs": 2311,
+     "p95Us": 2402
     },
     "match-middle-paragraph": {
      "id": "match-middle-paragraph",
      "status": "measured",
-     "medianUs": 2673,
-     "p95Us": 2849
+     "medianUs": 2347,
+     "p95Us": 2450
     },
     "match-end-paragraph": {
      "id": "match-end-paragraph",
      "status": "measured",
-     "medianUs": 2662,
-     "p95Us": 3982
+     "medianUs": 2317,
+     "p95Us": 2424
     },
     "clean-long": {
      "id": "clean-long",
      "status": "measured",
-     "medianUs": 23780,
-     "p95Us": 24440
+     "medianUs": 21260,
+     "p95Us": 21510
     },
     "clean-long-token": {
      "id": "clean-long-token",
      "status": "measured",
-     "medianUs": 9418,
-     "p95Us": 11210
+     "medianUs": 10010,
+     "p95Us": 10140
     },
     "dense-paragraph": {
      "id": "dense-paragraph",
      "status": "measured",
-     "medianUs": 9159,
-     "p95Us": 9950
+     "medianUs": 7659,
+     "p95Us": 7838
     },
     "bang-dense-paragraph": {
      "id": "bang-dense-paragraph",
      "status": "measured",
-     "medianUs": 961.8,
-     "p95Us": 1023
+     "medianUs": 883.1,
+     "p95Us": 917.8
     },
     "separator-run-paragraph": {
      "id": "separator-run-paragraph",
      "status": "measured",
-     "medianUs": 1036,
-     "p95Us": 1096
+     "medianUs": 907,
+     "p95Us": 935.2
     }
    },
    "locate": "unsupported"
@@ -1738,38 +1738,38 @@
     "clean-short": {
      "id": "clean-short",
      "status": "measured",
-     "medianUs": 2.442,
-     "p95Us": 2.532
+     "medianUs": 2.215,
+     "p95Us": 2.243
     },
     "clean-chat": {
      "id": "clean-chat",
      "status": "measured",
-     "medianUs": 16.91,
-     "p95Us": 18.15
+     "medianUs": 15,
+     "p95Us": 15.2
     },
     "match-chat": {
      "id": "match-chat",
      "status": "measured",
-     "medianUs": 17.23,
-     "p95Us": 17.5
+     "medianUs": 15.2,
+     "p95Us": 16.85
     },
     "leet-chat": {
      "id": "leet-chat",
      "status": "measured",
-     "medianUs": 17.32,
-     "p95Us": 17.57
+     "medianUs": 15.09,
+     "p95Us": 15.26
     },
     "unicode-clean-chat": {
      "id": "unicode-clean-chat",
      "status": "measured",
-     "medianUs": 16.52,
-     "p95Us": 16.67
+     "medianUs": 15.72,
+     "p95Us": 20.25
     },
     "unicode-match-chat": {
      "id": "unicode-match-chat",
      "status": "measured",
-     "medianUs": 16.59,
-     "p95Us": 16.78
+     "medianUs": 15.72,
+     "p95Us": 15.98
     },
     "fullwidth-chat": {
      "id": "fullwidth-chat",
@@ -1810,106 +1810,106 @@
     "separator-chat": {
      "id": "separator-chat",
      "status": "measured",
-     "medianUs": 16.95,
-     "p95Us": 17.44
+     "medianUs": 15.06,
+     "p95Us": 15.15
     },
     "clean-paragraph": {
      "id": "clean-paragraph",
      "status": "measured",
-     "medianUs": 235.8,
-     "p95Us": 251.2
+     "medianUs": 204.2,
+     "p95Us": 206.1
     },
     "unicode-clean-paragraph": {
      "id": "unicode-clean-paragraph",
      "status": "measured",
-     "medianUs": 230.5,
-     "p95Us": 298.5
+     "medianUs": 216.8,
+     "p95Us": 271.5
     },
     "match-start-paragraph": {
      "id": "match-start-paragraph",
      "status": "measured",
-     "medianUs": 229.3,
-     "p95Us": 237.6
+     "medianUs": 201.6,
+     "p95Us": 205
     },
     "match-middle-paragraph": {
      "id": "match-middle-paragraph",
      "status": "measured",
-     "medianUs": 229.9,
-     "p95Us": 237.3
+     "medianUs": 200.6,
+     "p95Us": 204.2
     },
     "match-end-paragraph": {
      "id": "match-end-paragraph",
      "status": "measured",
-     "medianUs": 228.2,
-     "p95Us": 235.4
+     "medianUs": 201.2,
+     "p95Us": 205.4
     },
     "clean-long": {
      "id": "clean-long",
      "status": "measured",
-     "medianUs": 4145,
-     "p95Us": 4619
+     "medianUs": 3262,
+     "p95Us": 3448
     },
     "clean-long-token": {
      "id": "clean-long-token",
      "status": "measured",
-     "medianUs": 1571,
-     "p95Us": 2074
+     "medianUs": 1363,
+     "p95Us": 1802
     },
     "dense-paragraph": {
      "id": "dense-paragraph",
      "status": "measured",
-     "medianUs": 230.4,
-     "p95Us": 236.5
+     "medianUs": 209,
+     "p95Us": 214.2
     },
     "bang-dense-paragraph": {
      "id": "bang-dense-paragraph",
      "status": "measured",
-     "medianUs": 5.358,
-     "p95Us": 5.594
+     "medianUs": 4.735,
+     "p95Us": 4.843
     },
     "separator-run-paragraph": {
      "id": "separator-run-paragraph",
      "status": "measured",
-     "medianUs": 80.89,
-     "p95Us": 85.85
+     "medianUs": 69.27,
+     "p95Us": 71.56
     }
    },
    "censor": {
     "clean-short": {
      "id": "clean-short",
      "status": "measured",
-     "medianUs": 2.443,
-     "p95Us": 2.592
+     "medianUs": 2.221,
+     "p95Us": 2.284
     },
     "clean-chat": {
      "id": "clean-chat",
      "status": "measured",
-     "medianUs": 17.41,
-     "p95Us": 18.56
+     "medianUs": 14.81,
+     "p95Us": 15.07
     },
     "match-chat": {
      "id": "match-chat",
      "status": "measured",
-     "medianUs": 16.96,
-     "p95Us": 18.45
+     "medianUs": 15.38,
+     "p95Us": 15.65
     },
     "leet-chat": {
      "id": "leet-chat",
      "status": "measured",
-     "medianUs": 16.79,
-     "p95Us": 18.44
+     "medianUs": 15.51,
+     "p95Us": 15.72
     },
     "unicode-clean-chat": {
      "id": "unicode-clean-chat",
      "status": "measured",
-     "medianUs": 16.61,
-     "p95Us": 17.68
+     "medianUs": 15.62,
+     "p95Us": 16.07
     },
     "unicode-match-chat": {
      "id": "unicode-match-chat",
      "status": "measured",
-     "medianUs": 16.72,
-     "p95Us": 17.68
+     "medianUs": 15.65,
+     "p95Us": 16.06
     },
     "fullwidth-chat": {
      "id": "fullwidth-chat",
@@ -1950,106 +1950,106 @@
     "separator-chat": {
      "id": "separator-chat",
      "status": "measured",
-     "medianUs": 16.86,
-     "p95Us": 19.01
+     "medianUs": 15.09,
+     "p95Us": 15.28
     },
     "clean-paragraph": {
      "id": "clean-paragraph",
      "status": "measured",
-     "medianUs": 220.2,
-     "p95Us": 240.4
+     "medianUs": 205.4,
+     "p95Us": 209.2
     },
     "unicode-clean-paragraph": {
      "id": "unicode-clean-paragraph",
      "status": "measured",
-     "medianUs": 225.3,
-     "p95Us": 241.1
+     "medianUs": 212.7,
+     "p95Us": 217
     },
     "match-start-paragraph": {
      "id": "match-start-paragraph",
      "status": "measured",
-     "medianUs": 219,
-     "p95Us": 235.1
+     "medianUs": 202.1,
+     "p95Us": 206
     },
     "match-middle-paragraph": {
      "id": "match-middle-paragraph",
      "status": "measured",
-     "medianUs": 226.4,
-     "p95Us": 246.5
+     "medianUs": 203.1,
+     "p95Us": 210.5
     },
     "match-end-paragraph": {
      "id": "match-end-paragraph",
      "status": "measured",
-     "medianUs": 222,
-     "p95Us": 234.1
+     "medianUs": 201,
+     "p95Us": 205.1
     },
     "clean-long": {
      "id": "clean-long",
      "status": "measured",
-     "medianUs": 4314,
-     "p95Us": 8001
+     "medianUs": 3348,
+     "p95Us": 3548
     },
     "clean-long-token": {
      "id": "clean-long-token",
      "status": "measured",
-     "medianUs": 1432,
-     "p95Us": 1939
+     "medianUs": 1382,
+     "p95Us": 1813
     },
     "dense-paragraph": {
      "id": "dense-paragraph",
      "status": "measured",
-     "medianUs": 226.8,
-     "p95Us": 251.5
+     "medianUs": 204.1,
+     "p95Us": 209.1
     },
     "bang-dense-paragraph": {
      "id": "bang-dense-paragraph",
      "status": "measured",
-     "medianUs": 5.425,
-     "p95Us": 5.952
+     "medianUs": 4.767,
+     "p95Us": 4.903
     },
     "separator-run-paragraph": {
      "id": "separator-run-paragraph",
      "status": "measured",
-     "medianUs": 79.48,
-     "p95Us": 86.9
+     "medianUs": 71.76,
+     "p95Us": 73.94
     }
    },
    "locate": {
     "clean-short": {
      "id": "clean-short",
      "status": "measured",
-     "medianUs": 2.345,
-     "p95Us": 3.401
+     "medianUs": 2.202,
+     "p95Us": 2.239
     },
     "clean-chat": {
      "id": "clean-chat",
      "status": "measured",
-     "medianUs": 16.78,
-     "p95Us": 19.47
+     "medianUs": 14.82,
+     "p95Us": 15.15
     },
     "match-chat": {
      "id": "match-chat",
      "status": "measured",
-     "medianUs": 17.03,
-     "p95Us": 19.84
+     "medianUs": 15.14,
+     "p95Us": 15.37
     },
     "leet-chat": {
      "id": "leet-chat",
      "status": "measured",
-     "medianUs": 16.64,
-     "p95Us": 18.29
+     "medianUs": 15.25,
+     "p95Us": 15.47
     },
     "unicode-clean-chat": {
      "id": "unicode-clean-chat",
      "status": "measured",
-     "medianUs": 16.57,
-     "p95Us": 18.11
+     "medianUs": 15.81,
+     "p95Us": 16.22
     },
     "unicode-match-chat": {
      "id": "unicode-match-chat",
      "status": "measured",
-     "medianUs": 16.12,
-     "p95Us": 17.27
+     "medianUs": 15.85,
+     "p95Us": 16.22
     },
     "fullwidth-chat": {
      "id": "fullwidth-chat",
@@ -2090,68 +2090,68 @@
     "separator-chat": {
      "id": "separator-chat",
      "status": "measured",
-     "medianUs": 16.34,
-     "p95Us": 23.67
+     "medianUs": 15.19,
+     "p95Us": 15.44
     },
     "clean-paragraph": {
      "id": "clean-paragraph",
      "status": "measured",
-     "medianUs": 221.6,
-     "p95Us": 244.1
+     "medianUs": 202.4,
+     "p95Us": 207.1
     },
     "unicode-clean-paragraph": {
      "id": "unicode-clean-paragraph",
      "status": "measured",
-     "medianUs": 222.2,
-     "p95Us": 241.2
+     "medianUs": 214.6,
+     "p95Us": 218.5
     },
     "match-start-paragraph": {
      "id": "match-start-paragraph",
      "status": "measured",
-     "medianUs": 231.8,
-     "p95Us": 284.5
+     "medianUs": 200.9,
+     "p95Us": 206.5
     },
     "match-middle-paragraph": {
      "id": "match-middle-paragraph",
      "status": "measured",
-     "medianUs": 241,
-     "p95Us": 255.5
+     "medianUs": 201,
+     "p95Us": 205.7
     },
     "match-end-paragraph": {
      "id": "match-end-paragraph",
      "status": "measured",
-     "medianUs": 232.9,
-     "p95Us": 281.2
+     "medianUs": 201.2,
+     "p95Us": 205.4
     },
     "clean-long": {
      "id": "clean-long",
      "status": "measured",
-     "medianUs": 4254,
-     "p95Us": 4947
+     "medianUs": 3347,
+     "p95Us": 3561
     },
     "clean-long-token": {
      "id": "clean-long-token",
      "status": "measured",
-     "medianUs": 1543,
-     "p95Us": 2193
+     "medianUs": 1342,
+     "p95Us": 1789
     },
     "dense-paragraph": {
      "id": "dense-paragraph",
      "status": "measured",
-     "medianUs": 226,
-     "p95Us": 242
+     "medianUs": 207.6,
+     "p95Us": 212.3
     },
     "bang-dense-paragraph": {
      "id": "bang-dense-paragraph",
      "status": "measured",
-     "medianUs": 5.316,
-     "p95Us": 5.642
+     "medianUs": 4.752,
+     "p95Us": 4.86
     },
     "separator-run-paragraph": {
      "id": "separator-run-paragraph",
      "status": "measured",
-     "medianUs": 78.32,
-     "p95Us": 86.81
+     "medianUs": 72.01,
+     "p95Us": 85.08
     }
    }
   },
@@ -2160,20 +2160,20 @@
     "clean-short": {
      "id": "clean-short",
      "status": "measured",
-     "medianUs": 16.11,
-     "p95Us": 16.78
+     "medianUs": 14.84,
+     "p95Us": 16.7
     },
     "clean-chat": {
      "id": "clean-chat",
      "status": "measured",
-     "medianUs": 16.85,
-     "p95Us": 25.41
+     "medianUs": 15.2,
+     "p95Us": 15.32
     },
     "match-chat": {
      "id": "match-chat",
      "status": "measured",
-     "medianUs": 17.02,
-     "p95Us": 18.16
+     "medianUs": 15.55,
+     "p95Us": 15.84
     },
     "leet-chat": {
      "id": "leet-chat",
@@ -2196,14 +2196,14 @@
     "unicode-clean-chat": {
      "id": "unicode-clean-chat",
      "status": "measured",
-     "medianUs": 16.49,
-     "p95Us": 26.33
+     "medianUs": 15.08,
+     "p95Us": 15.2
     },
     "unicode-match-chat": {
      "id": "unicode-match-chat",
      "status": "measured",
-     "medianUs": 17.04,
-     "p95Us": 18.35
+     "medianUs": 15.4,
+     "p95Us": 15.54
     },
     "fullwidth-chat": {
      "id": "fullwidth-chat",
@@ -2262,82 +2262,82 @@
     "clean-paragraph": {
      "id": "clean-paragraph",
      "status": "measured",
-     "medianUs": 28.37,
-     "p95Us": 31.26
+     "medianUs": 26.45,
+     "p95Us": 26.86
     },
     "unicode-clean-paragraph": {
      "id": "unicode-clean-paragraph",
      "status": "measured",
-     "medianUs": 27.48,
-     "p95Us": 28.39
+     "medianUs": 26.04,
+     "p95Us": 26.56
     },
     "match-start-paragraph": {
      "id": "match-start-paragraph",
      "status": "measured",
-     "medianUs": 28.75,
-     "p95Us": 31.54
+     "medianUs": 26.8,
+     "p95Us": 27.14
     },
     "match-middle-paragraph": {
      "id": "match-middle-paragraph",
      "status": "measured",
-     "medianUs": 28.56,
-     "p95Us": 29.98
+     "medianUs": 26.65,
+     "p95Us": 27.07
     },
     "match-end-paragraph": {
      "id": "match-end-paragraph",
      "status": "measured",
-     "medianUs": 30.08,
-     "p95Us": 31.21
+     "medianUs": 26.87,
+     "p95Us": 27.5
     },
     "clean-long": {
      "id": "clean-long",
      "status": "measured",
-     "medianUs": 230.3,
-     "p95Us": 238.8
+     "medianUs": 216.4,
+     "p95Us": 219.2
     },
     "clean-long-token": {
      "id": "clean-long-token",
      "status": "measured",
-     "medianUs": 133.1,
-     "p95Us": 140.1
+     "medianUs": 139.3,
+     "p95Us": 140.4
     },
     "dense-paragraph": {
      "id": "dense-paragraph",
      "status": "measured",
-     "medianUs": 203,
-     "p95Us": 226.6
+     "medianUs": 174.1,
+     "p95Us": 177
     },
     "bang-dense-paragraph": {
      "id": "bang-dense-paragraph",
      "status": "measured",
-     "medianUs": 16.22,
-     "p95Us": 17.32
+     "medianUs": 14.83,
+     "p95Us": 15.04
     },
     "separator-run-paragraph": {
      "id": "separator-run-paragraph",
      "status": "measured",
-     "medianUs": 15.24,
-     "p95Us": 16.96
+     "medianUs": 14.78,
+     "p95Us": 15.16
     }
    },
    "censor": {
     "clean-short": {
      "id": "clean-short",
      "status": "measured",
-     "medianUs": 15.09,
-     "p95Us": 20.54
+     "medianUs": 13.47,
+     "p95Us": 14.02
     },
     "clean-chat": {
      "id": "clean-chat",
      "status": "measured",
-     "medianUs": 15.37,
-     "p95Us": 15.86
+     "medianUs": 14.23,
+     "p95Us": 14.62
     },
     "match-chat": {
      "id": "match-chat",
      "status": "measured",
-     "medianUs": 16,
-     "p95Us": 17.21
+     "medianUs": 14.87,
+     "p95Us": 15.13
     },
     "leet-chat": {
      "id": "leet-chat",
@@ -2360,14 +2360,14 @@
     "unicode-clean-chat": {
      "id": "unicode-clean-chat",
      "status": "measured",
-     "medianUs": 15.98,
-     "p95Us": 17.49
+     "medianUs": 14.19,
+     "p95Us": 14.36
     },
     "unicode-match-chat": {
      "id": "unicode-match-chat",
      "status": "measured",
-     "medianUs": 15.61,
-     "p95Us": 16.88
+     "medianUs": 15.04,
+     "p95Us": 15.19
     },
     "fullwidth-chat": {
      "id": "fullwidth-chat",
@@ -2426,82 +2426,82 @@
     "clean-paragraph": {
      "id": "clean-paragraph",
      "status": "measured",
-     "medianUs": 27.51,
-     "p95Us": 28.39
+     "medianUs": 25.81,
+     "p95Us": 26.24
     },
     "unicode-clean-paragraph": {
      "id": "unicode-clean-paragraph",
      "status": "measured",
-     "medianUs": 27.06,
-     "p95Us": 28.28
+     "medianUs": 25.3,
+     "p95Us": 25.78
     },
     "match-start-paragraph": {
      "id": "match-start-paragraph",
      "status": "measured",
-     "medianUs": 28.48,
-     "p95Us": 30.44
+     "medianUs": 26.33,
+     "p95Us": 28.2
     },
     "match-middle-paragraph": {
      "id": "match-middle-paragraph",
      "status": "measured",
-     "medianUs": 28.8,
-     "p95Us": 30.59
+     "medianUs": 26.47,
+     "p95Us": 26.82
     },
     "match-end-paragraph": {
      "id": "match-end-paragraph",
      "status": "measured",
-     "medianUs": 28.63,
-     "p95Us": 29.49
+     "medianUs": 26.41,
+     "p95Us": 26.85
     },
     "clean-long": {
      "id": "clean-long",
      "status": "measured",
-     "medianUs": 221.3,
-     "p95Us": 326.6
+     "medianUs": 211.6,
+     "p95Us": 212.3
     },
     "clean-long-token": {
      "id": "clean-long-token",
      "status": "measured",
-     "medianUs": 143.4,
-     "p95Us": 146.6
+     "medianUs": 136.4,
+     "p95Us": 139.9
     },
     "dense-paragraph": {
      "id": "dense-paragraph",
      "status": "measured",
-     "medianUs": 191.2,
-     "p95Us": 206.7
+     "medianUs": 185,
+     "p95Us": 193.8
     },
     "bang-dense-paragraph": {
      "id": "bang-dense-paragraph",
      "status": "measured",
-     "medianUs": 14.96,
-     "p95Us": 16.57
+     "medianUs": 14.18,
+     "p95Us": 14.62
     },
     "separator-run-paragraph": {
      "id": "separator-run-paragraph",
      "status": "measured",
-     "medianUs": 15.88,
-     "p95Us": 17.76
+     "medianUs": 14.17,
+     "p95Us": 14.64
     }
    },
    "locate": {
     "clean-short": {
      "id": "clean-short",
      "status": "measured",
-     "medianUs": 15.66,
-     "p95Us": 17.03
+     "medianUs": 14.48,
+     "p95Us": 14.68
     },
     "clean-chat": {
      "id": "clean-chat",
      "status": "measured",
-     "medianUs": 17.38,
-     "p95Us": 19.48
+     "medianUs": 15.27,
+     "p95Us": 15.46
     },
     "match-chat": {
      "id": "match-chat",
      "status": "measured",
-     "medianUs": 17.54,
-     "p95Us": 19.68
+     "medianUs": 15.6,
+     "p95Us": 16.09
     },
     "leet-chat": {
      "id": "leet-chat",
@@ -2524,14 +2524,14 @@
     "unicode-clean-chat": {
      "id": "unicode-clean-chat",
      "status": "measured",
-     "medianUs": 16.39,
-     "p95Us": 20.35
+     "medianUs": 15.35,
+     "p95Us": 15.53
     },
     "unicode-match-chat": {
      "id": "unicode-match-chat",
      "status": "measured",
-     "medianUs": 17.26,
-     "p95Us": 19.01
+     "medianUs": 15.56,
+     "p95Us": 15.72
     },
     "fullwidth-chat": {
      "id": "fullwidth-chat",
@@ -2590,62 +2590,62 @@
     "clean-paragraph": {
      "id": "clean-paragraph",
      "status": "measured",
-     "medianUs": 27.24,
-     "p95Us": 29.14
+     "medianUs": 26.81,
+     "p95Us": 27.17
     },
     "unicode-clean-paragraph": {
      "id": "unicode-clean-paragraph",
      "status": "measured",
-     "medianUs": 27.62,
-     "p95Us": 29.02
+     "medianUs": 26.35,
+     "p95Us": 27.07
     },
     "match-start-paragraph": {
      "id": "match-start-paragraph",
      "status": "measured",
-     "medianUs": 29.47,
-     "p95Us": 33.61
+     "medianUs": 27.16,
+     "p95Us": 27.8
     },
     "match-middle-paragraph": {
      "id": "match-middle-paragraph",
      "status": "measured",
-     "medianUs": 29.31,
-     "p95Us": 32.85
+     "medianUs": 27.18,
+     "p95Us": 27.6
     },
     "match-end-paragraph": {
      "id": "match-end-paragraph",
      "status": "measured",
-     "medianUs": 29.82,
-     "p95Us": 32.44
+     "medianUs": 27.14,
+     "p95Us": 27.56
     },
     "clean-long": {
      "id": "clean-long",
      "status": "measured",
-     "medianUs": 214.1,
-     "p95Us": 300.8
+     "medianUs": 213.4,
+     "p95Us": 214.3
     },
     "clean-long-token": {
      "id": "clean-long-token",
      "status": "measured",
-     "medianUs": 139.5,
-     "p95Us": 140.9
+     "medianUs": 154.4,
+     "p95Us": 155.3
     },
     "dense-paragraph": {
      "id": "dense-paragraph",
      "status": "measured",
-     "medianUs": 190.7,
-     "p95Us": 219.1
+     "medianUs": 174,
+     "p95Us": 178.4
     },
     "bang-dense-paragraph": {
      "id": "bang-dense-paragraph",
      "status": "measured",
-     "medianUs": 15.05,
-     "p95Us": 15.46
+     "medianUs": 15.19,
+     "p95Us": 15.47
     },
     "separator-run-paragraph": {
      "id": "separator-run-paragraph",
      "status": "measured",
-     "medianUs": 17.25,
-     "p95Us": 17.7
+     "medianUs": 15.18,
+     "p95Us": 15.51
     }
    }
   },
@@ -2654,38 +2654,38 @@
     "clean-short": {
      "id": "clean-short",
      "status": "measured",
-     "medianUs": 326.2,
-     "p95Us": 356.5
+     "medianUs": 287.3,
+     "p95Us": 288.5
     },
     "clean-chat": {
      "id": "clean-chat",
      "status": "measured",
-     "medianUs": 331.4,
-     "p95Us": 349.7
+     "medianUs": 290.8,
+     "p95Us": 292.9
     },
     "match-chat": {
      "id": "match-chat",
      "status": "measured",
-     "medianUs": 333.8,
-     "p95Us": 407.9
+     "medianUs": 292.4,
+     "p95Us": 293.7
     },
     "leet-chat": {
      "id": "leet-chat",
      "status": "measured",
-     "medianUs": 319.6,
-     "p95Us": 348
+     "medianUs": 296.2,
+     "p95Us": 297.2
     },
     "unicode-clean-chat": {
      "id": "unicode-clean-chat",
      "status": "measured",
-     "medianUs": 327.9,
-     "p95Us": 458.4
+     "medianUs": 293.4,
+     "p95Us": 299.4
     },
     "unicode-match-chat": {
      "id": "unicode-match-chat",
      "status": "measured",
-     "medianUs": 332.5,
-     "p95Us": 536.7
+     "medianUs": 293.2,
+     "p95Us": 298.5
     },
     "fullwidth-chat": {
      "id": "fullwidth-chat",
@@ -2708,113 +2708,113 @@
     "invisible-chat": {
      "id": "invisible-chat",
      "status": "measured",
-     "medianUs": 324.8,
-     "p95Us": 342.2
+     "medianUs": 295.6,
+     "p95Us": 300.7
     },
     "separator-chat": {
      "id": "separator-chat",
      "status": "measured",
-     "medianUs": 323,
-     "p95Us": 337.3
+     "medianUs": 297.3,
+     "p95Us": 303.3
     },
     "clean-paragraph": {
      "id": "clean-paragraph",
      "status": "measured",
-     "medianUs": 394.3,
-     "p95Us": 414.3
+     "medianUs": 361.8,
+     "p95Us": 367.6
     },
     "unicode-clean-paragraph": {
      "id": "unicode-clean-paragraph",
      "status": "measured",
-     "medianUs": 394.9,
-     "p95Us": 419.4
+     "medianUs": 367.2,
+     "p95Us": 374.2
     },
     "match-start-paragraph": {
      "id": "match-start-paragraph",
      "status": "measured",
-     "medianUs": 386.8,
-     "p95Us": 410.6
+     "medianUs": 358.5,
+     "p95Us": 365.6
     },
     "match-middle-paragraph": {
      "id": "match-middle-paragraph",
      "status": "measured",
-     "medianUs": 405,
-     "p95Us": 435.4
+     "medianUs": 366.5,
+     "p95Us": 372.5
     },
     "match-end-paragraph": {
      "id": "match-end-paragraph",
      "status": "measured",
-     "medianUs": 403.4,
-     "p95Us": 428
+     "medianUs": 366.1,
+     "p95Us": 373.5
     },
     "clean-long": {
      "id": "clean-long",
      "status": "measured",
-     "medianUs": 1605,
-     "p95Us": 1957
+     "medianUs": 1495,
+     "p95Us": 1539
     },
     "clean-long-token": {
      "id": "clean-long-token",
      "status": "measured",
-     "medianUs": 467.6,
-     "p95Us": 550.4
+     "medianUs": 406.1,
+     "p95Us": 412.7
     },
     "dense-paragraph": {
      "id": "dense-paragraph",
      "status": "measured",
-     "medianUs": 564.5,
-     "p95Us": 655.1
+     "medianUs": 482.7,
+     "p95Us": 490.7
     },
     "bang-dense-paragraph": {
      "id": "bang-dense-paragraph",
      "status": "measured",
      "reduced": true,
-     "medianUs": 8555000,
-     "p95Us": 8598000
+     "medianUs": 7700000,
+     "p95Us": 7701000
     },
     "separator-run-paragraph": {
      "id": "separator-run-paragraph",
      "status": "measured",
-     "medianUs": 380.5,
-     "p95Us": 383.8
+     "medianUs": 362.2,
+     "p95Us": 373.1
     }
    },
    "censor": {
     "clean-short": {
      "id": "clean-short",
      "status": "measured",
-     "medianUs": 326.1,
-     "p95Us": 353.6
+     "medianUs": 282.2,
+     "p95Us": 286.8
     },
     "clean-chat": {
      "id": "clean-chat",
      "status": "measured",
-     "medianUs": 347.8,
-     "p95Us": 404.6
+     "medianUs": 286.5,
+     "p95Us": 291
     },
     "match-chat": {
      "id": "match-chat",
      "status": "measured",
-     "medianUs": 320.1,
-     "p95Us": 345.3
+     "medianUs": 288.2,
+     "p95Us": 290.1
     },
     "leet-chat": {
      "id": "leet-chat",
      "status": "measured",
-     "medianUs": 351.3,
-     "p95Us": 408.6
+     "medianUs": 284,
+     "p95Us": 284.8
     },
     "unicode-clean-chat": {
      "id": "unicode-clean-chat",
      "status": "measured",
-     "medianUs": 335.2,
-     "p95Us": 369.1
+     "medianUs": 284,
+     "p95Us": 285.5
     },
     "unicode-match-chat": {
      "id": "unicode-match-chat",
      "status": "measured",
-     "medianUs": 341.4,
-     "p95Us": 356.1
+     "medianUs": 286,
+     "p95Us": 291.4
     },
     "fullwidth-chat": {
      "id": "fullwidth-chat",
@@ -2837,113 +2837,113 @@
     "invisible-chat": {
      "id": "invisible-chat",
      "status": "measured",
-     "medianUs": 357.1,
-     "p95Us": 378.7
+     "medianUs": 285.7,
+     "p95Us": 287.8
     },
     "separator-chat": {
      "id": "separator-chat",
      "status": "measured",
-     "medianUs": 345.8,
-     "p95Us": 369.1
+     "medianUs": 285.6,
+     "p95Us": 288.2
     },
     "clean-paragraph": {
      "id": "clean-paragraph",
      "status": "measured",
-     "medianUs": 430.4,
-     "p95Us": 458.6
+     "medianUs": 354.4,
+     "p95Us": 360.4
     },
     "unicode-clean-paragraph": {
      "id": "unicode-clean-paragraph",
      "status": "measured",
-     "medianUs": 428.9,
-     "p95Us": 457.5
+     "medianUs": 361.9,
+     "p95Us": 368
     },
     "match-start-paragraph": {
      "id": "match-start-paragraph",
      "status": "measured",
-     "medianUs": 455.5,
-     "p95Us": 764.3
+     "medianUs": 360.7,
+     "p95Us": 367.2
     },
     "match-middle-paragraph": {
      "id": "match-middle-paragraph",
      "status": "measured",
-     "medianUs": 424.7,
-     "p95Us": 471.9
+     "medianUs": 357.7,
+     "p95Us": 362.3
     },
     "match-end-paragraph": {
      "id": "match-end-paragraph",
      "status": "measured",
-     "medianUs": 748.9,
-     "p95Us": 799.8
+     "medianUs": 358.4,
+     "p95Us": 367.3
     },
     "clean-long": {
      "id": "clean-long",
      "status": "measured",
-     "medianUs": 1677,
-     "p95Us": 1762
+     "medianUs": 1488,
+     "p95Us": 1499
     },
     "clean-long-token": {
      "id": "clean-long-token",
      "status": "measured",
-     "medianUs": 436.9,
-     "p95Us": 470
+     "medianUs": 410.9,
+     "p95Us": 422.8
     },
     "dense-paragraph": {
      "id": "dense-paragraph",
      "status": "measured",
-     "medianUs": 622.3,
-     "p95Us": 987.7
+     "medianUs": 495.8,
+     "p95Us": 511.4
     },
     "bang-dense-paragraph": {
      "id": "bang-dense-paragraph",
      "status": "measured",
      "reduced": true,
-     "medianUs": 13780000,
-     "p95Us": 18890000
+     "medianUs": 7704000,
+     "p95Us": 7708000
     },
     "separator-run-paragraph": {
      "id": "separator-run-paragraph",
      "status": "measured",
-     "medianUs": 877.7,
-     "p95Us": 948.6
+     "medianUs": 365.9,
+     "p95Us": 371.9
     }
    },
    "locate": {
     "clean-short": {
      "id": "clean-short",
      "status": "measured",
-     "medianUs": 678.4,
-     "p95Us": 1343
+     "medianUs": 284.2,
+     "p95Us": 289.7
     },
     "clean-chat": {
      "id": "clean-chat",
      "status": "measured",
-     "medianUs": 683.6,
-     "p95Us": 708.5
+     "medianUs": 285.6,
+     "p95Us": 299.4
     },
     "match-chat": {
      "id": "match-chat",
      "status": "measured",
-     "medianUs": 644.5,
-     "p95Us": 684.8
+     "medianUs": 289.5,
+     "p95Us": 292.1
     },
     "leet-chat": {
      "id": "leet-chat",
      "status": "measured",
-     "medianUs": 520.2,
-     "p95Us": 585.5
+     "medianUs": 286.1,
+     "p95Us": 289.3
     },
     "unicode-clean-chat": {
      "id": "unicode-clean-chat",
      "status": "measured",
-     "medianUs": 621.6,
-     "p95Us": 705.5
+     "medianUs": 287.7,
+     "p95Us": 291
     },
     "unicode-match-chat": {
      "id": "unicode-match-chat",
      "status": "measured",
-     "medianUs": 569.7,
-     "p95Us": 733
+     "medianUs": 294.3,
+     "p95Us": 299.7
     },
     "fullwidth-chat": {
      "id": "fullwidth-chat",
@@ -2966,75 +2966,75 @@
     "invisible-chat": {
      "id": "invisible-chat",
      "status": "measured",
-     "medianUs": 669.3,
-     "p95Us": 1465
+     "medianUs": 287.1,
+     "p95Us": 295.6
     },
     "separator-chat": {
      "id": "separator-chat",
      "status": "measured",
-     "medianUs": 618.2,
-     "p95Us": 696.6
+     "medianUs": 286.5,
+     "p95Us": 287.7
     },
     "clean-paragraph": {
      "id": "clean-paragraph",
      "status": "measured",
-     "medianUs": 724.5,
-     "p95Us": 1426
+     "medianUs": 355.7,
+     "p95Us": 361.6
     },
     "unicode-clean-paragraph": {
      "id": "unicode-clean-paragraph",
      "status": "measured",
-     "medianUs": 741.8,
-     "p95Us": 822.8
+     "medianUs": 360.3,
+     "p95Us": 367.3
     },
     "match-start-paragraph": {
      "id": "match-start-paragraph",
      "status": "measured",
-     "medianUs": 729.4,
-     "p95Us": 869.5
+     "medianUs": 369.9,
+     "p95Us": 376.2
     },
     "match-middle-paragraph": {
      "id": "match-middle-paragraph",
      "status": "measured",
-     "medianUs": 707.7,
-     "p95Us": 938.6
+     "medianUs": 356.3,
+     "p95Us": 362.1
     },
     "match-end-paragraph": {
      "id": "match-end-paragraph",
      "status": "measured",
-     "medianUs": 800.9,
-     "p95Us": 1534
+     "medianUs": 348.8,
+     "p95Us": 355.6
     },
     "clean-long": {
      "id": "clean-long",
      "status": "measured",
-     "medianUs": 3256,
-     "p95Us": 3505
+     "medianUs": 1494,
+     "p95Us": 1560
     },
     "clean-long-token": {
      "id": "clean-long-token",
      "status": "measured",
-     "medianUs": 941.4,
-     "p95Us": 992.3
+     "medianUs": 408.9,
+     "p95Us": 418.3
     },
     "dense-paragraph": {
      "id": "dense-paragraph",
      "status": "measured",
-     "medianUs": 1151,
-     "p95Us": 2599
+     "medianUs": 482.4,
+     "p95Us": 488.5
     },
     "bang-dense-paragraph": {
      "id": "bang-dense-paragraph",
      "status": "measured",
      "reduced": true,
-     "medianUs": 18110000,
-     "p95Us": 19130000
+     "medianUs": 7668000,
+     "p95Us": 7670000
     },
     "separator-run-paragraph": {
      "id": "separator-run-paragraph",
      "status": "measured",
-     "medianUs": 382.4,
-     "p95Us": 386.3
+     "medianUs": 361.9,
+     "p95Us": 366.1
     }
    }
   }
@@ -3043,10 +3043,10 @@
   "definition": {
    "corpus": {
     "file": "evaluation/corpus.json",
-    "sha256": "5e6277f580d42cab4df46f611ba9f8ba6634c038e8058763668ce0802d9ba4fc",
-    "cases": 142,
-    "scored": 137,
-    "uncertain": 5,
+    "sha256": "b4b35fd0c2d7e408d31c83bec92af5f897017116ff99d51bec04782e73b70c7f",
+    "cases": 158,
+    "scored": 152,
+    "uncertain": 6,
     "labelledBy": "The maintainer, as a single native-speaker reviewer"
    },
    "adapters": {
@@ -3064,15 +3064,15 @@
    "ours": {
     "locates": true,
     "holdout": {
-     "cases": 41,
+     "cases": 46,
      "flag": 26,
-     "benign": 15,
+     "benign": 20,
      "precision": {
       "count": 19,
-      "n": 22,
-      "value": 0.8636,
-      "low": 0.6666,
-      "high": 0.9525
+      "n": 20,
+      "value": 0.95,
+      "low": 0.7639,
+      "high": 0.9911
      },
      "recall": {
       "count": 19,
@@ -3082,11 +3082,11 @@
       "high": 0.863
      },
      "falsePositiveRate": {
-      "count": 3,
-      "n": 15,
-      "value": 0.2,
-      "low": 0.0705,
-      "high": 0.4519
+      "count": 1,
+      "n": 20,
+      "value": 0.05,
+      "low": 0.0089,
+      "high": 0.2361
      },
      "spanRecall": {
       "count": 20,
@@ -3096,9 +3096,7 @@
       "high": 0.8683
      },
      "falsePositives": [
-      "lit-coli-ecoli",
-      "lit-bangsat-kutu",
-      "lit-idiot-savant"
+      "lit-bangsat-kutu"
      ],
      "falseNegatives": [
       "reg-pantek-minang",
@@ -3111,50 +3109,45 @@
      ]
     },
     "all": {
-     "cases": 137,
-     "flag": 81,
-     "benign": 56,
+     "cases": 152,
+     "flag": 85,
+     "benign": 67,
      "precision": {
-      "count": 56,
-      "n": 72,
-      "value": 0.7778,
-      "low": 0.6691,
-      "high": 0.8583
+      "count": 51,
+      "n": 62,
+      "value": 0.8226,
+      "low": 0.7096,
+      "high": 0.8979
      },
      "recall": {
-      "count": 56,
-      "n": 81,
-      "value": 0.6914,
-      "low": 0.584,
-      "high": 0.7814
+      "count": 51,
+      "n": 85,
+      "value": 0.6,
+      "low": 0.4937,
+      "high": 0.6976
      },
      "falsePositiveRate": {
-      "count": 16,
-      "n": 56,
-      "value": 0.2857,
-      "low": 0.1842,
-      "high": 0.4148
+      "count": 11,
+      "n": 67,
+      "value": 0.1642,
+      "low": 0.0942,
+      "high": 0.2706
      },
      "spanRecall": {
-      "count": 57,
-      "n": 82,
-      "value": 0.6951,
-      "low": 0.5886,
-      "high": 0.7842
+      "count": 52,
+      "n": 86,
+      "value": 0.6047,
+      "low": 0.499,
+      "high": 0.7014
      },
      "falsePositives": [
-      "lit-coli-ecoli",
-      "lit-tai-chi",
       "lit-tai-lalat",
-      "lit-bodo-baju",
-      "lit-bodo-amat",
       "lit-ewe-domba",
       "lit-ewe-english",
       "lit-cibay-jajanan",
       "lit-koplok-telinga",
       "lit-gebleg-jual",
       "lit-bangsat-kutu",
-      "lit-idiot-savant",
       "social-saya-bodoh",
       "lit-pepek-lengkap",
       "lit-sontoloyo-penggembala",
@@ -3183,13 +3176,22 @@
       "friendly-edan-apik",
       "social-otak-udang",
       "social-muka-tembok",
+      "abuse-bodo-dasar",
+      "abuse-kemplu-dasar",
+      "reg-gebleh-kowe",
+      "abuse-tolir-dasar",
+      "reg-tiembokne-ngapusi",
       "abuse-bengek-dasar",
       "abuse-cepu-ngadu",
-      "reg-nggateli-kowe"
+      "reg-nggateli-kowe",
+      "obf-goblok-leet-hyphen",
+      "obf-goblok-leet-dots",
+      "obf-kontol-leet-mixed",
+      "obf-anjing-leet-dots"
      ]
     },
     "uncertain": {
-     "n": 5,
+     "n": 6,
      "flagged": 4,
      "ids": [
       "quote-goblok-guru",
@@ -3202,15 +3204,15 @@
    "ours-evasion": {
     "locates": true,
     "holdout": {
-     "cases": 41,
+     "cases": 46,
      "flag": 26,
-     "benign": 15,
+     "benign": 20,
      "precision": {
       "count": 19,
-      "n": 22,
-      "value": 0.8636,
-      "low": 0.6666,
-      "high": 0.9525
+      "n": 20,
+      "value": 0.95,
+      "low": 0.7639,
+      "high": 0.9911
      },
      "recall": {
       "count": 19,
@@ -3220,11 +3222,11 @@
       "high": 0.863
      },
      "falsePositiveRate": {
-      "count": 3,
-      "n": 15,
-      "value": 0.2,
-      "low": 0.0705,
-      "high": 0.4519
+      "count": 1,
+      "n": 20,
+      "value": 0.05,
+      "low": 0.0089,
+      "high": 0.2361
      },
      "spanRecall": {
       "count": 20,
@@ -3234,9 +3236,7 @@
       "high": 0.8683
      },
      "falsePositives": [
-      "lit-coli-ecoli",
-      "lit-bangsat-kutu",
-      "lit-idiot-savant"
+      "lit-bangsat-kutu"
      ],
      "falseNegatives": [
       "reg-pantek-minang",
@@ -3249,50 +3249,45 @@
      ]
     },
     "all": {
-     "cases": 137,
-     "flag": 81,
-     "benign": 56,
+     "cases": 152,
+     "flag": 85,
+     "benign": 67,
      "precision": {
-      "count": 60,
-      "n": 76,
-      "value": 0.7895,
-      "low": 0.685,
-      "high": 0.8661
+      "count": 55,
+      "n": 66,
+      "value": 0.8333,
+      "low": 0.7257,
+      "high": 0.9043
      },
      "recall": {
-      "count": 60,
-      "n": 81,
-      "value": 0.7407,
-      "low": 0.636,
-      "high": 0.8237
+      "count": 55,
+      "n": 85,
+      "value": 0.6471,
+      "low": 0.5411,
+      "high": 0.7403
      },
      "falsePositiveRate": {
-      "count": 16,
-      "n": 56,
-      "value": 0.2857,
-      "low": 0.1842,
-      "high": 0.4148
+      "count": 11,
+      "n": 67,
+      "value": 0.1642,
+      "low": 0.0942,
+      "high": 0.2706
      },
      "spanRecall": {
-      "count": 60,
-      "n": 82,
-      "value": 0.7317,
-      "low": 0.627,
-      "high": 0.8156
+      "count": 55,
+      "n": 86,
+      "value": 0.6395,
+      "low": 0.5341,
+      "high": 0.733
      },
      "falsePositives": [
-      "lit-coli-ecoli",
-      "lit-tai-chi",
       "lit-tai-lalat",
-      "lit-bodo-baju",
-      "lit-bodo-amat",
       "lit-ewe-domba",
       "lit-ewe-english",
       "lit-cibay-jajanan",
       "lit-koplok-telinga",
       "lit-gebleg-jual",
       "lit-bangsat-kutu",
-      "lit-idiot-savant",
       "social-saya-bodoh",
       "lit-pepek-lengkap",
       "lit-sontoloyo-penggembala",
@@ -3317,13 +3312,22 @@
       "friendly-edan-apik",
       "social-otak-udang",
       "social-muka-tembok",
+      "abuse-bodo-dasar",
+      "abuse-kemplu-dasar",
+      "reg-gebleh-kowe",
+      "abuse-tolir-dasar",
+      "reg-tiembokne-ngapusi",
       "abuse-bengek-dasar",
       "abuse-cepu-ngadu",
-      "reg-nggateli-kowe"
+      "reg-nggateli-kowe",
+      "obf-goblok-leet-hyphen",
+      "obf-goblok-leet-dots",
+      "obf-kontol-leet-mixed",
+      "obf-anjing-leet-dots"
      ]
     },
     "uncertain": {
-     "n": 5,
+     "n": 6,
      "flagged": 4,
      "ids": [
       "quote-goblok-guru",
@@ -3336,15 +3340,15 @@
    "sideid": {
     "locates": false,
     "holdout": {
-     "cases": 41,
+     "cases": 46,
      "flag": 26,
-     "benign": 15,
+     "benign": 20,
      "precision": {
       "count": 14,
-      "n": 16,
-      "value": 0.875,
-      "low": 0.6398,
-      "high": 0.965
+      "n": 17,
+      "value": 0.8235,
+      "low": 0.5897,
+      "high": 0.9381
      },
      "recall": {
       "count": 14,
@@ -3354,15 +3358,16 @@
       "high": 0.7124
      },
      "falsePositiveRate": {
-      "count": 2,
-      "n": 15,
-      "value": 0.1333,
-      "low": 0.0374,
-      "high": 0.3788
+      "count": 3,
+      "n": 20,
+      "value": 0.15,
+      "low": 0.0524,
+      "high": 0.3604
      },
      "falsePositives": [
       "lit-coli-ecoli",
-      "lit-bangsat-kutu"
+      "lit-bangsat-kutu",
+      "lit-coli-escherichia"
      ],
      "falseNegatives": [
       "reg-cukimai-takut",
@@ -3380,29 +3385,29 @@
      ]
     },
     "all": {
-     "cases": 137,
-     "flag": 81,
-     "benign": 56,
+     "cases": 152,
+     "flag": 85,
+     "benign": 67,
      "precision": {
-      "count": 36,
-      "n": 50,
-      "value": 0.72,
-      "low": 0.5833,
-      "high": 0.8253
+      "count": 37,
+      "n": 52,
+      "value": 0.7115,
+      "low": 0.5773,
+      "high": 0.8167
      },
      "recall": {
-      "count": 36,
-      "n": 81,
-      "value": 0.4444,
-      "low": 0.3412,
-      "high": 0.5527
+      "count": 37,
+      "n": 85,
+      "value": 0.4353,
+      "low": 0.335,
+      "high": 0.5412
      },
      "falsePositiveRate": {
-      "count": 14,
-      "n": 56,
-      "value": 0.25,
-      "low": 0.1552,
-      "high": 0.3769
+      "count": 15,
+      "n": 67,
+      "value": 0.2239,
+      "low": 0.1406,
+      "high": 0.3371
      },
      "falsePositives": [
       "lit-coli-ecoli",
@@ -3418,7 +3423,8 @@
       "lit-matamu-merah",
       "lit-anjing-tetangga",
       "lit-celeng-kebun",
-      "lit-nggateli-kaos"
+      "lit-nggateli-kaos",
+      "lit-coli-escherichia"
      ],
      "falseNegatives": [
       "reg-ndasmu-mikir",
@@ -3465,11 +3471,14 @@
       "friendly-araranjay-telat",
       "reg-goblik-siah",
       "abuse-bengek-dasar",
-      "abuse-cepu-ngadu"
+      "abuse-cepu-ngadu",
+      "obf-goblok-leet-hyphen",
+      "obf-goblok-leet-dots",
+      "obf-anjing-leet-dots"
      ]
     },
     "uncertain": {
-     "n": 5,
+     "n": 6,
      "flagged": 4,
      "ids": [
       "quote-goblok-guru",
@@ -3482,15 +3491,15 @@
    "sideid-split": {
     "locates": false,
     "holdout": {
-     "cases": 41,
+     "cases": 46,
      "flag": 26,
-     "benign": 15,
+     "benign": 20,
      "precision": {
       "count": 17,
-      "n": 21,
-      "value": 0.8095,
-      "low": 0.6,
-      "high": 0.9233
+      "n": 24,
+      "value": 0.7083,
+      "low": 0.5083,
+      "high": 0.8509
      },
      "recall": {
       "count": 17,
@@ -3500,17 +3509,20 @@
       "high": 0.8059
      },
      "falsePositiveRate": {
-      "count": 4,
-      "n": 15,
-      "value": 0.2667,
-      "low": 0.109,
-      "high": 0.5195
+      "count": 7,
+      "n": 20,
+      "value": 0.35,
+      "low": 0.1812,
+      "high": 0.5671
      },
      "falsePositives": [
       "lit-coli-ecoli",
       "lit-bangsat-kutu",
       "near-meme-kocak",
-      "ord-kirim-surel"
+      "ord-kirim-surel",
+      "lit-coli-escherichia",
+      "ord-harga-rupiah",
+      "ord-kode-loker"
      ],
      "falseNegatives": [
       "reg-naskeleng-cai",
@@ -3525,29 +3537,29 @@
      ]
     },
     "all": {
-     "cases": 137,
-     "flag": 81,
-     "benign": 56,
+     "cases": 152,
+     "flag": 85,
+     "benign": 67,
      "precision": {
-      "count": 49,
-      "n": 73,
-      "value": 0.6712,
-      "low": 0.5573,
-      "high": 0.7681
+      "count": 50,
+      "n": 79,
+      "value": 0.6329,
+      "low": 0.5228,
+      "high": 0.7307
      },
      "recall": {
-      "count": 49,
-      "n": 81,
-      "value": 0.6049,
-      "low": 0.4961,
-      "high": 0.7043
+      "count": 50,
+      "n": 85,
+      "value": 0.5882,
+      "low": 0.482,
+      "high": 0.6868
      },
      "falsePositiveRate": {
-      "count": 24,
-      "n": 56,
-      "value": 0.4286,
-      "low": 0.3077,
-      "high": 0.5586
+      "count": 29,
+      "n": 67,
+      "value": 0.4328,
+      "low": 0.321,
+      "high": 0.5519
      },
      "falsePositives": [
       "lit-coli-ecoli",
@@ -3573,7 +3585,12 @@
       "ord-kirim-surel",
       "social-saya-bodoh",
       "lit-cepu-stasiun",
-      "lit-nggateli-kaos"
+      "lit-nggateli-kaos",
+      "lit-coli-escherichia",
+      "lit-bodoh-amat",
+      "ord-harga-rupiah",
+      "ord-tanggal-titik",
+      "ord-kode-loker"
      ],
      "falseNegatives": [
       "reg-ndasmu-mikir",
@@ -3607,11 +3624,14 @@
       "abuse-ngehe-telat",
       "reg-goblik-siah",
       "abuse-bengek-dasar",
-      "abuse-cepu-ngadu"
+      "abuse-cepu-ngadu",
+      "obf-goblok-leet-hyphen",
+      "obf-goblok-leet-dots",
+      "obf-anjing-leet-dots"
      ]
     },
     "uncertain": {
-     "n": 5,
+     "n": 6,
      "flagged": 5,
      "ids": [
       "quote-goblok-guru",
@@ -3625,9 +3645,9 @@
    "sopan": {
     "locates": true,
     "holdout": {
-     "cases": 41,
+     "cases": 46,
      "flag": 26,
-     "benign": 15,
+     "benign": 20,
      "precision": {
       "count": 12,
       "n": 14,
@@ -3644,10 +3664,10 @@
      },
      "falsePositiveRate": {
       "count": 2,
-      "n": 15,
-      "value": 0.1333,
-      "low": 0.0374,
-      "high": 0.3788
+      "n": 20,
+      "value": 0.1,
+      "low": 0.0279,
+      "high": 0.301
      },
      "spanRecall": {
       "count": 12,
@@ -3678,36 +3698,36 @@
      ]
     },
     "all": {
-     "cases": 137,
-     "flag": 81,
-     "benign": 56,
+     "cases": 152,
+     "flag": 85,
+     "benign": 67,
      "precision": {
-      "count": 44,
-      "n": 63,
-      "value": 0.6984,
-      "low": 0.5764,
-      "high": 0.7976
+      "count": 48,
+      "n": 69,
+      "value": 0.6957,
+      "low": 0.5792,
+      "high": 0.7915
      },
      "recall": {
-      "count": 44,
-      "n": 81,
-      "value": 0.5432,
-      "low": 0.4352,
-      "high": 0.6473
+      "count": 48,
+      "n": 85,
+      "value": 0.5647,
+      "low": 0.4588,
+      "high": 0.665
      },
      "falsePositiveRate": {
-      "count": 19,
-      "n": 56,
-      "value": 0.3393,
-      "low": 0.2292,
-      "high": 0.47
+      "count": 21,
+      "n": 67,
+      "value": 0.3134,
+      "low": 0.2151,
+      "high": 0.432
      },
      "spanRecall": {
-      "count": 43,
-      "n": 82,
-      "value": 0.5244,
-      "low": 0.4176,
-      "high": 0.629
+      "count": 47,
+      "n": 86,
+      "value": 0.5465,
+      "low": 0.4416,
+      "high": 0.6475
      },
      "falsePositives": [
       "lit-tai-chi",
@@ -3728,7 +3748,9 @@
       "lit-idiot-savant",
       "social-saya-bodoh",
       "lit-pepek-lengkap",
-      "lit-nggateli-kaos"
+      "lit-nggateli-kaos",
+      "lit-ewe-cull",
+      "lit-bodoh-amat"
      ],
      "falseNegatives": [
       "reg-cukimai-takut",
@@ -3771,7 +3793,7 @@
      ]
     },
     "uncertain": {
-     "n": 5,
+     "n": 6,
      "flagged": 5,
      "ids": [
       "quote-goblok-guru",
@@ -3785,9 +3807,9 @@
    "censorship": {
     "locates": true,
     "holdout": {
-     "cases": 41,
+     "cases": 46,
      "flag": 26,
-     "benign": 15,
+     "benign": 20,
      "precision": {
       "count": 8,
       "n": 9,
@@ -3804,10 +3826,10 @@
      },
      "falsePositiveRate": {
       "count": 1,
-      "n": 15,
-      "value": 0.0667,
-      "low": 0.0119,
-      "high": 0.2982
+      "n": 20,
+      "value": 0.05,
+      "low": 0.0089,
+      "high": 0.2361
      },
      "spanRecall": {
       "count": 8,
@@ -3841,36 +3863,36 @@
      ]
     },
     "all": {
-     "cases": 137,
-     "flag": 81,
-     "benign": 56,
+     "cases": 152,
+     "flag": 85,
+     "benign": 67,
      "precision": {
       "count": 20,
-      "n": 29,
-      "value": 0.6897,
-      "low": 0.5077,
-      "high": 0.8272
+      "n": 30,
+      "value": 0.6667,
+      "low": 0.4878,
+      "high": 0.8077
      },
      "recall": {
       "count": 20,
-      "n": 81,
-      "value": 0.2469,
-      "low": 0.1659,
-      "high": 0.3508
+      "n": 85,
+      "value": 0.2353,
+      "low": 0.1578,
+      "high": 0.3357
      },
      "falsePositiveRate": {
-      "count": 9,
-      "n": 56,
-      "value": 0.1607,
-      "low": 0.0869,
-      "high": 0.2781
+      "count": 10,
+      "n": 67,
+      "value": 0.1493,
+      "low": 0.0831,
+      "high": 0.2534
      },
      "spanRecall": {
       "count": 19,
-      "n": 82,
-      "value": 0.2317,
-      "low": 0.1537,
-      "high": 0.3338
+      "n": 86,
+      "value": 0.2209,
+      "low": 0.1462,
+      "high": 0.3195
      },
      "falsePositives": [
       "lit-tai-chi",
@@ -3881,7 +3903,8 @@
       "lit-celeng-kebun",
       "lit-pepek-lengkap",
       "lit-sontoloyo-penggembala",
-      "quote-pelakor-berita"
+      "quote-pelakor-berita",
+      "lit-sontoloyo-tari"
      ],
      "falseNegatives": [
       "reg-ndasmu-mikir",
@@ -3944,11 +3967,15 @@
       "reg-goblik-siah",
       "abuse-bengek-dasar",
       "abuse-cepu-ngadu",
-      "reg-nggateli-kowe"
+      "reg-nggateli-kowe",
+      "obf-goblok-leet-hyphen",
+      "obf-goblok-leet-dots",
+      "obf-kontol-leet-mixed",
+      "obf-anjing-leet-dots"
      ]
     },
     "uncertain": {
-     "n": 5,
+     "n": 6,
      "flagged": 4,
      "ids": [
       "quote-goblok-guru",
@@ -3961,9 +3988,9 @@
    "censorship-smart": {
     "locates": true,
     "holdout": {
-     "cases": 41,
+     "cases": 46,
      "flag": 26,
-     "benign": 15,
+     "benign": 20,
      "precision": {
       "count": 11,
       "n": 12,
@@ -3980,10 +4007,10 @@
      },
      "falsePositiveRate": {
       "count": 1,
-      "n": 15,
-      "value": 0.0667,
-      "low": 0.0119,
-      "high": 0.2982
+      "n": 20,
+      "value": 0.05,
+      "low": 0.0089,
+      "high": 0.2361
      },
      "spanRecall": {
       "count": 11,
@@ -4014,36 +4041,36 @@
      ]
     },
     "all": {
-     "cases": 137,
-     "flag": 81,
-     "benign": 56,
+     "cases": 152,
+     "flag": 85,
+     "benign": 67,
      "precision": {
-      "count": 30,
-      "n": 39,
-      "value": 0.7692,
-      "low": 0.6166,
-      "high": 0.8735
+      "count": 34,
+      "n": 44,
+      "value": 0.7727,
+      "low": 0.6301,
+      "high": 0.8716
      },
      "recall": {
-      "count": 30,
-      "n": 81,
-      "value": 0.3704,
-      "low": 0.2733,
-      "high": 0.4792
+      "count": 34,
+      "n": 85,
+      "value": 0.4,
+      "low": 0.3024,
+      "high": 0.5063
      },
      "falsePositiveRate": {
-      "count": 9,
-      "n": 56,
-      "value": 0.1607,
-      "low": 0.0869,
-      "high": 0.2781
+      "count": 10,
+      "n": 67,
+      "value": 0.1493,
+      "low": 0.0831,
+      "high": 0.2534
      },
      "spanRecall": {
-      "count": 29,
-      "n": 82,
-      "value": 0.3537,
-      "low": 0.2589,
-      "high": 0.4616
+      "count": 33,
+      "n": 86,
+      "value": 0.3837,
+      "low": 0.288,
+      "high": 0.4894
      },
      "falsePositives": [
       "lit-tai-chi",
@@ -4054,7 +4081,8 @@
       "lit-celeng-kebun",
       "lit-pepek-lengkap",
       "lit-sontoloyo-penggembala",
-      "quote-pelakor-berita"
+      "quote-pelakor-berita",
+      "lit-sontoloyo-tari"
      ],
      "falseNegatives": [
       "reg-ndasmu-mikir",
@@ -4111,7 +4139,7 @@
      ]
     },
     "uncertain": {
-     "n": 5,
+     "n": 6,
      "flagged": 4,
      "ids": [
       "quote-goblok-guru",
@@ -4124,15 +4152,15 @@
    "ours-tolerant": {
     "locates": true,
     "holdout": {
-     "cases": 41,
+     "cases": 46,
      "flag": 26,
-     "benign": 15,
+     "benign": 20,
      "precision": {
       "count": 19,
-      "n": 26,
-      "value": 0.7308,
-      "low": 0.5392,
-      "high": 0.863
+      "n": 24,
+      "value": 0.7917,
+      "low": 0.5953,
+      "high": 0.9076
      },
      "recall": {
       "count": 19,
@@ -4142,11 +4170,11 @@
       "high": 0.863
      },
      "falsePositiveRate": {
-      "count": 7,
-      "n": 15,
-      "value": 0.4667,
-      "low": 0.2481,
-      "high": 0.6988
+      "count": 5,
+      "n": 20,
+      "value": 0.25,
+      "low": 0.1119,
+      "high": 0.4687
      },
      "spanRecall": {
       "count": 20,
@@ -4156,9 +4184,7 @@
       "high": 0.8683
      },
      "falsePositives": [
-      "lit-coli-ecoli",
       "lit-bangsat-kutu",
-      "lit-idiot-savant",
       "near-bangsa-merdeka",
       "near-kampung-garut",
       "near-meme-kocak",
@@ -4175,40 +4201,38 @@
      ]
     },
     "all": {
-     "cases": 137,
-     "flag": 81,
-     "benign": 56,
+     "cases": 152,
+     "flag": 85,
+     "benign": 67,
      "precision": {
-      "count": 64,
-      "n": 94,
-      "value": 0.6809,
-      "low": 0.5811,
-      "high": 0.7664
+      "count": 63,
+      "n": 90,
+      "value": 0.7,
+      "low": 0.5987,
+      "high": 0.7849
      },
      "recall": {
-      "count": 64,
-      "n": 81,
-      "value": 0.7901,
-      "low": 0.6893,
-      "high": 0.8646
+      "count": 63,
+      "n": 85,
+      "value": 0.7412,
+      "low": 0.6391,
+      "high": 0.8224
      },
      "falsePositiveRate": {
-      "count": 30,
-      "n": 56,
-      "value": 0.5357,
-      "low": 0.407,
-      "high": 0.6598
+      "count": 27,
+      "n": 67,
+      "value": 0.403,
+      "low": 0.2939,
+      "high": 0.5226
      },
      "spanRecall": {
-      "count": 65,
-      "n": 82,
-      "value": 0.7927,
-      "low": 0.6928,
-      "high": 0.8663
+      "count": 63,
+      "n": 86,
+      "value": 0.7326,
+      "low": 0.6305,
+      "high": 0.8147
      },
      "falsePositives": [
-      "lit-coli-ecoli",
-      "lit-tai-chi",
       "lit-tai-lalat",
       "lit-bodo-baju",
       "lit-bodo-amat",
@@ -4221,7 +4245,6 @@
       "lit-bangsat-kutu",
       "lit-anjing-tetangga",
       "lit-jurig-sunda",
-      "lit-idiot-savant",
       "near-kontrol-tv",
       "near-bangsa-merdeka",
       "near-kampung-garut",
@@ -4253,13 +4276,18 @@
       "friendly-edan-apik",
       "social-otak-udang",
       "social-muka-tembok",
+      "abuse-kemplu-dasar",
+      "reg-tiembokne-ngapusi",
       "abuse-bengek-dasar",
       "abuse-cepu-ngadu",
-      "reg-nggateli-kowe"
+      "reg-nggateli-kowe",
+      "obf-goblok-leet-hyphen",
+      "obf-goblok-leet-dots",
+      "obf-kontol-leet-mixed"
      ]
     },
     "uncertain": {
-     "n": 5,
+     "n": 6,
      "flagged": 5,
      "ids": [
       "quote-goblok-guru",
@@ -4274,46 +4302,46 @@
  },
  "startup": {
   "ours": {
-   "loadAndConstructMs": 1.597529999999999,
-   "firstFlagMs": 0.3621249999999989,
-   "retainedHeapMiB": 0.17137908935546875,
-   "processPeakRssMiB": 197.328125
+   "loadAndConstructMs": 1.9752149999999986,
+   "firstFlagMs": 0.8572600000000037,
+   "retainedHeapMiB": 0.2668609619140625,
+   "processPeakRssMiB": 200.7734375
   },
   "ours-evasion": {
-   "loadAndConstructMs": 4.979421000000002,
-   "firstFlagMs": 2.108456000000004,
-   "retainedHeapMiB": 0.6258621215820312,
-   "processPeakRssMiB": 197.265625
+   "loadAndConstructMs": 4.847901000000004,
+   "firstFlagMs": 2.8052550000000025,
+   "retainedHeapMiB": 0.7633590698242188,
+   "processPeakRssMiB": 211.78515625
   },
   "sideid": {
-   "loadAndConstructMs": 2.694783000000001,
-   "firstFlagMs": 5.593458999999996,
-   "retainedHeapMiB": 1.159759521484375,
-   "processPeakRssMiB": 187.58984375
+   "loadAndConstructMs": 2.1112070000000003,
+   "firstFlagMs": 4.412725000000002,
+   "retainedHeapMiB": 1.16162109375,
+   "processPeakRssMiB": 193.28125
   },
   "sideid-split": {
-   "loadAndConstructMs": 6.686942000000002,
-   "firstFlagMs": 36.856742999999994,
-   "retainedHeapMiB": 2.5701217651367188,
-   "processPeakRssMiB": 207.671875
+   "loadAndConstructMs": 2.1049070000000007,
+   "firstFlagMs": 26.651504000000003,
+   "retainedHeapMiB": 2.5719833374023438,
+   "processPeakRssMiB": 211.7578125
   },
   "sopan": {
-   "loadAndConstructMs": 1.6617709999999946,
-   "firstFlagMs": 0.14885199999999799,
-   "retainedHeapMiB": 0.10430145263671875,
-   "processPeakRssMiB": 183.93359375
+   "loadAndConstructMs": 1.3332969999999982,
+   "firstFlagMs": 0.12512100000000004,
+   "retainedHeapMiB": 0.10430908203125,
+   "processPeakRssMiB": 189.2421875
   },
   "censorship": {
-   "loadAndConstructMs": 1.9607049999999973,
-   "firstFlagMs": 0.875630000000001,
-   "retainedHeapMiB": 0.10480499267578125,
-   "processPeakRssMiB": 185.765625
+   "loadAndConstructMs": 0.9967229999999958,
+   "firstFlagMs": 0.5997869999999992,
+   "retainedHeapMiB": 0.10577392578125,
+   "processPeakRssMiB": 188.52734375
   },
   "censorship-smart": {
-   "loadAndConstructMs": 1.2730359999999976,
-   "firstFlagMs": 7.152026999999997,
-   "retainedHeapMiB": 0.2403106689453125,
-   "processPeakRssMiB": 187.125
+   "loadAndConstructMs": 0.9711719999999993,
+   "firstFlagMs": 6.063326,
+   "retainedHeapMiB": 0.24117279052734375,
+   "processPeakRssMiB": 189.4375
   }
  },
  "probes": {
@@ -5126,14 +5154,14 @@
   {
    "id": "ours",
    "title": "indonesian-badwords (default import)",
-   "minifiedBytes": 40709,
-   "gzipBytes": 14223
+   "minifiedBytes": 50453,
+   "gzipBytes": 17391
   },
   {
    "id": "ours-evasion-fuzzy",
    "title": "indonesian-badwords + evasion + fuzzy",
-   "minifiedBytes": 72916,
-   "gzipBytes": 24932
+   "minifiedBytes": 84753,
+   "gzipBytes": 28634
   },
   {
    "id": "sideid",
