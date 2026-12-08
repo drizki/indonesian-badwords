@@ -7,6 +7,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [2.8.1] - 2026-12-08
+
+- Maintenance release with no runtime, API, dictionary or type change: the published files differ from 2.8.0 only in the version. CI, validation and publishing use `actions/setup-node` 7.2.0 (#71), and the example apps move to Playwright 1.65.2, Svelte 5.60.2, svelte-check 4.7.9, Vite 8.4.1, Vue 3.5.47 and current Vite plugins (#72). The examples still check against TypeScript 6.0.3.
+
 ## [2.8.0] - 2026-12-07
 
 - Per-entry matching rules (#41): `dictionary` and `addWords()` accept entry objects `{ word, mode, evasion, fuzzy, ignoreRepeatedLetters }` next to strings; omitted fields inherit the checker options, and `evasion: false` or `fuzzy: false` switches a checker-level policy off for one word. New `DictionaryEntry` and `DictionaryInput` types and an `entries` snapshot that round-trips rules through the constructor and `addWords()` (`dict` stays `string[]`). Words with the same rule share one matcher (at most 16 distinct rules); string-only dictionaries behave exactly as before. Each rule keeps its own fast path, so a mixed checker costs about the sum of its parts.
