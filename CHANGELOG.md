@@ -7,6 +7,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [2.8.2] - 2026-12-11
+
+- Maintenance release with no runtime, API, dictionary or type change: the published files differ from 2.8.1 only in the version. The example apps type-check with `vue-tsc` 3.4.1 (#76).
+
 ## [2.8.1] - 2026-12-08
 
 - Maintenance release with no runtime, API, dictionary or type change: the published files differ from 2.8.0 only in the version. CI, validation and publishing use `actions/setup-node` 7.2.0 (#71), and the example apps move to Playwright 1.65.2, Svelte 5.60.2, svelte-check 4.7.9, Vite 8.4.1, Vue 3.5.47 and current Vite plugins (#72). The examples still check against TypeScript 6.0.3.
