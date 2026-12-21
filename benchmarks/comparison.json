@@ -340,12 +340,12 @@
   "accuracy": {
    "corpus": {
     "file": "evaluation/corpus.json",
-    "sha256": "09dfee4b452ce57aece04a932e263cefeb42fc9498e1ff1d032a4d17e77fdf25",
-    "cases": 177,
-    "scored": 169,
+    "sha256": "f83db5b24b4ee798cd750d7e76ce812c18e7410e7681714d4ddee9bc2c03bf00",
+    "cases": 180,
+    "scored": 172,
     "uncertain": 8,
     "labelledBy": "The maintainer, as a single native-speaker reviewer",
-    "proposed": 35
+    "proposed": 38
    },
    "adapters": {
     "indonesian-badwords": "find(): every occurrence with its offsets",
@@ -3044,12 +3044,12 @@
   "definition": {
    "corpus": {
     "file": "evaluation/corpus.json",
-    "sha256": "09dfee4b452ce57aece04a932e263cefeb42fc9498e1ff1d032a4d17e77fdf25",
-    "cases": 177,
-    "scored": 169,
+    "sha256": "f83db5b24b4ee798cd750d7e76ce812c18e7410e7681714d4ddee9bc2c03bf00",
+    "cases": 180,
+    "scored": 172,
     "uncertain": 8,
     "labelledBy": "The maintainer, as a single native-speaker reviewer",
-    "proposed": 35
+    "proposed": 38
    },
    "adapters": {
     "indonesian-badwords": "find(): every occurrence with its offsets",
@@ -3111,9 +3111,9 @@
      ]
     },
     "all": {
-     "cases": 169,
+     "cases": 172,
      "flag": 90,
-     "benign": 79,
+     "benign": 82,
      "precision": {
       "count": 51,
       "n": 62,
@@ -3130,10 +3130,10 @@
      },
      "falsePositiveRate": {
       "count": 11,
-      "n": 79,
-      "value": 0.1392,
-      "low": 0.0796,
-      "high": 0.2324
+      "n": 82,
+      "value": 0.1341,
+      "low": 0.0766,
+      "high": 0.2245
      },
      "spanRecall": {
       "count": 52,
@@ -3256,9 +3256,9 @@
      ]
     },
     "all": {
-     "cases": 169,
+     "cases": 172,
      "flag": 90,
-     "benign": 79,
+     "benign": 82,
      "precision": {
       "count": 55,
       "n": 66,
@@ -3275,10 +3275,10 @@
      },
      "falsePositiveRate": {
       "count": 11,
-      "n": 79,
-      "value": 0.1392,
-      "low": 0.0796,
-      "high": 0.2324
+      "n": 82,
+      "value": 0.1341,
+      "low": 0.0766,
+      "high": 0.2245
      },
      "spanRecall": {
       "count": 55,
@@ -3397,9 +3397,9 @@
      ]
     },
     "all": {
-     "cases": 169,
+     "cases": 172,
      "flag": 90,
-     "benign": 79,
+     "benign": 82,
      "precision": {
       "count": 42,
       "n": 60,
@@ -3416,10 +3416,10 @@
      },
      "falsePositiveRate": {
       "count": 18,
-      "n": 79,
-      "value": 0.2278,
-      "low": 0.1493,
-      "high": 0.3317
+      "n": 82,
+      "value": 0.2195,
+      "low": 0.1436,
+      "high": 0.3205
      },
      "falsePositives": [
       "lit-coli-ecoli",
@@ -3554,15 +3554,15 @@
      ]
     },
     "all": {
-     "cases": 169,
+     "cases": 172,
      "flag": 90,
-     "benign": 79,
+     "benign": 82,
      "precision": {
       "count": 55,
-      "n": 92,
-      "value": 0.5978,
-      "low": 0.4957,
-      "high": 0.6922
+      "n": 93,
+      "value": 0.5914,
+      "low": 0.4898,
+      "high": 0.6857
      },
      "recall": {
       "count": 55,
@@ -3572,11 +3572,11 @@
       "high": 0.7053
      },
      "falsePositiveRate": {
-      "count": 37,
-      "n": 79,
-      "value": 0.4684,
-      "low": 0.3624,
-      "high": 0.5773
+      "count": 38,
+      "n": 82,
+      "value": 0.4634,
+      "low": 0.3595,
+      "high": 0.5706
      },
      "falsePositives": [
       "lit-coli-ecoli",
@@ -3615,7 +3615,8 @@
       "policy-sabu-sabu-berita",
       "name-sabu-raijua-bupati",
       "name-sabu-suku-pulau",
-      "policy-xnxx-blokir"
+      "policy-xnxx-blokir",
+      "near-modar-mod-ar"
      ],
      "falseNegatives": [
       "reg-ndasmu-mikir",
@@ -3725,9 +3726,9 @@
      ]
     },
     "all": {
-     "cases": 169,
+     "cases": 172,
      "flag": 90,
-     "benign": 79,
+     "benign": 82,
      "precision": {
       "count": 52,
       "n": 75,
@@ -3744,10 +3745,10 @@
      },
      "falsePositiveRate": {
       "count": 23,
-      "n": 79,
-      "value": 0.2911,
-      "low": 0.2025,
-      "high": 0.3991
+      "n": 82,
+      "value": 0.2805,
+      "low": 0.1948,
+      "high": 0.3859
      },
      "spanRecall": {
       "count": 51,
@@ -3894,9 +3895,9 @@
      ]
     },
     "all": {
-     "cases": 169,
+     "cases": 172,
      "flag": 90,
-     "benign": 79,
+     "benign": 82,
      "precision": {
       "count": 21,
       "n": 33,
@@ -3913,10 +3914,10 @@
      },
      "falsePositiveRate": {
       "count": 12,
-      "n": 79,
-      "value": 0.1519,
-      "low": 0.0891,
-      "high": 0.247
+      "n": 82,
+      "value": 0.1463,
+      "low": 0.0857,
+      "high": 0.2386
      },
      "spanRecall": {
       "count": 20,
@@ -4078,15 +4079,15 @@
      ]
     },
     "all": {
-     "cases": 169,
+     "cases": 172,
      "flag": 90,
-     "benign": 79,
+     "benign": 82,
      "precision": {
       "count": 35,
-      "n": 47,
-      "value": 0.7447,
-      "low": 0.6049,
-      "high": 0.8475
+      "n": 48,
+      "value": 0.7292,
+      "low": 0.59,
+      "high": 0.8343
      },
      "recall": {
       "count": 35,
@@ -4096,11 +4097,11 @@
       "high": 0.4922
      },
      "falsePositiveRate": {
-      "count": 12,
-      "n": 79,
-      "value": 0.1519,
-      "low": 0.0891,
-      "high": 0.247
+      "count": 13,
+      "n": 82,
+      "value": 0.1585,
+      "low": 0.0951,
+      "high": 0.2526
      },
      "spanRecall": {
       "count": 34,
@@ -4121,7 +4122,8 @@
       "quote-pelakor-berita",
       "lit-sontoloyo-tari",
       "lit-perek-bab-kitab",
-      "policy-porno-blokir"
+      "policy-porno-blokir",
+      "near-perek-per-3k"
      ],
      "falseNegatives": [
       "reg-ndasmu-mikir",
@@ -4244,15 +4246,15 @@
      ]
     },
     "all": {
-     "cases": 169,
+     "cases": 172,
      "flag": 90,
-     "benign": 79,
+     "benign": 82,
      "precision": {
       "count": 64,
-      "n": 92,
-      "value": 0.6957,
-      "low": 0.5954,
-      "high": 0.7803
+      "n": 93,
+      "value": 0.6882,
+      "low": 0.5881,
+      "high": 0.7733
      },
      "recall": {
       "count": 64,
@@ -4262,11 +4264,11 @@
       "high": 0.7946
      },
      "falsePositiveRate": {
-      "count": 28,
-      "n": 79,
-      "value": 0.3544,
-      "low": 0.258,
-      "high": 0.4644
+      "count": 29,
+      "n": 82,
+      "value": 0.3537,
+      "low": 0.2589,
+      "high": 0.4616
      },
      "spanRecall": {
       "count": 64,
@@ -4303,7 +4305,8 @@
       "quote-pelakor-berita",
       "lit-jambret-warga",
       "lit-mewek-adik",
-      "lit-perek-bab-kitab"
+      "lit-perek-bab-kitab",
+      "near-perek-per-3k"
      ],
      "falseNegatives": [
       "reg-asu-tenan",

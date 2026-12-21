@@ -199,12 +199,14 @@ test('dictionary selection per policy, and why a preset is no broader than the d
     assert.deepEqual([...rated4].sort(), [...substring].sort(), 'every severity-4 word is a substring word');
 });
 
-test('child-safe has substring rules only; strict also gives words shorter than seven letters the rule fuzzy: false; no other preset has per-entry rules', () => {
+test('per-entry rules: evasion: false for three short words, substring in child-safe and strict, fuzzy: false below seven letters in strict', () => {
     for (const name of names) {
         const description = describePreset(name);
         const rules = description.entries.filter((entry) => typeof entry !== 'string');
+        const literal = evasive.includes(name) ? ['perek', 'modar', 'pekok'] : [];
+        assert.deepEqual([...description.dictionary.evasionOffWords].sort(), [...literal].sort(), name);
         if (!substringed.includes(name)) {
-            assert.deepEqual(rules, [], name);
+            assert.deepEqual(rules.map((entry) => ({ ...entry })).sort((a, b) => a.word.localeCompare(b.word)), [...literal].sort().map((word) => ({ word, evasion: false })), name);
             assert.equal(description.dictionary.fuzzyOffBelow, null);
             continue;
         }
@@ -213,7 +215,8 @@ test('child-safe has substring rules only; strict also gives words shorter than 
         for (const entry of description.entries) {
             const word = typeof entry === 'string' ? entry : entry.word;
             const substring = description.dictionary.substringWords.includes(word);
-            if (substring) assert.deepEqual({ ...entry }, strict ? { word, mode: 'substring', fuzzy: false } : { word, mode: 'substring' });
+            if (literal.includes(word)) assert.deepEqual({ ...entry }, strict ? { word, evasion: false, fuzzy: false } : { word, evasion: false });
+            else if (substring) assert.deepEqual({ ...entry }, strict ? { word, mode: 'substring', fuzzy: false } : { word, mode: 'substring' });
             else if (strict && [...word].length < 7) assert.deepEqual({ ...entry }, { word, fuzzy: false }, word);
             else assert.equal(typeof entry, 'string', word);
         }

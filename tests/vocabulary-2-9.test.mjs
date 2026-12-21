@@ -106,9 +106,29 @@ test('every new variant records the delegated decision and no native-speaker rev
         assert.ok(variant.notes.some((note) => note.includes(decision)), `${surface}: notes`);
         assert.ok(variant.severityRationale.includes(decision), `${surface}: severityRationale`);
         assert.ok(variant.presetReason.includes(decision), `${surface}: presetReason`);
-        assert.ok(!variant.notes.some((note) => note.startsWith('Covered by maintainer native-speaker review')), surface);
+        // The only mention of a review anywhere in the record is the exact delegated wording.
+        assert.ok(!/native[- ]?(?:speaker )?review/iu.test(JSON.stringify(variant).replaceAll(decision, '')), `${surface}: claims a review`);
+        assert.ok(variant.literalUseRisks.length > 0, `${surface}: literal-use risks`);
         assert.equal(variant.recommendation, null, surface);
         assert.equal(variant.recommendationStatus, null, surface);
         assert.ok(variant.evidence.every((claim) => claim.verification === 'read' && getSource(claim.sourceId).url === claim.url), surface);
+    }
+});
+
+test('ndhasmu cites only what the article shows: example (30), coarse register, insult inferred', () => {
+    const variant = variantOf('ndhasmu');
+    for (const claim of [...variant.evidence, ...variant.abusiveRegions.flatMap((region) => region.evidence)]) {
+        assert.equal(claim.locator, 'Printed p.254 (PDF p.6), example (30)');
+        assert.doesNotMatch(claim.subjectSense, /taunt|insult/u);
+    }
+    assert.ok(variant.notes.some((note) => note.includes('insult category is inferred from ndasmu')));
+});
+
+test('evasive presets match the short new words as written, not inside ordinary number text', () => {
+    for (const name of ['expanded', 'chat', 'child-safe', 'strict']) {
+        const checker = createChecker(name);
+        for (const text of ['Harga promo 25rb per 3K followers', 'Upah per 3k kata', '1k per 3k', 'Naik gaji per 3 k', 'Kotak P3K ok?', 'Tes P3K ok, tinggal tunggu',
+            'Pasang mod ar dulu', 'Mod-AR', 'Pe kok mahal', 'per ek']) assert.deepEqual(checker.badwords(text), [], `${name}: ${text}`);
+        for (const [text, word] of [['Dasar perek!', 'perek'], ['MODAR lu', 'modar'], ['Pekok kowe', 'pekok'], ['p3r3k', 'perek']]) assert.deepEqual(checker.badwords(text), [word], `${name}: ${text}`);
     }
 });

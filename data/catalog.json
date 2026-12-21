@@ -13757,14 +13757,14 @@
           "literalUseRiskCoverage": "Empty risk arrays mean no risk documented in this review, not proof that benign names, compounds, senses or quotations do not exist.",
           "registerRationale": "The attached exact-form claims document coarse use or an offensive label; this does not assess a new message.",
           "notes": [
-            "Selection, categories and severity are a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review. Added to the existing ndasmu sense as its dh spelling; level 2 matches ndasmu."
+            "Selection, categories and severity are a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review. Added to the existing ndasmu sense as its dh spelling; level 2 matches ndasmu. The cited article supports the coarse register only: it separates rough words from swearwords, so the insult category is inferred from ndasmu."
           ],
           "literalRiskEvidence": [],
           "evidence": [
             {
               "sourceId": "wijana-2008-humaniora",
               "url": "https://journal.ugm.ac.id/jurnal-humaniora/article/download/941/788",
-              "locator": "Printed p.254 (PDF p.6), example (30); word list, printed p.256 (PDF p.8)",
+              "locator": "Printed p.254 (PDF p.6), example (30)",
               "supports": [
                 "surface",
                 "sense",
@@ -13776,7 +13776,7 @@
               "subjectForms": [
                 "ndhasmu"
               ],
-              "subjectSense": "head-reference possessive taunt, dh spelling",
+              "subjectSense": "coarse head reference with possessive, dh spelling",
               "usageScope": "coarse-use",
               "scope": "exact-surface",
               "method": "elicited examples from two native informants"
@@ -13793,7 +13793,7 @@
                 {
                   "sourceId": "wijana-2008-humaniora",
                   "url": "https://journal.ugm.ac.id/jurnal-humaniora/article/download/941/788",
-                  "locator": "Printed p.254 (PDF p.6), example (30); word list, printed p.256 (PDF p.8)",
+                  "locator": "Printed p.254 (PDF p.6), example (30)",
                   "supports": [
                     "surface",
                     "sense",
@@ -13805,7 +13805,7 @@
                   "subjectForms": [
                     "ndhasmu"
                   ],
-                  "subjectSense": "head-reference possessive taunt, dh spelling",
+                  "subjectSense": "coarse head reference with possessive, dh spelling",
                   "usageScope": "coarse-use",
                   "scope": "exact-surface",
                   "method": "elicited examples from two native informants"
@@ -32113,7 +32113,7 @@
           "presetReason": "Included in reviewed-core for the coarse use documented by the scoped claims. A lexical match does not determine intent. Inclusion is a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review.",
           "severityRationale": "Editorial level 3 applies only to the coarse sense supported for perek by the cited evidence; literal, quoted, friendly or unrelated homonymous uses do not inherit it. The level is a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review, not a cited source. Not a toxicity probability or a rating of hostile intent.",
           "literalUseRisks": [
-            "A separate Hebrew-derived entry on the same page documents perek as a chapter of a religious text; quotation of the offensive sense in discussion of language or law is also possible without a present attack."
+            "A separate English entry (Judaism) on the same page documents perek as a chapter of a religious text; quotation of the offensive sense in discussion of language or law is also possible without a present attack."
           ],
           "literalUseRiskCoverage": "Empty risk arrays mean no risk documented in this review, not proof that benign names, compounds, senses or quotations do not exist.",
           "registerRationale": "The attached exact-form claims document coarse use or an offensive label; this does not assess a new message.",
@@ -32127,7 +32127,7 @@
                 {
                   "sourceId": "wiktionary-en-perek",
                   "url": "https://en.wiktionary.org/wiki/perek",
-                  "locator": "Hebrew-derived entry perek (Judaism)",
+                  "locator": "English section, perek (Judaism)",
                   "supports": [
                     "surface",
                     "literal-use"
@@ -32207,7 +32207,7 @@
             {
               "sourceId": "wiktionary-en-perek",
               "url": "https://en.wiktionary.org/wiki/perek",
-              "locator": "Hebrew-derived entry perek (Judaism)",
+              "locator": "English section, perek (Judaism)",
               "supports": [
                 "surface",
                 "literal-use"
@@ -33262,7 +33262,7 @@
                 "variant-relation",
                 "sense"
               ],
-              "statement": "The government dictionary spells the same colloquial word sakau, for the state of a drug user in withdrawal. The spelling sakau is not a surface of this catalog.",
+              "statement": "The government dictionary spells the same colloquial word sakau, for a state of craving or addiction. The spelling sakau is not a surface of this catalog.",
               "verification": "read",
               "subjectForms": [
                 "sakau"
@@ -34423,7 +34423,7 @@
     },
     {
       "id": "wiktionary-en-perek",
-      "title": "Wiktionary, perek (Indonesian and Hebrew-derived entries)",
+      "title": "Wiktionary, perek (Indonesian and English entries)",
       "url": "https://en.wiktionary.org/wiki/perek",
       "alternateUrls": [],
       "type": "open-dictionary",

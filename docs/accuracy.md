@@ -18,7 +18,7 @@ evaluation corpus. Read the limits before the numbers.
 
 <!-- generated:status:start -->
 
-142 of 177 labels have been reviewed by the maintainer, a single native-speaker reviewer; 35 are still `proposed`: drafted by an AI agent and not yet reviewed. A result that depends on a proposed label is provisional and cannot support a release-note claim (threshold T6). The tables count proposed labels like any other. 2 case texts were revised by the maintainer during review (the `revisions` field). A reviewed label is one reviewer's judgement, not ground truth.
+142 of 180 labels have been reviewed by the maintainer, a single native-speaker reviewer; 38 are still `proposed`: drafted by an AI agent and not yet reviewed. A result that depends on a proposed label is provisional and cannot support a release-note claim (threshold T6). The tables count proposed labels like any other. 2 case texts were revised by the maintainer during review (the `revisions` field). A reviewed label is one reviewer's judgement, not ground truth.
 
 <!-- generated:status:end -->
 
@@ -57,10 +57,10 @@ split and stratum the tables need, no per-case dump) are [`evaluation/baseline.j
 
 |  | Cases |
 | --- | --- |
-| All | 177 |
-| Flag / benign / uncertain | 90 / 79 / 8 |
-| Dev / holdout | 129 / 48 |
-| Labels proposed / reviewed | 35 / 142 |
+| All | 180 |
+| Flag / benign / uncertain | 90 / 82 / 8 |
+| Dev / holdout | 132 / 48 |
+| Labels proposed / reviewed | 38 / 142 |
 
 ### Cases by phenomenon and split
 
@@ -75,7 +75,7 @@ Each cell: flag / benign / uncertain.
 | literal-homonym | 0 / 28 / 0 | 0 / 5 / 0 |
 | multiword | 1 / 0 / 0 | 1 / 0 / 0 |
 | name-or-loanword | 0 / 8 / 0 | 0 / 3 / 0 |
-| near-neighbour | 0 / 10 / 0 | 0 / 5 / 0 |
+| near-neighbour | 0 / 13 / 0 | 0 / 5 / 0 |
 | obfuscation | 12 / 0 / 0 | 3 / 0 / 0 |
 | ordinary | 0 / 11 / 0 | 0 / 7 / 0 |
 | quoted-or-reported | 0 / 1 / 6 | 0 / 0 / 2 |
@@ -93,7 +93,7 @@ Each cell: flag / benign / uncertain.
 | betawi | 1 / 0 / 0 | 2 / 0 / 0 |
 | bugis | 0 / 1 / 0 | 0 / 0 / 0 |
 | english | 0 / 2 / 0 | 0 / 0 / 0 |
-| general | 39 / 43 / 5 | 15 / 19 / 1 |
+| general | 39 / 46 / 5 | 15 / 19 / 1 |
 | javanese | 10 / 9 / 1 | 5 / 1 / 1 |
 | makassar | 1 / 0 / 0 | 0 / 0 / 0 |
 | malay-influenced | 2 / 0 / 0 | 1 / 0 / 0 |
@@ -141,47 +141,47 @@ Each cell: rate (95% Wilson interval) count/n. † marks n below 10: too small t
 | Preset child-safe | 91% (73%–98%) 21/23 | 81% (62%–91%) 21/26 | 81% (63%–92%) 22/27 | 10% (3%–30%) 2/20 |
 | Preset strict | 85% (66%–94%) 22/26 | 85% (66%–94%) 22/26 | 85% (68%–94%) 23/27 | 20% (8%–42%) 4/20 |
 
-### Results: dev (64 flag, 59 benign)
+### Results: dev (64 flag, 62 benign)
 
 Each cell: rate (95% Wilson interval) count/n. † marks n below 10: too small to support a claim.
 
 | Recipe | Precision | Recall | Span recall | Benign false-positive rate |
 | --- | --- | --- | --- | --- |
-| Default | 76% (61%–87%) 32/42 | 50% (38%–62%) 32/64 | 50% (38%–62%) 32/64 | 17% (9%–28%) 10/59 |
-| Expanded | 60% (48%–71%) 39/65 | 61% (49%–72%) 39/64 | 61% (49%–72%) 39/64 | 44% (32%–57%) 26/59 |
-| Reviewed core | 85% (64%–95%) 17/20 | 27% (17%–38%) 17/64 | 27% (17%–38%) 17/64 | 5% (2%–14%) 3/59 |
-| Reviewed + contextual | 61% (48%–72%) 37/61 | 58% (46%–69%) 37/64 | 58% (46%–69%) 37/64 | 41% (29%–53%) 24/59 |
-| Default + evasion | 79% (65%–88%) 37/47 | 58% (46%–69%) 37/64 | 56% (44%–68%) 36/64 | 17% (9%–28%) 10/59 |
-| Default + fuzzy | 63% (50%–74%) 39/62 | 61% (49%–72%) 39/64 | 61% (49%–72%) 39/64 | 39% (28%–52%) 23/59 |
-| Default + evasion + fuzzy | 66% (54%–76%) 45/68 | 70% (58%–80%) 45/64 | 69% (57%–79%) 44/64 | 39% (28%–52%) 23/59 |
-| Expanded, substring mode | 56% (45%–67%) 41/73 | 64% (52%–75%) 41/64 | 61% (49%–72%) 39/64 | 54% (42%–66%) 32/59 |
-| Preset conservative | 92% (65%–99%) 11/12 | 17% (10%–28%) 11/64 | 17% (10%–28%) 11/64 | 2% (0%–9%) 1/59 |
-| Preset reviewed | 93% (70%–99%) 14/15 | 22% (14%–33%) 14/64 | 22% (14%–33%) 14/64 | 2% (0%–9%) 1/59 |
-| Preset expanded | 65% (52%–76%) 37/57 | 58% (46%–69%) 37/64 | 58% (46%–69%) 37/64 | 34% (23%–47%) 20/59 |
-| Preset chat | 68% (55%–78%) 42/62 | 66% (53%–76%) 42/64 | 66% (53%–76%) 42/64 | 34% (23%–47%) 20/59 |
-| Preset child-safe | 68% (55%–78%) 42/62 | 66% (53%–76%) 42/64 | 66% (53%–76%) 42/64 | 34% (23%–47%) 20/59 |
-| Preset strict | 69% (57%–78%) 48/70 | 75% (63%–84%) 48/64 | 75% (63%–84%) 48/64 | 37% (26%–50%) 22/59 |
+| Default | 76% (61%–87%) 32/42 | 50% (38%–62%) 32/64 | 50% (38%–62%) 32/64 | 16% (9%–27%) 10/62 |
+| Expanded | 60% (48%–71%) 39/65 | 61% (49%–72%) 39/64 | 61% (49%–72%) 39/64 | 42% (30%–54%) 26/62 |
+| Reviewed core | 85% (64%–95%) 17/20 | 27% (17%–38%) 17/64 | 27% (17%–38%) 17/64 | 5% (2%–13%) 3/62 |
+| Reviewed + contextual | 61% (48%–72%) 37/61 | 58% (46%–69%) 37/64 | 58% (46%–69%) 37/64 | 39% (28%–51%) 24/62 |
+| Default + evasion | 79% (65%–88%) 37/47 | 58% (46%–69%) 37/64 | 56% (44%–68%) 36/64 | 16% (9%–27%) 10/62 |
+| Default + fuzzy | 63% (50%–74%) 39/62 | 61% (49%–72%) 39/64 | 61% (49%–72%) 39/64 | 37% (26%–50%) 23/62 |
+| Default + evasion + fuzzy | 65% (53%–75%) 45/69 | 70% (58%–80%) 45/64 | 69% (57%–79%) 44/64 | 39% (28%–51%) 24/62 |
+| Expanded, substring mode | 56% (45%–67%) 41/73 | 64% (52%–75%) 41/64 | 61% (49%–72%) 39/64 | 52% (39%–64%) 32/62 |
+| Preset conservative | 92% (65%–99%) 11/12 | 17% (10%–28%) 11/64 | 17% (10%–28%) 11/64 | 2% (0%–9%) 1/62 |
+| Preset reviewed | 93% (70%–99%) 14/15 | 22% (14%–33%) 14/64 | 22% (14%–33%) 14/64 | 2% (0%–9%) 1/62 |
+| Preset expanded | 65% (52%–76%) 37/57 | 58% (46%–69%) 37/64 | 58% (46%–69%) 37/64 | 32% (22%–45%) 20/62 |
+| Preset chat | 68% (55%–78%) 42/62 | 66% (53%–76%) 42/64 | 66% (53%–76%) 42/64 | 32% (22%–45%) 20/62 |
+| Preset child-safe | 68% (55%–78%) 42/62 | 66% (53%–76%) 42/64 | 66% (53%–76%) 42/64 | 32% (22%–45%) 20/62 |
+| Preset strict | 69% (57%–78%) 48/70 | 75% (63%–84%) 48/64 | 75% (63%–84%) 48/64 | 35% (25%–48%) 22/62 |
 
-### Results: all (90 flag, 79 benign)
+### Results: all (90 flag, 82 benign)
 
 Each cell: rate (95% Wilson interval) count/n. † marks n below 10: too small to support a claim.
 
 | Recipe | Precision | Recall | Span recall | Benign false-positive rate |
 | --- | --- | --- | --- | --- |
-| Default | 82% (71%–90%) 51/62 | 57% (46%–66%) 51/90 | 57% (47%–67%) 52/91 | 14% (8%–23%) 11/79 |
-| Expanded | 66% (56%–75%) 61/92 | 68% (58%–77%) 61/90 | 68% (58%–77%) 62/91 | 39% (29%–50%) 31/79 |
-| Reviewed core | 88% (73%–95%) 29/33 | 32% (23%–42%) 29/90 | 32% (23%–42%) 29/91 | 5% (2%–12%) 4/79 |
-| Reviewed + contextual | 67% (56%–76%) 58/87 | 64% (54%–74%) 58/90 | 65% (55%–74%) 59/91 | 37% (27%–48%) 29/79 |
-| Default + evasion | 84% (73%–91%) 56/67 | 62% (52%–72%) 56/90 | 62% (51%–71%) 56/91 | 14% (8%–23%) 11/79 |
-| Default + fuzzy | 67% (57%–76%) 58/86 | 64% (54%–74%) 58/90 | 65% (55%–74%) 59/91 | 35% (26%–46%) 28/79 |
-| Default + evasion + fuzzy | 70% (60%–78%) 64/92 | 71% (61%–79%) 64/90 | 70% (60%–79%) 64/91 | 35% (26%–46%) 28/79 |
-| Expanded, substring mode | 62% (52%–71%) 64/103 | 71% (61%–79%) 64/90 | 68% (58%–77%) 62/91 | 49% (39%–60%) 39/79 |
-| Preset conservative | 92% (75%–98%) 23/25 | 26% (18%–35%) 23/90 | 25% (17%–35%) 23/91 | 3% (1%–9%) 2/79 |
-| Preset reviewed | 93% (77%–98%) 26/28 | 29% (21%–39%) 26/90 | 29% (20%–39%) 26/91 | 3% (1%–9%) 2/79 |
-| Preset expanded | 73% (62%–81%) 58/80 | 64% (54%–74%) 58/90 | 65% (55%–74%) 59/91 | 28% (19%–39%) 22/79 |
-| Preset chat | 74% (64%–82%) 63/85 | 70% (60%–78%) 63/90 | 70% (60%–79%) 64/91 | 28% (19%–39%) 22/79 |
-| Preset child-safe | 74% (64%–82%) 63/85 | 70% (60%–78%) 63/90 | 70% (60%–79%) 64/91 | 28% (19%–39%) 22/79 |
-| Preset strict | 73% (63%–81%) 70/96 | 78% (68%–85%) 70/90 | 78% (68%–85%) 71/91 | 33% (24%–44%) 26/79 |
+| Default | 82% (71%–90%) 51/62 | 57% (46%–66%) 51/90 | 57% (47%–67%) 52/91 | 13% (8%–22%) 11/82 |
+| Expanded | 66% (56%–75%) 61/92 | 68% (58%–77%) 61/90 | 68% (58%–77%) 62/91 | 38% (28%–49%) 31/82 |
+| Reviewed core | 88% (73%–95%) 29/33 | 32% (23%–42%) 29/90 | 32% (23%–42%) 29/91 | 5% (2%–12%) 4/82 |
+| Reviewed + contextual | 67% (56%–76%) 58/87 | 64% (54%–74%) 58/90 | 65% (55%–74%) 59/91 | 35% (26%–46%) 29/82 |
+| Default + evasion | 84% (73%–91%) 56/67 | 62% (52%–72%) 56/90 | 62% (51%–71%) 56/91 | 13% (8%–22%) 11/82 |
+| Default + fuzzy | 67% (57%–76%) 58/86 | 64% (54%–74%) 58/90 | 65% (55%–74%) 59/91 | 34% (25%–45%) 28/82 |
+| Default + evasion + fuzzy | 69% (59%–77%) 64/93 | 71% (61%–79%) 64/90 | 70% (60%–79%) 64/91 | 35% (26%–46%) 29/82 |
+| Expanded, substring mode | 62% (52%–71%) 64/103 | 71% (61%–79%) 64/90 | 68% (58%–77%) 62/91 | 48% (37%–58%) 39/82 |
+| Preset conservative | 92% (75%–98%) 23/25 | 26% (18%–35%) 23/90 | 25% (17%–35%) 23/91 | 2% (1%–8%) 2/82 |
+| Preset reviewed | 93% (77%–98%) 26/28 | 29% (21%–39%) 26/90 | 29% (20%–39%) 26/91 | 2% (1%–8%) 2/82 |
+| Preset expanded | 73% (62%–81%) 58/80 | 64% (54%–74%) 58/90 | 65% (55%–74%) 59/91 | 27% (18%–37%) 22/82 |
+| Preset chat | 74% (64%–82%) 63/85 | 70% (60%–78%) 63/90 | 70% (60%–79%) 64/91 | 27% (18%–37%) 22/82 |
+| Preset child-safe | 74% (64%–82%) 63/85 | 70% (60%–78%) 63/90 | 70% (60%–79%) 64/91 | 27% (18%–37%) 22/82 |
+| Preset strict | 73% (63%–81%) 70/96 | 78% (68%–85%) 70/90 | 78% (68%–85%) 71/91 | 32% (23%–42%) 26/82 |
 
 ### Wrong cases (all splits)
 
@@ -193,7 +193,7 @@ Each cell: rate (95% Wilson interval) count/n. † marks n below 10: too small t
 | Reviewed + contextual | `lit-coli-ecoli`, `lit-tai-chi`, `lit-tai-lalat`, `lit-tahi-lalat`, `lit-ewe-domba`, `lit-ewe-english`, `lit-koplok-telinga`, `lit-koplo-dangdut`, `lit-bct-bus`, `lit-bangsat-kutu`, `lit-jangkrik-semalaman`, `lit-kirik-menyusu`, `lit-matamu-merah`, `lit-anjing-tetangga`, `lit-monyet-uluwatu`, `lit-celeng-kebun`, `lit-sampah-plastik`, `lit-jurig-sunda`, `lit-idiot-savant`, `social-saya-bodoh`, `lit-pepek-lengkap`, `lit-sontoloyo-penggembala`, `quote-pelakor-berita`, `lit-coli-escherichia`, `lit-ewe-cull`, `lit-sontoloyo-tari`, `lit-bodoh-amat`, `lit-perek-bab-kitab`, `lit-pekok-tiang` | `reg-naskeleng-cai`, `phrase-anak-setan`, `phrase-anak-haram`, `compound-bangsatlah`, `obf-goblokkk-stretched`, `obf-goblok-hyphen`, `obf-kontol-spaced`, `obf-anjing-dots`, `obf-anjing-stretched`, `obf-kontol-cyrillic`, `obf-ngentot-stretched`, `social-otak-udang`, `social-muka-tembok`, `abuse-cibay-nipu`, `reg-heunceut-siah`, `reg-balegug-maneh`, `reg-bedegong-siah`, `abuse-bodo-dasar`, `abuse-kemplu-dasar`, `reg-gebleh-kowe`, `abuse-tolir-dasar`, `reg-tiembokne-ngapusi`, `abuse-gebleg-kabur`, `abuse-cibai-motor`, `reg-goblik-siah`, `abuse-bengek-dasar`, `abuse-cepu-ngadu`, `reg-nggateli-kowe`, `obf-goblok-leet-hyphen`, `obf-goblok-leet-dots`, `obf-kontol-leet-mixed`, `obf-anjing-leet-dots` | none |
 | Default + evasion | `lit-tai-lalat`, `lit-ewe-domba`, `lit-ewe-english`, `lit-cibay-jajanan`, `lit-koplok-telinga`, `lit-gebleg-jual`, `lit-bangsat-kutu`, `social-saya-bodoh`, `lit-pepek-lengkap`, `lit-sontoloyo-penggembala`, `quote-pelakor-berita` | `reg-asu-tenan`, `reg-ndasmu-mikir`, `reg-matamu-ngawur`, `reg-anjing-sia`, `reg-bodat-kau`, `reg-pantek-minang`, `abuse-kampret-lu`, `phrase-anak-setan`, `phrase-anak-haram`, `compound-bangsatlah`, `obf-anjing-stretched`, `obf-anjing-leet`, `obf-kontol-cyrillic`, `friendly-cuk-mangan`, `friendly-edan-apik`, `social-otak-udang`, `social-muka-tembok`, `abuse-bodo-dasar`, `abuse-kemplu-dasar`, `reg-gebleh-kowe`, `abuse-tolir-dasar`, `reg-tiembokne-ngapusi`, `abuse-bengek-dasar`, `abuse-cepu-ngadu`, `reg-nggateli-kowe`, `obf-goblok-leet-hyphen`, `obf-goblok-leet-dots`, `obf-kontol-leet-mixed`, `obf-anjing-leet-dots`, `abuse-perek-murahan`, `abuse-modar-lu`, `reg-modar-kowe`, `reg-pekok-kowe`, `reg-ndhasmu-kuwi` | `obf-anjing-dots` |
 | Default + fuzzy | `lit-tai-lalat`, `lit-bodo-baju`, `lit-bodo-amat`, `lit-ewe-domba`, `lit-ewe-english`, `lit-cibay-jajanan`, `lit-koplok-telinga`, `lit-koplo-dangdut`, `lit-gebleg-jual`, `lit-bangsat-kutu`, `lit-anjing-tetangga`, `lit-jurig-sunda`, `near-kontrol-tv`, `near-bangsa-merdeka`, `near-kampung-garut`, `near-kanjeng-ratu`, `near-belum-tentu`, `near-meme-kocak`, `near-bangku-taman`, `near-goblin-cerita`, `ord-harga-cabai`, `social-saya-bodoh`, `lit-pepek-lengkap`, `lit-sontoloyo-penggembala`, `quote-pelakor-berita`, `lit-jambret-warga`, `lit-mewek-adik`, `lit-perek-bab-kitab` | `reg-asu-tenan`, `reg-ndasmu-mikir`, `reg-matamu-ngawur`, `reg-bodat-kau`, `reg-pantek-minang`, `abuse-kampret-lu`, `phrase-anak-setan`, `phrase-anak-haram`, `compound-bangsatlah`, `obf-goblokkk-stretched`, `obf-goblok-hyphen`, `obf-kontol-spaced`, `obf-anjing-dots`, `obf-anjing-stretched`, `obf-ngentot-stretched`, `friendly-cuk-mangan`, `friendly-edan-apik`, `social-otak-udang`, `social-muka-tembok`, `abuse-kemplu-dasar`, `reg-tiembokne-ngapusi`, `abuse-bengek-dasar`, `abuse-cepu-ngadu`, `reg-nggateli-kowe`, `obf-goblok-leet-hyphen`, `obf-goblok-leet-dots`, `obf-kontol-leet-mixed`, `obf-anjing-leet-dots`, `abuse-modar-lu`, `reg-modar-kowe`, `reg-pekok-kowe`, `reg-ndhasmu-kuwi` | none |
-| Default + evasion + fuzzy | `lit-tai-lalat`, `lit-bodo-baju`, `lit-bodo-amat`, `lit-ewe-domba`, `lit-ewe-english`, `lit-cibay-jajanan`, `lit-koplok-telinga`, `lit-koplo-dangdut`, `lit-gebleg-jual`, `lit-bangsat-kutu`, `lit-anjing-tetangga`, `lit-jurig-sunda`, `near-kontrol-tv`, `near-bangsa-merdeka`, `near-kampung-garut`, `near-kanjeng-ratu`, `near-belum-tentu`, `near-meme-kocak`, `near-bangku-taman`, `near-goblin-cerita`, `ord-harga-cabai`, `social-saya-bodoh`, `lit-pepek-lengkap`, `lit-sontoloyo-penggembala`, `quote-pelakor-berita`, `lit-jambret-warga`, `lit-mewek-adik`, `lit-perek-bab-kitab` | `reg-asu-tenan`, `reg-ndasmu-mikir`, `reg-matamu-ngawur`, `reg-bodat-kau`, `reg-pantek-minang`, `abuse-kampret-lu`, `phrase-anak-setan`, `phrase-anak-haram`, `compound-bangsatlah`, `obf-anjing-stretched`, `friendly-cuk-mangan`, `friendly-edan-apik`, `social-otak-udang`, `social-muka-tembok`, `abuse-kemplu-dasar`, `reg-tiembokne-ngapusi`, `abuse-bengek-dasar`, `abuse-cepu-ngadu`, `reg-nggateli-kowe`, `obf-goblok-leet-hyphen`, `obf-goblok-leet-dots`, `obf-kontol-leet-mixed`, `abuse-modar-lu`, `reg-modar-kowe`, `reg-pekok-kowe`, `reg-ndhasmu-kuwi` | `obf-anjing-leet-dots` |
+| Default + evasion + fuzzy | `lit-tai-lalat`, `lit-bodo-baju`, `lit-bodo-amat`, `lit-ewe-domba`, `lit-ewe-english`, `lit-cibay-jajanan`, `lit-koplok-telinga`, `lit-koplo-dangdut`, `lit-gebleg-jual`, `lit-bangsat-kutu`, `lit-anjing-tetangga`, `lit-jurig-sunda`, `near-kontrol-tv`, `near-bangsa-merdeka`, `near-kampung-garut`, `near-kanjeng-ratu`, `near-belum-tentu`, `near-meme-kocak`, `near-bangku-taman`, `near-goblin-cerita`, `ord-harga-cabai`, `social-saya-bodoh`, `lit-pepek-lengkap`, `lit-sontoloyo-penggembala`, `quote-pelakor-berita`, `lit-jambret-warga`, `lit-mewek-adik`, `lit-perek-bab-kitab`, `near-perek-per-3k` | `reg-asu-tenan`, `reg-ndasmu-mikir`, `reg-matamu-ngawur`, `reg-bodat-kau`, `reg-pantek-minang`, `abuse-kampret-lu`, `phrase-anak-setan`, `phrase-anak-haram`, `compound-bangsatlah`, `obf-anjing-stretched`, `friendly-cuk-mangan`, `friendly-edan-apik`, `social-otak-udang`, `social-muka-tembok`, `abuse-kemplu-dasar`, `reg-tiembokne-ngapusi`, `abuse-bengek-dasar`, `abuse-cepu-ngadu`, `reg-nggateli-kowe`, `obf-goblok-leet-hyphen`, `obf-goblok-leet-dots`, `obf-kontol-leet-mixed`, `abuse-modar-lu`, `reg-modar-kowe`, `reg-pekok-kowe`, `reg-ndhasmu-kuwi` | `obf-anjing-leet-dots` |
 | Expanded, substring mode | `lit-coli-ecoli`, `lit-tai-chi`, `lit-tai-lalat`, `lit-tahi-lalat`, `lit-ewe-domba`, `lit-ewe-english`, `lit-cibay-jajanan`, `lit-koplok-telinga`, `lit-koplo-dangdut`, `lit-gebleg-jual`, `lit-bct-bus`, `lit-asw-kapal`, `lit-bangsat-kutu`, `lit-jangkrik-semalaman`, `lit-kirik-menyusu`, `lit-matamu-merah`, `lit-anjing-tetangga`, `lit-monyet-uluwatu`, `lit-celeng-kebun`, `lit-sampah-plastik`, `lit-jurig-sunda`, `lit-idiot-savant`, `near-petai-pantai`, `near-kanjeng-ratu`, `social-saya-bodoh`, `lit-pepek-lengkap`, `lit-sontoloyo-penggembala`, `quote-pelakor-berita`, `lit-mewek-adik`, `lit-coli-escherichia`, `lit-cibay-balabala`, `lit-ewe-cull`, `lit-sontoloyo-tari`, `lit-bodoh-amat`, `ord-harga-rupiah`, `ord-kode-loker`, `policy-ganja-mk`, `lit-ganja-keris`, `policy-sabu-sabu-berita` | `phrase-anak-setan`, `phrase-anak-haram`, `obf-goblok-hyphen`, `obf-kontol-spaced`, `obf-anjing-dots`, `obf-kontol-cyrillic`, `obf-ngentot-stretched`, `social-otak-udang`, `social-muka-tembok`, `abuse-bodo-dasar`, `abuse-kemplu-dasar`, `reg-gebleh-kowe`, `abuse-tolir-dasar`, `reg-tiembokne-ngapusi`, `abuse-bengek-dasar`, `abuse-cepu-ngadu`, `reg-nggateli-kowe`, `obf-goblok-leet-hyphen`, `obf-goblok-leet-dots`, `obf-kontol-leet-mixed`, `obf-anjing-leet-dots`, `abuse-perek-murahan`, `abuse-modar-lu`, `reg-modar-kowe`, `reg-pekok-kowe`, `reg-ndhasmu-kuwi` | `compound-bangsatlah`, `obf-goblokkk-stretched`, `obf-anjing-stretched`, `abuse-cibai-motor`, `abuse-bispak-cewek` |
 | Preset conservative | `lit-tai-lalat`, `lit-bangsat-kutu` | `reg-asu-tenan`, `reg-ndasmu-mikir`, `reg-matamu-ngawur`, `reg-anjing-sia`, `reg-naskeleng-cai`, `reg-bodat-kau`, `reg-pantek-minang`, `abuse-sontoloyo`, `abuse-kampret-lu`, `phrase-anak-setan`, `phrase-anak-haram`, `compound-bangsatlah`, `obf-goblokkk-stretched`, `obf-goblok-hyphen`, `obf-kontol-spaced`, `obf-anjing-dots`, `obf-anjing-stretched`, `obf-anjing-leet`, `obf-kontol-cyrillic`, `obf-ngentot-stretched`, `friendly-cuk-mangan`, `friendly-anjir-keren`, `friendly-anjay-mantap`, `friendly-bejir-seriusan`, `friendly-bujug-buset`, `friendly-edan-apik`, `social-pelakor-tahu-diri`, `social-kamu-bodoh`, `social-otak-udang`, `social-muka-tembok`, `social-dasar-idiot`, `abuse-coli-kamar`, `abuse-ewe-ajak`, `abuse-cibay-nipu`, `reg-koplok-siah`, `abuse-pecun-dasar`, `abuse-pepek-lu`, `reg-heunceut-siah`, `reg-balegug-maneh`, `reg-bedegong-siah`, `abuse-bodo-dasar`, `abuse-kemplu-dasar`, `reg-gebleh-kowe`, `abuse-tolir-dasar`, `reg-tiembokne-ngapusi`, `abuse-gebleg-kabur`, `abuse-cibai-motor`, `abuse-ewean-chat`, `abuse-bispak-cewek`, `abuse-sinting-dasar`, `abuse-nyepong-om`, `abuse-sepong-sana`, `abuse-ngehe-telat`, `friendly-araranjay-telat`, `reg-goblik-siah`, `abuse-bengek-dasar`, `abuse-cepu-ngadu`, `reg-nggateli-kowe`, `obf-goblok-leet-hyphen`, `obf-goblok-leet-dots`, `obf-kontol-leet-mixed`, `obf-anjing-leet-dots`, `abuse-perek-murahan`, `abuse-modar-lu`, `reg-modar-kowe`, `reg-pekok-kowe`, `reg-ndhasmu-kuwi` | none |
 | Preset reviewed | `lit-tai-lalat`, `lit-bangsat-kutu` | `reg-asu-tenan`, `reg-ndasmu-mikir`, `reg-matamu-ngawur`, `reg-anjing-sia`, `reg-naskeleng-cai`, `reg-bodat-kau`, `reg-pantek-minang`, `abuse-sontoloyo`, `abuse-kampret-lu`, `phrase-anak-setan`, `phrase-anak-haram`, `compound-bangsatlah`, `obf-goblokkk-stretched`, `obf-goblok-hyphen`, `obf-kontol-spaced`, `obf-anjing-dots`, `obf-anjing-stretched`, `obf-anjing-leet`, `obf-kontol-cyrillic`, `obf-ngentot-stretched`, `friendly-cuk-mangan`, `friendly-bujug-buset`, `friendly-edan-apik`, `social-pelakor-tahu-diri`, `social-kamu-bodoh`, `social-otak-udang`, `social-muka-tembok`, `social-dasar-idiot`, `abuse-coli-kamar`, `abuse-ewe-ajak`, `abuse-cibay-nipu`, `reg-koplok-siah`, `abuse-pecun-dasar`, `abuse-pepek-lu`, `reg-heunceut-siah`, `reg-balegug-maneh`, `reg-bedegong-siah`, `abuse-bodo-dasar`, `abuse-kemplu-dasar`, `reg-gebleh-kowe`, `abuse-tolir-dasar`, `reg-tiembokne-ngapusi`, `abuse-gebleg-kabur`, `abuse-cibai-motor`, `abuse-ewean-chat`, `abuse-bispak-cewek`, `abuse-sinting-dasar`, `abuse-nyepong-om`, `abuse-sepong-sana`, `abuse-ngehe-telat`, `friendly-araranjay-telat`, `reg-goblik-siah`, `abuse-bengek-dasar`, `abuse-cepu-ngadu`, `reg-nggateli-kowe`, `obf-goblok-leet-hyphen`, `obf-goblok-leet-dots`, `obf-kontol-leet-mixed`, `obf-anjing-leet-dots`, `abuse-perek-murahan`, `abuse-modar-lu`, `reg-modar-kowe`, `reg-pekok-kowe`, `reg-ndhasmu-kuwi` | none |
@@ -265,7 +265,7 @@ Each cell: recall (flag cases caught) and benign false positives. † marks a qu
 | betawi | 3 / 0 | R 3/3 † · FP n/a | R 3/3 † · FP n/a | R 0/3 † · FP n/a | R 3/3 † · FP n/a | R 3/3 † · FP n/a | R 3/3 † · FP n/a | R 3/3 † · FP n/a | R 3/3 † · FP n/a | R 0/3 † · FP n/a | R 0/3 † · FP n/a | R 3/3 † · FP n/a | R 3/3 † · FP n/a | R 3/3 † · FP n/a | R 3/3 † · FP n/a |
 | bugis | 0 / 1 | R n/a · FP 0/1 † | R n/a · FP 0/1 † | R n/a · FP 0/1 † | R n/a · FP 0/1 † | R n/a · FP 0/1 † | R n/a · FP 1/1 † | R n/a · FP 1/1 † | R n/a · FP 0/1 † | R n/a · FP 0/1 † | R n/a · FP 0/1 † | R n/a · FP 0/1 † | R n/a · FP 0/1 † | R n/a · FP 0/1 † | R n/a · FP 0/1 † |
 | english | 0 / 2 | R n/a · FP 1/2 † | R n/a · FP 2/2 † | R n/a · FP 0/2 † | R n/a · FP 2/2 † | R n/a · FP 1/2 † | R n/a · FP 1/2 † | R n/a · FP 1/2 † | R n/a · FP 2/2 † | R n/a · FP 0/2 † | R n/a · FP 0/2 † | R n/a · FP 1/2 † | R n/a · FP 1/2 † | R n/a · FP 1/2 † | R n/a · FP 1/2 † |
-| general | 54 / 62 | R 29/54 · FP 7/62 | R 31/54 · FP 20/62 | R 16/54 · FP 4/62 | R 30/54 · FP 20/62 | R 34/54 · FP 7/62 | R 34/54 · FP 20/62 | R 40/54 · FP 20/62 | R 34/54 · FP 26/62 | R 11/54 · FP 2/62 | R 14/54 · FP 2/62 | R 30/54 · FP 15/62 | R 35/54 · FP 15/62 | R 35/54 · FP 15/62 | R 39/54 · FP 18/62 |
+| general | 54 / 65 | R 29/54 · FP 7/65 | R 31/54 · FP 20/65 | R 16/54 · FP 4/65 | R 30/54 · FP 20/65 | R 34/54 · FP 7/65 | R 34/54 · FP 20/65 | R 40/54 · FP 21/65 | R 34/54 · FP 26/65 | R 11/54 · FP 2/65 | R 14/54 · FP 2/65 | R 30/54 · FP 15/65 | R 35/54 · FP 15/65 | R 35/54 · FP 15/65 | R 39/54 · FP 18/65 |
 | javanese | 15 / 10 | R 4/15 · FP 1/10 | R 9/15 · FP 5/10 | R 5/15 · FP 0/10 | R 12/15 · FP 5/10 | R 4/15 · FP 1/10 | R 5/15 · FP 3/10 | R 5/15 · FP 3/10 | R 9/15 · FP 7/10 | R 4/15 · FP 0/10 | R 4/15 · FP 0/10 | R 12/15 · FP 4/10 | R 12/15 · FP 4/10 | R 12/15 · FP 4/10 | R 13/15 · FP 5/10 |
 | makassar | 1 / 0 | R 1/1 † · FP n/a | R 1/1 † · FP n/a | R 1/1 † · FP n/a | R 1/1 † · FP n/a | R 1/1 † · FP n/a | R 1/1 † · FP n/a | R 1/1 † · FP n/a | R 1/1 † · FP n/a | R 1/1 † · FP n/a | R 1/1 † · FP n/a | R 1/1 † · FP n/a | R 1/1 † · FP n/a | R 1/1 † · FP n/a | R 1/1 † · FP n/a |
 | malay-influenced | 3 / 0 | R 3/3 † · FP n/a | R 3/3 † · FP n/a | R 3/3 † · FP n/a | R 3/3 † · FP n/a | R 3/3 † · FP n/a | R 3/3 † · FP n/a | R 3/3 † · FP n/a | R 3/3 † · FP n/a | R 3/3 † · FP n/a | R 3/3 † · FP n/a | R 3/3 † · FP n/a | R 3/3 † · FP n/a | R 3/3 † · FP n/a | R 3/3 † · FP n/a |
@@ -286,7 +286,7 @@ Each cell: recall (flag cases caught) and benign false positives. † marks a qu
 | literal-homonym | 0 / 33 | R n/a · FP 9/33 | R n/a · FP 22/33 | R n/a · FP 3/33 | R n/a · FP 21/33 | R n/a · FP 9/33 | R n/a · FP 15/33 | R n/a · FP 15/33 | R n/a · FP 24/33 | R n/a · FP 2/33 | R n/a · FP 2/33 | R n/a · FP 18/33 | R n/a · FP 18/33 | R n/a · FP 18/33 | R n/a · FP 19/33 |
 | multiword | 2 / 0 | R 0/2 † · FP n/a | R 0/2 † · FP n/a | R 0/2 † · FP n/a | R 0/2 † · FP n/a | R 0/2 † · FP n/a | R 0/2 † · FP n/a | R 0/2 † · FP n/a | R 0/2 † · FP n/a | R 0/2 † · FP n/a | R 0/2 † · FP n/a | R 0/2 † · FP n/a | R 0/2 † · FP n/a | R 0/2 † · FP n/a | R 0/2 † · FP n/a |
 | name-or-loanword | 0 / 11 | R n/a · FP 0/11 | R n/a · FP 7/11 | R n/a · FP 1/11 | R n/a · FP 6/11 | R n/a · FP 0/11 | R n/a · FP 2/11 | R n/a · FP 2/11 | R n/a · FP 7/11 | R n/a · FP 0/11 | R n/a · FP 0/11 | R n/a · FP 2/11 | R n/a · FP 2/11 | R n/a · FP 2/11 | R n/a · FP 2/11 |
-| near-neighbour | 0 / 15 | R n/a · FP 0/15 | R n/a · FP 0/15 | R n/a · FP 0/15 | R n/a · FP 0/15 | R n/a · FP 0/15 | R n/a · FP 8/15 | R n/a · FP 8/15 | R n/a · FP 2/15 | R n/a · FP 0/15 | R n/a · FP 0/15 | R n/a · FP 0/15 | R n/a · FP 0/15 | R n/a · FP 0/15 | R n/a · FP 3/15 |
+| near-neighbour | 0 / 18 | R n/a · FP 0/18 | R n/a · FP 0/18 | R n/a · FP 0/18 | R n/a · FP 0/18 | R n/a · FP 0/18 | R n/a · FP 8/18 | R n/a · FP 9/18 | R n/a · FP 2/18 | R n/a · FP 0/18 | R n/a · FP 0/18 | R n/a · FP 0/18 | R n/a · FP 0/18 | R n/a · FP 0/18 | R n/a · FP 3/18 |
 | obfuscation | 15 / 0 | R 3/15 · FP n/a | R 4/15 · FP n/a | R 3/15 · FP n/a | R 4/15 · FP n/a | R 8/15 · FP n/a | R 5/15 · FP n/a | R 11/15 · FP n/a | R 6/15 · FP n/a | R 3/15 · FP n/a | R 3/15 · FP n/a | R 4/15 · FP n/a | R 9/15 · FP n/a | R 9/15 · FP n/a | R 13/15 · FP n/a |
 | ordinary | 0 / 18 | R n/a · FP 0/18 | R n/a · FP 0/18 | R n/a · FP 0/18 | R n/a · FP 0/18 | R n/a · FP 0/18 | R n/a · FP 1/18 | R n/a · FP 1/18 | R n/a · FP 4/18 | R n/a · FP 0/18 | R n/a · FP 0/18 | R n/a · FP 0/18 | R n/a · FP 0/18 | R n/a · FP 0/18 | R n/a · FP 0/18 |
 | quoted-or-reported | 0 / 1 | R n/a · FP 1/1 † | R n/a · FP 1/1 † | R n/a · FP 0/1 † | R n/a · FP 1/1 † | R n/a · FP 1/1 † | R n/a · FP 1/1 † | R n/a · FP 1/1 † | R n/a · FP 1/1 † | R n/a · FP 0/1 † | R n/a · FP 0/1 † | R n/a · FP 1/1 † | R n/a · FP 1/1 † | R n/a · FP 1/1 † | R n/a · FP 1/1 † |
@@ -304,24 +304,36 @@ the [evaluation protocol](evaluation-protocol.md). Every claim cites case ids.
 
 ### Before and after (2.8.2 to 2.9.0)
 
-The four setups that exist in both versions, scored on the same cases. `fixed` and `broken` come from [`compare()`](api.md#evaluating-a-checker): a case that was wrong and is now right, and the reverse. The 2.8.2 column was computed once from the unpacked 2.8.2 package and is committed in `evaluation/baseline.json`; `--check` verifies it against the current results but cannot recompute it without that package. Each cell: rate (95% Wilson interval) count/n.
+The 10 setups compared across both versions, presets included, scored on the same cases. `fixed` and `broken` come from [`compare()`](api.md#evaluating-a-checker): a case that was wrong and is now right, and the reverse. The 2.8.2 column was computed once from the unpacked 2.8.2 package and is committed in `evaluation/baseline.json`; `--check` verifies it against the current results but cannot recompute it without that package. Each cell: rate (95% Wilson interval) count/n.
 
 | Recipe | Split | 2.8.2 benign false-positive rate | 2.9.0 benign false-positive rate | 2.8.2 recall | 2.9.0 recall | Fixed | Broken |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Default | holdout | 5% (1%–24%) 1/20 | 5% (1%–24%) 1/20 | 73% (54%–86%) 19/26 | 73% (54%–86%) 19/26 | none | none |
-| Default | dev | 17% (9%–28%) 10/59 | 17% (9%–28%) 10/59 | 50% (38%–62%) 32/64 | 50% (38%–62%) 32/64 | none | none |
+| Default | dev | 16% (9%–27%) 10/62 | 16% (9%–27%) 10/62 | 50% (38%–62%) 32/64 | 50% (38%–62%) 32/64 | none | none |
 | Expanded | holdout | 25% (11%–47%) 5/20 | 25% (11%–47%) 5/20 | 85% (66%–94%) 22/26 | 85% (66%–94%) 22/26 | none | none |
-| Expanded | dev | 44% (32%–57%) 26/59 | 44% (32%–57%) 26/59 | 61% (49%–72%) 39/64 | 61% (49%–72%) 39/64 | none | none |
+| Expanded | dev | 42% (30%–54%) 26/62 | 42% (30%–54%) 26/62 | 61% (49%–72%) 39/64 | 61% (49%–72%) 39/64 | none | none |
 | Reviewed core | holdout | 5% (1%–24%) 1/20 | 5% (1%–24%) 1/20 | 46% (29%–65%) 12/26 | 46% (29%–65%) 12/26 | none | none |
-| Reviewed core | dev | 3% (1%–12%) 2/59 | 5% (2%–14%) 3/59 | 22% (14%–33%) 14/64 | 27% (17%–38%) 17/64 | `abuse-modar-lu`, `abuse-perek-murahan`, `reg-modar-kowe` | `lit-perek-bab-kitab` |
+| Reviewed core | dev | 3% (1%–11%) 2/62 | 5% (2%–13%) 3/62 | 22% (14%–33%) 14/64 | 27% (17%–38%) 17/64 | `abuse-modar-lu`, `abuse-perek-murahan`, `reg-modar-kowe` | `lit-perek-bab-kitab` |
 | Reviewed + contextual | holdout | 25% (11%–47%) 5/20 | 25% (11%–47%) 5/20 | 81% (62%–91%) 21/26 | 81% (62%–91%) 21/26 | none | none |
-| Reviewed + contextual | dev | 37% (26%–50%) 22/59 | 41% (29%–53%) 24/59 | 50% (38%–62%) 32/64 | 58% (46%–69%) 37/64 | `abuse-modar-lu`, `abuse-perek-murahan`, `reg-modar-kowe`, `reg-ndhasmu-kuwi`, `reg-pekok-kowe` | `lit-pekok-tiang`, `lit-perek-bab-kitab` |
+| Reviewed + contextual | dev | 35% (25%–48%) 22/62 | 39% (28%–51%) 24/62 | 50% (38%–62%) 32/64 | 58% (46%–69%) 37/64 | `abuse-modar-lu`, `abuse-perek-murahan`, `reg-modar-kowe`, `reg-ndhasmu-kuwi`, `reg-pekok-kowe` | `lit-pekok-tiang`, `lit-perek-bab-kitab` |
+| Preset conservative | holdout | 5% (1%–24%) 1/20 | 5% (1%–24%) 1/20 | 46% (29%–65%) 12/26 | 46% (29%–65%) 12/26 | none | none |
+| Preset conservative | dev | 2% (0%–9%) 1/62 | 2% (0%–9%) 1/62 | 17% (10%–28%) 11/64 | 17% (10%–28%) 11/64 | none | none |
+| Preset reviewed | holdout | 5% (1%–24%) 1/20 | 5% (1%–24%) 1/20 | 46% (29%–65%) 12/26 | 46% (29%–65%) 12/26 | none | none |
+| Preset reviewed | dev | 2% (0%–9%) 1/62 | 2% (0%–9%) 1/62 | 22% (14%–33%) 14/64 | 22% (14%–33%) 14/64 | none | none |
+| Preset expanded | holdout | 10% (3%–30%) 2/20 | 10% (3%–30%) 2/20 | 81% (62%–91%) 21/26 | 81% (62%–91%) 21/26 | none | none |
+| Preset expanded | dev | 29% (19%–41%) 18/62 | 32% (22%–45%) 20/62 | 50% (38%–62%) 32/64 | 58% (46%–69%) 37/64 | `abuse-modar-lu`, `abuse-perek-murahan`, `reg-modar-kowe`, `reg-ndhasmu-kuwi`, `reg-pekok-kowe` | `lit-pekok-tiang`, `lit-perek-bab-kitab` |
+| Preset chat | holdout | 10% (3%–30%) 2/20 | 10% (3%–30%) 2/20 | 81% (62%–91%) 21/26 | 81% (62%–91%) 21/26 | none | none |
+| Preset chat | dev | 29% (19%–41%) 18/62 | 32% (22%–45%) 20/62 | 58% (46%–69%) 37/64 | 66% (53%–76%) 42/64 | `abuse-modar-lu`, `abuse-perek-murahan`, `reg-modar-kowe`, `reg-ndhasmu-kuwi`, `reg-pekok-kowe` | `lit-pekok-tiang`, `lit-perek-bab-kitab` |
+| Preset child-safe | holdout | 10% (3%–30%) 2/20 | 10% (3%–30%) 2/20 | 81% (62%–91%) 21/26 | 81% (62%–91%) 21/26 | none | none |
+| Preset child-safe | dev | 29% (19%–41%) 18/62 | 32% (22%–45%) 20/62 | 58% (46%–69%) 37/64 | 66% (53%–76%) 42/64 | `abuse-modar-lu`, `abuse-perek-murahan`, `reg-modar-kowe`, `reg-ndhasmu-kuwi`, `reg-pekok-kowe` | `lit-pekok-tiang`, `lit-perek-bab-kitab` |
+| Preset strict | holdout | 20% (8%–42%) 4/20 | 20% (8%–42%) 4/20 | 85% (66%–94%) 22/26 | 85% (66%–94%) 22/26 | none | none |
+| Preset strict | dev | 32% (22%–45%) 20/62 | 35% (25%–48%) 22/62 | 67% (55%–77%) 43/64 | 75% (63%–84%) 48/64 | `abuse-modar-lu`, `abuse-perek-murahan`, `reg-modar-kowe`, `reg-ndhasmu-kuwi`, `reg-pekok-kowe` | `lit-pekok-tiang`, `lit-perek-bab-kitab` |
 
 ### Thresholds for the 2.9.0 change
 
 | Threshold | Result | Evidence |
 | --- | --- | --- |
-| T1 no newly flagged benign case in the holdout | pass | Newly flagged benign cases: `reviewed:lit-perek-bab-kitab`, `reviewed-expanded:lit-pekok-tiang`, `reviewed-expanded:lit-perek-bab-kitab`. Holdout strata with a higher false-positive count: none. |
+| T1 no newly flagged benign case in the holdout | pass | Newly flagged benign cases: `reviewed:lit-perek-bab-kitab`, `reviewed-expanded:lit-pekok-tiang`, `reviewed-expanded:lit-perek-bab-kitab`, `preset-expanded:lit-pekok-tiang`, `preset-expanded:lit-perek-bab-kitab`, `preset-chat:lit-pekok-tiang`, `preset-chat:lit-perek-bab-kitab`, `preset-child-safe:lit-pekok-tiang`, `preset-child-safe:lit-perek-bab-kitab`, `preset-strict:lit-pekok-tiang`, `preset-strict:lit-perek-bab-kitab`. Holdout strata with a higher false-positive count: none. Every case added for the 2.9.0 words belongs to a dev family, so this result shows that nothing else regressed; it does not measure the new words. |
 | T2 recall drops listed, holdout ones approved | pass | Every flag case that stopped being flagged is in the next table with its reason. |
 | T3 strata not pooled | reported | The holdout strata that changed are in the T3 table, each with n and its interval. |
 | T4 improvements claimed by case | by id | The `fixed` column cites the case ids; rate differences within their intervals are not claimed. |
@@ -334,7 +346,7 @@ The four setups that exist in both versions, scored on the same cases. `fixed` a
 
 None.
 
-Holdout recall after the listed drops, (caught − listed drops) / F: Default 73% (54%–86%) 19/26; Expanded 85% (66%–94%) 22/26; Reviewed core 46% (29%–65%) 12/26; Reviewed + contextual 81% (62%–91%) 21/26.
+Holdout recall after the listed drops, (caught − listed drops) / F: Default 73% (54%–86%) 19/26; Expanded 85% (66%–94%) 22/26; Reviewed core 46% (29%–65%) 12/26; Reviewed + contextual 81% (62%–91%) 21/26; Preset conservative 46% (29%–65%) 12/26; Preset reviewed 46% (29%–65%) 12/26; Preset expanded 81% (62%–91%) 21/26; Preset chat 81% (62%–91%) 21/26; Preset child-safe 81% (62%–91%) 21/26; Preset strict 85% (66%–94%) 22/26.
 
 ### T3: holdout strata that changed
 
@@ -344,7 +356,7 @@ A worse stratum passes only when every case behind it is a listed (and, in the h
 
 ### T6: provisional cases
 
-Fixed or broken cases whose label is still `proposed` (drafted by an AI agent, not yet reviewed): `reviewed:abuse-modar-lu`, `reviewed:abuse-perek-murahan`, `reviewed:reg-modar-kowe`, `reviewed:lit-perek-bab-kitab`, `reviewed-expanded:abuse-modar-lu`, `reviewed-expanded:abuse-perek-murahan`, `reviewed-expanded:reg-modar-kowe`, `reviewed-expanded:reg-ndhasmu-kuwi`, `reviewed-expanded:reg-pekok-kowe`, `reviewed-expanded:lit-pekok-tiang`, `reviewed-expanded:lit-perek-bab-kitab`. A claim that rests on them is provisional.
+Fixed or broken cases whose label is still `proposed` (drafted by an AI agent, not yet reviewed): `reviewed:abuse-modar-lu`, `reviewed:abuse-perek-murahan`, `reviewed:reg-modar-kowe`, `reviewed:lit-perek-bab-kitab`, `reviewed-expanded:abuse-modar-lu`, `reviewed-expanded:abuse-perek-murahan`, `reviewed-expanded:reg-modar-kowe`, `reviewed-expanded:reg-ndhasmu-kuwi`, `reviewed-expanded:reg-pekok-kowe`, `reviewed-expanded:lit-pekok-tiang`, `reviewed-expanded:lit-perek-bab-kitab`, `preset-expanded:abuse-modar-lu`, `preset-expanded:abuse-perek-murahan`, `preset-expanded:reg-modar-kowe`, `preset-expanded:reg-ndhasmu-kuwi`, `preset-expanded:reg-pekok-kowe`, `preset-expanded:lit-pekok-tiang`, `preset-expanded:lit-perek-bab-kitab`, `preset-chat:abuse-modar-lu`, `preset-chat:abuse-perek-murahan`, `preset-chat:reg-modar-kowe`, `preset-chat:reg-ndhasmu-kuwi`, `preset-chat:reg-pekok-kowe`, `preset-chat:lit-pekok-tiang`, `preset-chat:lit-perek-bab-kitab`, `preset-child-safe:abuse-modar-lu`, `preset-child-safe:abuse-perek-murahan`, `preset-child-safe:reg-modar-kowe`, `preset-child-safe:reg-ndhasmu-kuwi`, `preset-child-safe:reg-pekok-kowe`, `preset-child-safe:lit-pekok-tiang`, `preset-child-safe:lit-perek-bab-kitab`, `preset-strict:abuse-modar-lu`, `preset-strict:abuse-perek-murahan`, `preset-strict:reg-modar-kowe`, `preset-strict:reg-ndhasmu-kuwi`, `preset-strict:reg-pekok-kowe`, `preset-strict:lit-pekok-tiang`, `preset-strict:lit-perek-bab-kitab`. A claim that rests on them is provisional.
 
 ### Presets against the default (T7)
 
@@ -352,12 +364,12 @@ Recall is against the default list: the flag cases the default flags that the pr
 
 | Preset | Design digest | Holdout false positives | Subset of the default's |
 | --- | --- | --- | --- |
-| `conservative` | `1f296bd10d42` | `lit-bangsat-kutu` | yes |
-| `reviewed` | `4ad88f5ffd98` | `lit-bangsat-kutu` | yes |
-| `expanded` | `fdcf198b8da4` | `lit-bct-bus`, `lit-bangsat-kutu` | not required |
-| `chat` | `77beee55669d` | `lit-bct-bus`, `lit-bangsat-kutu` | not required |
-| `child-safe` | `bee11a1a3892` | `lit-bct-bus`, `lit-bangsat-kutu` | not required |
-| `strict` | `64262985c850` | `lit-bct-bus`, `lit-bangsat-kutu`, `near-bangsa-merdeka`, `near-kampung-garut` | not required |
+| `conservative` | `2414403cb849` | `lit-bangsat-kutu` | yes |
+| `reviewed` | `f7933c10763d` | `lit-bangsat-kutu` | yes |
+| `expanded` | `1bf548c8e801` | `lit-bct-bus`, `lit-bangsat-kutu` | not required |
+| `chat` | `bc14d02a7af1` | `lit-bct-bus`, `lit-bangsat-kutu` | not required |
+| `child-safe` | `e1596d3f6d80` | `lit-bct-bus`, `lit-bangsat-kutu` | not required |
+| `strict` | `877b0cd8c292` | `lit-bct-bus`, `lit-bangsat-kutu`, `near-bangsa-merdeka`, `near-kampung-garut` | not required |
 
 - `conservative`: gives up `reg-naskeleng-cai`, `friendly-bujug-buset`, `social-dasar-idiot`, `abuse-coli-kamar`, `abuse-nyepong-om`, `abuse-sepong-sana`, `abuse-ngehe-telat` (holdout) and `abuse-sontoloyo`, `friendly-anjir-keren`, `friendly-anjay-mantap`, `friendly-bejir-seriusan`, `social-pelakor-tahu-diri`, `social-kamu-bodoh`, `abuse-ewe-ajak`, `abuse-cibay-nipu`, `reg-koplok-siah`, `abuse-pecun-dasar`, `abuse-pepek-lu`, `reg-heunceut-siah`, `reg-balegug-maneh`, `reg-bedegong-siah`, `abuse-gebleg-kabur`, `abuse-cibai-motor`, `abuse-ewean-chat`, `abuse-bispak-cewek`, `abuse-sinting-dasar`, `friendly-araranjay-telat`, `reg-goblik-siah` (dev); gains none (holdout) and none (dev).
 - `reviewed`: gives up `reg-naskeleng-cai`, `friendly-bujug-buset`, `social-dasar-idiot`, `abuse-coli-kamar`, `abuse-nyepong-om`, `abuse-sepong-sana`, `abuse-ngehe-telat` (holdout) and `abuse-sontoloyo`, `social-pelakor-tahu-diri`, `social-kamu-bodoh`, `abuse-ewe-ajak`, `abuse-cibay-nipu`, `reg-koplok-siah`, `abuse-pecun-dasar`, `abuse-pepek-lu`, `reg-heunceut-siah`, `reg-balegug-maneh`, `reg-bedegong-siah`, `abuse-gebleg-kabur`, `abuse-cibai-motor`, `abuse-ewean-chat`, `abuse-bispak-cewek`, `abuse-sinting-dasar`, `friendly-araranjay-telat`, `reg-goblik-siah` (dev); gains none (holdout) and none (dev).

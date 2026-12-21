@@ -6,10 +6,11 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { evaluate, compare } from '../dist/esm/evaluate.js';
+import { presetNames } from '../dist/esm/presets.js';
 import { catalogUrl, runCorpus, scoredCases, QUALIFIED_FLOOR, SALT } from './corpus-eval.mjs';
 
 /** Recipes that exist in both versions, so a before/after is defined for them. */
-export const BEFORE_IDS = ['default', 'expanded', 'reviewed', 'reviewed-expanded'];
+export const BEFORE_IDS = ['default', 'expanded', 'reviewed', 'reviewed-expanded', ...presetNames.map(name => `preset-${name}`)];
 /** Holdout flag cases that stop being flagged, recorded as approved by the maintainer: `{ id, on }`. Empty until the maintainer decides (T2). */
 export const APPROVED_HOLDOUT_LOSSES = [];
 
@@ -28,6 +29,8 @@ export function computeBefore(dir, corpus, recipeList) {
     reviewed: () => new Badwords({ dictionary: reviewedDictionary }),
     'reviewed-expanded': () => new Badwords({ dictionary: reviewedExpandedDictionary }),
   };
+  const { createChecker } = require(join(dir, 'dist/cjs/presets.js'));
+  for (const name of presetNames) makers[`preset-${name}`] = () => createChecker(name);
   const cases = scoredCases(corpus.cases);
   return {
     version,
@@ -174,7 +177,7 @@ export function renderEvidence(baseline, corpus) {
   const table = (head, rows) => [`| ${head.join(' | ')} |`, `| ${head.map(() => '---').join(' | ')} |`, ...rows.map(r => `| ${r.join(' | ')} |`)].join('\n');
   const out = [];
   const split = (prev, name) => prev.splits[name];
-  out.push(`### Before and after (${version} to 2.9.0)\n\nThe four setups that exist in both versions, scored on the same cases. \`fixed\` and \`broken\` come from [\`compare()\`](api.md#evaluating-a-checker): a case that was wrong and is now right, and the reverse. The ${version} column was computed once from the unpacked ${version} package and is committed in \`evaluation/baseline.json\`; \`--check\` verifies it against the current results but cannot recompute it without that package. Each cell: rate (95% Wilson interval) count/n.\n\n${table(
+  out.push(`### Before and after (${version} to 2.9.0)\n\nThe ${report.recipes.length} setups compared across both versions, presets included, scored on the same cases. \`fixed\` and \`broken\` come from [\`compare()\`](api.md#evaluating-a-checker): a case that was wrong and is now right, and the reverse. The ${version} column was computed once from the unpacked ${version} package and is committed in \`evaluation/baseline.json\`; \`--check\` verifies it against the current results but cannot recompute it without that package. Each cell: rate (95% Wilson interval) count/n.\n\n${table(
     ['Recipe', 'Split', `${version} benign false-positive rate`, '2.9.0 benign false-positive rate', `${version} recall`, '2.9.0 recall', 'Fixed', 'Broken'],
     report.recipes.flatMap(r => ['holdout', 'dev'].map(name => {
       const b = split(r.prev, name);
@@ -183,7 +186,7 @@ export function renderEvidence(baseline, corpus) {
       return [r.recipe.label, name, figure('fp', b.falsePositiveRate.count, b.falsePositiveRate.n), figure('fp', a.falsePositiveRate.count, a.falsePositiveRate.n), figure('recall', b.recall.count, b.recall.n), figure('recall', a.recall.count, a.recall.n), ids(r.fixed.filter(inSplit)), ids(r.broken.filter(inSplit))];
     })))}`);
   out.push(`### Thresholds for the 2.9.0 change\n\n${table(['Threshold', 'Result', 'Evidence'], [
-    ['T1 no newly flagged benign case in the holdout', report.passes.T1 ? 'pass' : 'FAIL', `Newly flagged benign cases: ${ids(report.recipes.flatMap(r => r.newBenign.map(c => `${r.id}:${c.id}`)))}. Holdout strata with a higher false-positive count: ${ids(report.recipes.flatMap(r => r.strata.filter(s => s.metric === 'false-positive rate' && s.worse).map(s => `${r.id}:${s.name}`)))}.`],
+    ['T1 no newly flagged benign case in the holdout', report.passes.T1 ? 'pass' : 'FAIL', `Newly flagged benign cases: ${ids(report.recipes.flatMap(r => r.newBenign.map(c => `${r.id}:${c.id}`)))}. Holdout strata with a higher false-positive count: ${ids(report.recipes.flatMap(r => r.strata.filter(s => s.metric === 'false-positive rate' && s.worse).map(s => `${r.id}:${s.name}`)))}. Every case added for the 2.9.0 words belongs to a dev family, so this result shows that nothing else regressed; it does not measure the new words.`],
     ['T2 recall drops listed, holdout ones approved', report.passes.T2 ? (report.recipes.some(r => r.lost.some(c => c.split === 'holdout' && !c.approved)) ? 'listed; holdout losses await the maintainer' : 'pass') : 'FAIL', 'Every flag case that stopped being flagged is in the next table with its reason.'],
     ['T3 strata not pooled', 'reported', 'The holdout strata that changed are in the T3 table, each with n and its interval.'],
     ['T4 improvements claimed by case', 'by id', 'The `fixed` column cites the case ids; rate differences within their intervals are not claimed.'],
