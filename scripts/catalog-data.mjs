@@ -195,7 +195,7 @@ export function validateCatalog(data, registry) {
             const policy = variant.categories.filter(id => policyCategories.includes(id)).length;
             if (variant.profiles.includes('content-policy')) assert.ok(policy > 0 && policy === variant.categories.length,
                 `A content-policy variant has only drugs/adult-content categories: ${variant.surface}`);
-            else if (policy) assert.ok(variant.profiles.length === 0 || variant.profiles[0] === 'content-policy',
+            else if (policy) assert.ok(variant.profiles.length === 0,
                 `A drugs/adult-content variant may be in no profile but content-policy: ${variant.surface}`);
             if (variant.profiles.length) {
                 assert.notEqual(variant.attestation, 'unresolved', 'Unresolved variants cannot enter reviewed profiles');

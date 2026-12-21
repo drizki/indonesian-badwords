@@ -133,7 +133,8 @@ test('selectors combine OR within dimensions and AND across dimensions against t
 
 test('unknown severity, unresolved forms, and literal-only regions never silently become coarse evidence', () => {
     for (const entry of metadata) {
-        if (entry.attestation === 'unresolved' || entry.registerEvidence === 'unverified') assert.deepEqual(entry.profiles, []);
+        if (entry.attestation === 'unresolved') assert.deepEqual(entry.profiles, []);
+        if (entry.registerEvidence === 'unverified') assert.ok(entry.profiles.every(id => id === 'content-policy'), entry.surface);
         if (entry.severity === null) for (const minSeverity of [1, 2, 3, 4]) {
             assert.ok(!selectDictionary({ profiles: profileIds, minSeverity }).includes(entry.surface));
         }

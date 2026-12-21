@@ -52,7 +52,7 @@ types, unknown option names, or unknown selector IDs throw rather than silently
 broadening the dictionary. Returned lists and metadata are immutable.
 
 Category IDs are `insult`, `sexual-vulgarity`, `excretion-vulgarity`, `identity-slur`,
-`coarse-exclamation`, and `blasphemy`. An ID can exist without currently selected
+`coarse-exclamation`, `blasphemy`, `drugs`, and `adult-content`. An ID can exist without currently selected
 entries; the registry is a vocabulary, not a claim of coverage.
 
 ```ts
@@ -225,6 +225,9 @@ currently returns an empty list.
 - A `content-policy` variant needs an attested or explained spelling, but no
   evidence of coarse register. Without that evidence its `registerEvidence` is
   `unverified` and its severity is `null`, so `classify()` reports it as `unrated`.
+- Name the profile to select these terms: `categories: ['drugs']` alone searches
+  `reviewed-core` and returns nothing. `minSeverity` excludes `null`-severity terms,
+  and `regions` excludes terms without documented coarse regional use.
 - The profile is never part of the default list, `reviewedDictionary`,
   `reviewedExpandedDictionary`, the root lists or any preset. Only an explicit
   `profiles` selection reaches it.
