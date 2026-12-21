@@ -75,13 +75,13 @@ and inserted between the markers; until then the marker says so.
 ### `conservative`
 
 <!-- presets-accuracy:conservative:begin -->
-> **False-positive rate on the corpus, holdout:** benign cases flagged: 5% (1%–24%) 1/20. Dev: benign cases flagged: 2% (0%–11%) 1/47. The default list: holdout 5% (1%–24%) 1/20, dev 21% (12%–35%) 10/47.
+> **False-positive rate on the corpus, holdout:** benign cases flagged: 4% (1%–19%) 1/26. Dev: benign cases flagged: 2% (0%–10%) 1/53. The default list: holdout 4% (1%–19%) 1/26, dev 19% (11%–31%) 10/53.
 >
-> **Recall:** holdout 46% (29%–65%) 12/26; dev 19% (11%–30%) 11/59; the default list: holdout 73% (54%–86%) 19/26, dev 54% (42%–66%) 32/59.
+> **Recall:** holdout 46% (29%–65%) 12/26; dev 17% (10%–28%) 11/64; the default list: holdout 73% (54%–86%) 19/26, dev 50% (38%–62%) 32/64.
 >
 > **Against the default list:** flag cases it gives up, holdout `reg-naskeleng-cai`, `friendly-bujug-buset`, `social-dasar-idiot`, `abuse-coli-kamar`, `abuse-nyepong-om`, `abuse-sepong-sana`, `abuse-ngehe-telat`, dev `abuse-sontoloyo`, `friendly-anjir-keren`, `friendly-anjay-mantap`, `friendly-bejir-seriusan`, `social-pelakor-tahu-diri`, `social-kamu-bodoh`, `abuse-ewe-ajak`, `abuse-cibay-nipu`, `reg-koplok-siah`, `abuse-pecun-dasar`, `abuse-pepek-lu`, `reg-heunceut-siah`, `reg-balegug-maneh`, `reg-bedegong-siah`, `abuse-gebleg-kabur`, `abuse-cibai-motor`, `abuse-ewean-chat`, `abuse-bispak-cewek`, `abuse-sinting-dasar`, `friendly-araranjay-telat`, `reg-goblik-siah`; flag cases it gains, holdout none, dev none. Its holdout false positives are a subset of the default's (T7).
 >
-> Corpus: 158 cases, 16 labels still `proposed` (provisional); `n` above is the number of scored cases. See [accuracy](../accuracy.md).
+> Corpus: 177 cases, 35 labels still `proposed` (provisional); `n` above is the number of scored cases. See [accuracy](../accuracy.md).
 <!-- presets-accuracy:conservative:end -->
 
 | Setting | Value |
@@ -109,13 +109,13 @@ checker.flag('Dasar sinting'); // => false
 ### `reviewed`
 
 <!-- presets-accuracy:reviewed:begin -->
-> **False-positive rate on the corpus, holdout:** benign cases flagged: 5% (1%–24%) 1/20. Dev: benign cases flagged: 2% (0%–11%) 1/47. The default list: holdout 5% (1%–24%) 1/20, dev 21% (12%–35%) 10/47.
+> **False-positive rate on the corpus, holdout:** benign cases flagged: 4% (1%–19%) 1/26. Dev: benign cases flagged: 2% (0%–10%) 1/53. The default list: holdout 4% (1%–19%) 1/26, dev 19% (11%–31%) 10/53.
 >
-> **Recall:** holdout 46% (29%–65%) 12/26; dev 24% (15%–36%) 14/59; the default list: holdout 73% (54%–86%) 19/26, dev 54% (42%–66%) 32/59.
+> **Recall:** holdout 46% (29%–65%) 12/26; dev 22% (14%–33%) 14/64; the default list: holdout 73% (54%–86%) 19/26, dev 50% (38%–62%) 32/64.
 >
 > **Against the default list:** flag cases it gives up, holdout `reg-naskeleng-cai`, `friendly-bujug-buset`, `social-dasar-idiot`, `abuse-coli-kamar`, `abuse-nyepong-om`, `abuse-sepong-sana`, `abuse-ngehe-telat`, dev `abuse-sontoloyo`, `social-pelakor-tahu-diri`, `social-kamu-bodoh`, `abuse-ewe-ajak`, `abuse-cibay-nipu`, `reg-koplok-siah`, `abuse-pecun-dasar`, `abuse-pepek-lu`, `reg-heunceut-siah`, `reg-balegug-maneh`, `reg-bedegong-siah`, `abuse-gebleg-kabur`, `abuse-cibai-motor`, `abuse-ewean-chat`, `abuse-bispak-cewek`, `abuse-sinting-dasar`, `friendly-araranjay-telat`, `reg-goblik-siah`; flag cases it gains, holdout none, dev none. Its holdout false positives are a subset of the default's (T7).
 >
-> Corpus: 158 cases, 16 labels still `proposed` (provisional); `n` above is the number of scored cases. See [accuracy](../accuracy.md).
+> Corpus: 177 cases, 35 labels still `proposed` (provisional); `n` above is the number of scored cases. See [accuracy](../accuracy.md).
 <!-- presets-accuracy:reviewed:end -->
 
 | Setting | Value |
@@ -147,13 +147,13 @@ checker.flag('Dasar goooblok'); // => false
 ### `expanded`
 
 <!-- presets-accuracy:expanded:begin -->
-> **False-positive rate on the corpus, holdout:** benign cases flagged: 10% (3%–30%) 2/20. Dev: benign cases flagged: 38% (26%–53%) 18/47. The default list: holdout 5% (1%–24%) 1/20, dev 21% (12%–35%) 10/47.
+> **False-positive rate on the corpus, holdout:** benign cases flagged: 8% (2%–24%) 2/26. Dev: benign cases flagged: 34% (23%–47%) 18/53. The default list: holdout 4% (1%–19%) 1/26, dev 19% (11%–31%) 10/53.
 >
-> **Recall:** holdout 81% (62%–91%) 21/26; dev 54% (42%–66%) 32/59; the default list: holdout 73% (54%–86%) 19/26, dev 54% (42%–66%) 32/59.
+> **Recall:** holdout 81% (62%–91%) 21/26; dev 50% (38%–62%) 32/64; the default list: holdout 73% (54%–86%) 19/26, dev 50% (38%–62%) 32/64.
 >
 > **Against the default list:** flag cases it gives up, holdout `reg-naskeleng-cai`, dev `abuse-cibay-nipu`, `reg-heunceut-siah`, `reg-balegug-maneh`, `reg-bedegong-siah`, `abuse-gebleg-kabur`, `abuse-cibai-motor`, `reg-goblik-siah`; flag cases it gains, holdout `reg-pantek-minang`, `abuse-kampret-lu`, `friendly-cuk-mangan`, dev `reg-asu-tenan`, `reg-ndasmu-mikir`, `reg-matamu-ngawur`, `reg-anjing-sia`, `reg-bodat-kau`, `obf-anjing-leet`, `friendly-edan-apik`. It is not held to the holdout subset rule (T7) and does not claim to be more correct.
 >
-> Corpus: 158 cases, 16 labels still `proposed` (provisional); `n` above is the number of scored cases. See [accuracy](../accuracy.md).
+> Corpus: 177 cases, 35 labels still `proposed` (provisional); `n` above is the number of scored cases. See [accuracy](../accuracy.md).
 <!-- presets-accuracy:expanded:end -->
 
 | Setting | Value |
@@ -180,13 +180,13 @@ checker.flag('Cull ewe dan idiot savant'); // => false
 ### `chat`
 
 <!-- presets-accuracy:chat:begin -->
-> **False-positive rate on the corpus, holdout:** benign cases flagged: 10% (3%–30%) 2/20. Dev: benign cases flagged: 38% (26%–53%) 18/47. The default list: holdout 5% (1%–24%) 1/20, dev 21% (12%–35%) 10/47.
+> **False-positive rate on the corpus, holdout:** benign cases flagged: 8% (2%–24%) 2/26. Dev: benign cases flagged: 34% (23%–47%) 18/53. The default list: holdout 4% (1%–19%) 1/26, dev 19% (11%–31%) 10/53.
 >
-> **Recall:** holdout 81% (62%–91%) 21/26; dev 63% (50%–74%) 37/59; the default list: holdout 73% (54%–86%) 19/26, dev 54% (42%–66%) 32/59.
+> **Recall:** holdout 81% (62%–91%) 21/26; dev 58% (46%–69%) 37/64; the default list: holdout 73% (54%–86%) 19/26, dev 50% (38%–62%) 32/64.
 >
 > **Against the default list:** flag cases it gives up, holdout `reg-naskeleng-cai`, dev `abuse-cibay-nipu`, `reg-heunceut-siah`, `reg-balegug-maneh`, `reg-bedegong-siah`, `abuse-gebleg-kabur`, `abuse-cibai-motor`, `reg-goblik-siah`; flag cases it gains, holdout `reg-pantek-minang`, `abuse-kampret-lu`, `friendly-cuk-mangan`, dev `reg-asu-tenan`, `reg-ndasmu-mikir`, `reg-matamu-ngawur`, `reg-anjing-sia`, `reg-bodat-kau`, `obf-goblokkk-stretched`, `obf-goblok-hyphen`, `obf-kontol-spaced`, `obf-anjing-dots`, `obf-anjing-leet`, `obf-ngentot-stretched`, `friendly-edan-apik`. It is not held to the holdout subset rule (T7) and does not claim to be more correct.
 >
-> Corpus: 158 cases, 16 labels still `proposed` (provisional); `n` above is the number of scored cases. See [accuracy](../accuracy.md).
+> Corpus: 177 cases, 35 labels still `proposed` (provisional); `n` above is the number of scored cases. See [accuracy](../accuracy.md).
 <!-- presets-accuracy:chat:end -->
 
 | Setting | Value |
@@ -215,13 +215,13 @@ checker.flag('Dasar bajingen kamu'); // => false
 ### `child-safe`
 
 <!-- presets-accuracy:child-safe:begin -->
-> **False-positive rate on the corpus, holdout:** benign cases flagged: 10% (3%–30%) 2/20. Dev: benign cases flagged: 38% (26%–53%) 18/47. The default list: holdout 5% (1%–24%) 1/20, dev 21% (12%–35%) 10/47.
+> **False-positive rate on the corpus, holdout:** benign cases flagged: 8% (2%–24%) 2/26. Dev: benign cases flagged: 34% (23%–47%) 18/53. The default list: holdout 4% (1%–19%) 1/26, dev 19% (11%–31%) 10/53.
 >
-> **Recall:** holdout 81% (62%–91%) 21/26; dev 63% (50%–74%) 37/59; the default list: holdout 73% (54%–86%) 19/26, dev 54% (42%–66%) 32/59.
+> **Recall:** holdout 81% (62%–91%) 21/26; dev 58% (46%–69%) 37/64; the default list: holdout 73% (54%–86%) 19/26, dev 50% (38%–62%) 32/64.
 >
 > **Against the default list:** flag cases it gives up, holdout `reg-naskeleng-cai`, dev `abuse-cibay-nipu`, `reg-heunceut-siah`, `reg-balegug-maneh`, `reg-bedegong-siah`, `abuse-gebleg-kabur`, `abuse-cibai-motor`, `reg-goblik-siah`; flag cases it gains, holdout `reg-pantek-minang`, `abuse-kampret-lu`, `friendly-cuk-mangan`, dev `reg-asu-tenan`, `reg-ndasmu-mikir`, `reg-matamu-ngawur`, `reg-anjing-sia`, `reg-bodat-kau`, `obf-goblokkk-stretched`, `obf-goblok-hyphen`, `obf-kontol-spaced`, `obf-anjing-dots`, `obf-anjing-leet`, `obf-ngentot-stretched`, `friendly-edan-apik`. It is not held to the holdout subset rule (T7) and does not claim to be more correct.
 >
-> Corpus: 158 cases, 16 labels still `proposed` (provisional); `n` above is the number of scored cases. See [accuracy](../accuracy.md).
+> Corpus: 177 cases, 35 labels still `proposed` (provisional); `n` above is the number of scored cases. See [accuracy](../accuracy.md).
 <!-- presets-accuracy:child-safe:end -->
 
 | Setting | Value |
@@ -252,13 +252,13 @@ checker.censor('Dasar kamucukimaixx'); // => 'Dasar kamu***xx'
 ### `strict`
 
 <!-- presets-accuracy:strict:begin -->
-> **False-positive rate on the corpus, holdout:** benign cases flagged: 20% (8%–42%) 4/20. Dev: benign cases flagged: 43% (30%–57%) 20/47. The default list: holdout 5% (1%–24%) 1/20, dev 21% (12%–35%) 10/47.
+> **False-positive rate on the corpus, holdout:** benign cases flagged: 15% (6%–34%) 4/26. Dev: benign cases flagged: 38% (26%–51%) 20/53. The default list: holdout 4% (1%–19%) 1/26, dev 19% (11%–31%) 10/53.
 >
-> **Recall:** holdout 85% (66%–94%) 22/26; dev 73% (60%–83%) 43/59; the default list: holdout 73% (54%–86%) 19/26, dev 54% (42%–66%) 32/59.
+> **Recall:** holdout 85% (66%–94%) 22/26; dev 67% (55%–77%) 43/64; the default list: holdout 73% (54%–86%) 19/26, dev 50% (38%–62%) 32/64.
 >
 > **Against the default list:** flag cases it gives up, holdout none, dev `abuse-cibay-nipu`, `reg-heunceut-siah`, `reg-bedegong-siah`, `abuse-gebleg-kabur`, `abuse-cibai-motor`, `reg-goblik-siah`; flag cases it gains, holdout `reg-pantek-minang`, `abuse-kampret-lu`, `friendly-cuk-mangan`, dev `reg-asu-tenan`, `reg-ndasmu-mikir`, `reg-matamu-ngawur`, `reg-anjing-sia`, `reg-bodat-kau`, `obf-goblokkk-stretched`, `obf-goblok-hyphen`, `obf-kontol-spaced`, `obf-anjing-dots`, `obf-anjing-leet`, `obf-ngentot-stretched`, `friendly-edan-apik`, `reg-nggateli-kowe`, `obf-goblok-leet-hyphen`, `obf-goblok-leet-dots`, `obf-kontol-leet-mixed`, `obf-anjing-leet-dots`. It is not held to the holdout subset rule (T7) and does not claim to be more correct.
 >
-> Corpus: 158 cases, 16 labels still `proposed` (provisional); `n` above is the number of scored cases. See [accuracy](../accuracy.md).
+> Corpus: 177 cases, 35 labels still `proposed` (provisional); `n` above is the number of scored cases. See [accuracy](../accuracy.md).
 <!-- presets-accuracy:strict:end -->
 
 | Setting | Value |
