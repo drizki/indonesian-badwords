@@ -93,6 +93,8 @@ function namesSurface(claim, surface) {
     return false;
 }
 
+const policyCategories = ['drugs', 'adult-content'];
+
 /** Validate source-owned data before producing either optional runtime projection. */
 export function validateCatalog(data, registry) {
     keys(data, ['schemaVersion', 'review', 'severityRubric', 'entries', 'sources'], 'catalog');
@@ -104,8 +106,8 @@ export function validateCatalog(data, registry) {
     const categories = registryList(registry.categories, 'categories');
     const regions = registryList(registry.regions, 'regions');
     const profiles = registryList(registry.profiles, 'profiles');
-    assert.deepEqual([...categories].sort(), ['blasphemy', 'coarse-exclamation', 'excretion-vulgarity', 'identity-slur', 'insult', 'sexual-vulgarity']);
-    assert.deepEqual([...profiles].sort(), ['reviewed-contextual', 'reviewed-core']);
+    assert.deepEqual([...categories].sort(), ['adult-content', 'blasphemy', 'coarse-exclamation', 'drugs', 'excretion-vulgarity', 'identity-slur', 'insult', 'sexual-vulgarity']);
+    assert.deepEqual([...profiles].sort(), ['content-policy', 'reviewed-contextual', 'reviewed-core']);
     for (const region of registry.regions) oneOf(region.kind,
         ['language', 'language-variety', 'language-family', 'regional-usage', 'geographic-setting'], 'region.kind');
     for (const profile of registry.profiles) text(profile.description, 'profile.description');
@@ -189,7 +191,12 @@ export function validateCatalog(data, registry) {
             oneOf(variant.registerEvidence, ['attested', 'editorial-inference', 'unverified'], 'registerEvidence');
             subset(variant.abusiveRegionIds, regions, 'abusiveRegionIds');
             subset(variant.profiles, profiles, 'profiles');
-            assert.ok(variant.profiles.length <= 1, 'Core and contextual profiles must be disjoint');
+            assert.ok(variant.profiles.length <= 1, `A variant is in at most one profile: ${variant.surface}`);
+            const policy = variant.categories.filter(id => policyCategories.includes(id)).length;
+            if (variant.profiles.includes('content-policy')) assert.ok(policy > 0 && policy === variant.categories.length,
+                `A content-policy variant has only drugs/adult-content categories: ${variant.surface}`);
+            else if (policy) assert.ok(variant.profiles.length === 0 || variant.profiles[0] === 'content-policy',
+                `A drugs/adult-content variant may be in no profile but content-policy: ${variant.surface}`);
             if (variant.profiles.length) {
                 assert.notEqual(variant.attestation, 'unresolved', 'Unresolved variants cannot enter reviewed profiles');
                 assert.notEqual(variant.registerEvidence, 'unverified', 'Unverified coarse register cannot enter reviewed profiles');

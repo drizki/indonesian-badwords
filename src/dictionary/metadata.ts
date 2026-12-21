@@ -100,7 +100,7 @@ export function entriesFor(selection: DictionarySelection, rule: EntryRule): rea
 
 /** Explicit opt-in profiles; these do not change the package's legacy defaults. */
 export const reviewedDictionary: readonly string[] = selectDictionary();
-export const reviewedExpandedDictionary: readonly string[] = selectDictionary({ profiles: profileIds });
+export const reviewedExpandedDictionary: readonly string[] = selectDictionary({ profiles: ['reviewed-core', 'reviewed-contextual'] });
 
 const levels: Readonly<Record<Severity, ClassificationLevel>> = { 1: 'mild', 2: 'moderate', 3: 'strong', 4: 'extreme' };
 const baseScore: Readonly<Record<Severity, number>> = { 1: 15, 2: 35, 3: 60, 4: 80 };

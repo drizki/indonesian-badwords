@@ -22,7 +22,7 @@ loads neither the detection engine nor the larger source catalog.
 | Root `dictionary` | Default conservative policy. |
 | Root `expandedDictionary` | Includes terms with common literal uses. |
 | `reviewedDictionary` | Entries accepted into the source-reviewed core profile. |
-| `reviewedExpandedDictionary` | Both source-reviewed profiles, including contextual terms. |
+| `reviewedExpandedDictionary` | The `reviewed-core` and `reviewed-contextual` profiles, including contextual terms. Never includes `content-policy`. |
 | `selectDictionary(options)` | A subset of reviewed entries matching your selectors. |
 | `entriesFor(options, rule)` | The same subset as dictionary entries that all carry one matching rule. |
 
@@ -37,11 +37,11 @@ reviewed-selection, and custom-vocabulary recipes.
 
 `selectDictionary(options?)` returns a frozen, deduplicated list of matching
 spellings in catalog order. `reviewedDictionary` is the default selection;
-`reviewedExpandedDictionary` selects both reviewed profiles.
+`reviewedExpandedDictionary` selects `reviewed-core` and `reviewed-contextual` only.
 
 | Option | Omitted | Meaning |
 | --- | --- | --- |
-| `profiles` | `['reviewed-core']` | `reviewed-contextual` adds ambiguous terms for explicit opt-in. Pending and excluded rows belong to neither profile. |
+| `profiles` | `['reviewed-core']` | `reviewed-contextual` adds ambiguous terms for explicit opt-in. `content-policy` selects opt-in vocabulary about drugs or adult content (see [Content-policy vocabulary](#content-policy-vocabulary)). Pending and excluded rows belong to no profile. |
 | `categories` | Unrestricted | Any of the selected lexical categories. |
 | `regions` | Unrestricted | Any of the selected documented coarse/abusive usage labels. |
 | `minSeverity` | Includes unknown values | Editorial ordinal threshold from 1 to 4. Supplying it excludes unknown (`null`) values. |
@@ -210,6 +210,29 @@ needsReview; // => true
 | `unrated` | Occurrences exist but none has a severity (custom words or unresolved catalog entries). The score is `null`. |
 | `mild`, `moderate`, `strong`, `extreme` | `maxSeverity` is 1, 2, 3, or 4, per the [severity rubric](#what-the-metadata-means). |
 
+## Content-policy vocabulary
+
+The `content-policy` profile and the `drugs` and `adult-content` categories are
+machinery for opt-in vocabulary that describes content policy rather than
+profanity: a term can name a drug or adult content without being abusive. The
+catalog does not contain such words yet, so
+`selectDictionary({ profiles: ['content-policy'], categories: ['drugs'] })`
+currently returns an empty list.
+
+- A `content-policy` variant has only `drugs` or `adult-content` categories, and
+  a variant with either category is in no profile other than `content-policy`.
+  A variant is in at most one profile. The catalog validator enforces this.
+- The profile is never part of the default list, `reviewedDictionary`,
+  `reviewedExpandedDictionary`, the root lists or any preset. Only an explicit
+  `profiles` selection reaches it.
+- `reviewedExpandedDictionary` is pinned to `reviewed-core` plus
+  `reviewed-contextual`. A caller who passes `profiles: profileIds` selects every
+  profile, so it will receive content-policy words once they are added; list
+  `['reviewed-core', 'reviewed-contextual']` to keep the reviewed set.
+- `categoryIds` gains `drugs` and `adult-content`, and `profileIds` gains
+  `content-policy`. `classify().summary.byCategory` therefore has two more keys,
+  and `summary.categories` can list them.
+
 ## What the metadata means
 
 `metadata` contains every inventoried surface, including entries that remain
@@ -230,9 +253,9 @@ it is not presented as an observed spelling.
 | `attestation` | `attested`, `editorial-alias`, or `unresolved`. |
 | `registerEvidence` | `attested`, `editorial-inference`, or `unverified`. A maintainer native-speaker judgment with no cited source is recorded as `editorial-inference`; `unverified` always keeps a `null` severity. |
 | `abusiveRegionIds` | Readonly region IDs supported for coarse/abusive use. |
-| `profiles` | Accepted `reviewed-core` / `reviewed-contextual` selections; empty for unaccepted entries. |
+| `profiles` | The one accepted `reviewed-core`, `reviewed-contextual` or `content-policy` selection; empty for unaccepted entries. |
 
-`categoryIds` and `profileIds` expose frozen selector ID arrays. `usageRegions`
+`categoryIds` (eight IDs) and `profileIds` (three) expose frozen selector ID arrays. `usageRegions`
 exposes frozen `{ id, label, kind }` records. `metadata` is the frozen variant
 inventory. `reviewedDictionary` and `reviewedExpandedDictionary` are frozen
 spelling arrays. Every export in this paragraph comes from `/metadata`.
