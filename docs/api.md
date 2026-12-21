@@ -228,7 +228,7 @@ import { createChecker, describePreset } from 'indonesian-badwords/presets';
 const checker = createChecker('chat', { maxMatches: 50, onMaxMatches: 'truncate' });
 checker.censor('dasar g-o-b-l-o-k'); // => 'dasar ***'
 checker.addWords('sompret'); // this checker only
-describePreset('chat').dictionary.words; // => 265
+describePreset('chat').dictionary.words; // => 269
 ```
 
 Every call builds a new checker from fresh options; the resolved entry lists are

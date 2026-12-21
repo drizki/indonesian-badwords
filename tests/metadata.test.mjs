@@ -57,9 +57,11 @@ test('optional metadata is an exact thin projection, with frozen shared module i
     assert.throws(() => metadata[0].categories.push('changed'), TypeError);
     assert.throws(() => { metadata[0].surface = 'changed'; }, TypeError);
     assert.throws(() => { sources[0].url = 'changed'; }, TypeError);
-    // The catalog keeps the 15 variants removed from the lists in 2.8.0, with no profile.
+    // The catalog keeps the 15 variants removed from the lists in 2.8.0, with no profile, and the ten surfaces added in 2.9.0.
     const removed = ['bodo', 'kemplu', 'gebleh', 'tolir', 'tiembokne', 'cibrit', 'mukil', 'bengek', 'benges', 'buntal', 'cepu', 'cilaka', 'jambret', 'mewek', 'nggateli'];
-    assert.deepEqual(metadata.map(({ surface }) => surface).sort(), [...expandedDictionary, ...removed].sort());
+    // 2.9.0 adds ten surfaces to the catalog, none to the root lists: four reviewed (perek, modar, pekok, ndhasmu) and six content-policy.
+    const added = ['perek', 'modar', 'pekok', 'ndhasmu', 'ganja', 'sabu-sabu', 'inex', 'sakaw', 'porno', 'xnxx'];
+    assert.deepEqual(metadata.map(({ surface }) => surface).sort(), [...expandedDictionary, ...removed, ...added].sort());
     assert.equal(dictionary.length, 222);
     assert.equal(expandedDictionary.length, 329);
 });

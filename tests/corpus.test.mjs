@@ -265,10 +265,11 @@ describe('baseline', () => {
     assert.deepEqual(baseline.before.recipes.map(r => r.id), BEFORE_IDS);
     assert.deepEqual(verifyBefore(baseline, corpus), []);
     const tampered = structuredClone(baseline);
-    tampered.before.recipes[0].fixed.pop();
+    // The default list is unchanged since the previous release, so tamper with a recipe that has changes.
+    tampered.before.recipes.find(r => r.fixed.length).fixed.pop();
     assert.ok(verifyBefore(tampered, corpus).length > 0, 'a dropped fixed case changes the false-positive count');
     const wrong = structuredClone(baseline);
-    wrong.before.recipes[0].broken[0][2] = 'tp';
+    wrong.before.recipes.find(r => r.broken.length).broken[0][2] = 'tp';
     assert.ok(verifyBefore(wrong, corpus).length > 0, 'an outcome that disagrees with the current result');
   });
 

@@ -112,7 +112,7 @@ assert.equal(compare, cjsEvaluate.compare);
 for (const name of Object.keys(metadataApi)) assert.equal(metadataApi[name], cjsMetadata[name]);
 for (const name of Object.keys(catalogApi)) assert.equal(catalogApi[name], cjsCatalog[name]);
 assert.ok(metadataApi.reviewedDictionary.length > 0);
-assert.equal(metadataApi.metadata.length, 344);
+assert.equal(metadataApi.metadata.length, 354);
 assert.equal(metadataApi.getMetadata('kontol')[0].surface, 'kontol');
 assert.deepEqual(metadataApi.selectDictionary({ profiles: [] }), []);
 assert.deepEqual(metadataApi.entriesFor({ profiles: [] }, { mode: 'word' }), []);

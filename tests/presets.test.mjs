@@ -174,11 +174,11 @@ test('dictionary selection per policy, and why a preset is no broader than the d
     const reviewed = new Set(wordsOf('reviewed'));
     for (const name of ['conservative', 'reviewed']) {
         for (const word of wordsOf(name)) assert.ok(defaults.has(word), `${name}: ${word} is not in the default list`);
-        assert.deepEqual(describePreset(name).dictionary.excluded, ['nggatheli']);
+        assert.deepEqual(describePreset(name).dictionary.excluded, ['nggatheli', 'perek', 'modar']);
         assert.equal(describePreset(name).evasion, null);
         assert.equal(describePreset(name).fuzzy, null);
     }
-    assert.deepEqual(wordsOf('reviewed'), reviewedDictionary.filter((word) => word !== 'nggatheli'));
+    assert.deepEqual(wordsOf('reviewed'), reviewedDictionary.filter((word) => !['nggatheli', 'perek', 'modar'].includes(word)));
     for (const word of wordsOf('conservative')) assert.ok(reviewed.has(word));
     const severity = new Map(catalog.flatMap((entry) => entry.variants).map((variant) => [variant.surface, variant.severity]));
     for (const word of wordsOf('conservative')) assert.ok(severity.get(word) >= 2, `conservative: ${word} has no severity of 2 or more`);
@@ -199,12 +199,14 @@ test('dictionary selection per policy, and why a preset is no broader than the d
     assert.deepEqual([...rated4].sort(), [...substring].sort(), 'every severity-4 word is a substring word');
 });
 
-test('child-safe has substring rules only; strict also gives words shorter than seven letters the rule fuzzy: false; no other preset has per-entry rules', () => {
+test('per-entry rules: evasion: false for three short words, substring in child-safe and strict, fuzzy: false below seven letters in strict', () => {
     for (const name of names) {
         const description = describePreset(name);
         const rules = description.entries.filter((entry) => typeof entry !== 'string');
+        const literal = evasive.includes(name) ? ['perek', 'modar', 'pekok'] : [];
+        assert.deepEqual([...description.dictionary.evasionOffWords].sort(), [...literal].sort(), name);
         if (!substringed.includes(name)) {
-            assert.deepEqual(rules, [], name);
+            assert.deepEqual(rules.map((entry) => ({ ...entry })).sort((a, b) => a.word.localeCompare(b.word)), [...literal].sort().map((word) => ({ word, evasion: false })), name);
             assert.equal(description.dictionary.fuzzyOffBelow, null);
             continue;
         }
@@ -213,7 +215,8 @@ test('child-safe has substring rules only; strict also gives words shorter than 
         for (const entry of description.entries) {
             const word = typeof entry === 'string' ? entry : entry.word;
             const substring = description.dictionary.substringWords.includes(word);
-            if (substring) assert.deepEqual({ ...entry }, strict ? { word, mode: 'substring', fuzzy: false } : { word, mode: 'substring' });
+            if (literal.includes(word)) assert.deepEqual({ ...entry }, strict ? { word, evasion: false, fuzzy: false } : { word, evasion: false });
+            else if (substring) assert.deepEqual({ ...entry }, strict ? { word, mode: 'substring', fuzzy: false } : { word, mode: 'substring' });
             else if (strict && [...word].length < 7) assert.deepEqual({ ...entry }, { word, fuzzy: false }, word);
             else assert.equal(typeof entry, 'string', word);
         }

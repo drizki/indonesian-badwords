@@ -32,6 +32,8 @@ export interface PresetDescription {
         readonly substringWords: readonly string[];
         /** Words with fewer letters than this carry the per-entry rule `fuzzy: false`; null when the preset has no fuzzy matching. */
         readonly fuzzyOffBelow: number | null;
+        /** Words that carry the per-entry rule `evasion: false`, because folding builds them from ordinary text (`per 3k`, `P3K ok`). */
+        readonly evasionOffWords: readonly string[];
     };
     readonly mode: 'word';
     readonly normalization: 'standard';
@@ -65,7 +67,10 @@ const fuzzyOffBelow = 7;
 const reviewedSelection: DictionarySelection = { profiles: ['reviewed-core'] };
 const expandedSelection: DictionarySelection = { profiles: ['reviewed-core', 'reviewed-contextual'] };
 /** In reviewed-core but not in the default list: left out where the policy must be no broader than the default. */
-const narrower = ['nggatheli'] as const;
+const narrower = ['nggatheli', 'perek', 'modar'] as const;
+
+/** Short words that separators plus digit folding find in ordinary text: `per 3k`, `P3K ok`, `mod AR`. Matched as written only. */
+const evasionOff: readonly string[] = ['perek', 'modar', 'pekok'];
 
 interface Spec {
     readonly summary: string;
@@ -134,7 +139,9 @@ function resolve(name: PresetName): PresetDescription {
     const substringByWord = new Map(substring.map((entry) => [entry.word, entry]));
     const short = spec.fuzzyOffBelow === undefined ? new Map<string, DictionaryInput>()
         : new Map(entriesFrom(words.filter((word) => [...word].length < spec.fuzzyOffBelow!), { fuzzy: false }).map((entry) => [entry.word, entry]));
-    const entries = Object.freeze(words.map((word): DictionaryInput => substringByWord.get(word) ?? short.get(word) ?? word));
+    const literal = new Map(entriesFrom(spec.evasion ? words.filter((word) => evasionOff.includes(word)) : [],
+        spec.fuzzy ? { evasion: false, fuzzy: false } : { evasion: false }).map((entry) => [entry.word, entry]));
+    const entries = Object.freeze(words.map((word): DictionaryInput => substringByWord.get(word) ?? literal.get(word) ?? short.get(word) ?? word));
     const evasion = spec.evasion && boundedEvasion(spec.evasion);
     const fuzzy = spec.fuzzy && boundedFuzzy(spec.fuzzy);
     const options: BadwordsOptions = {
@@ -143,7 +150,7 @@ function resolve(name: PresetName): PresetDescription {
     };
     const settings = deepFreeze({
         name, summary: spec.summary,
-        dictionary: { selection: copy(spec.selection), excluded: [...spec.excluded], words: entries.length, substringWords: substring.map(({ word }) => word), fuzzyOffBelow: spec.fuzzyOffBelow ?? null },
+        dictionary: { selection: copy(spec.selection), excluded: [...spec.excluded], words: entries.length, substringWords: substring.map(({ word }) => word), fuzzyOffBelow: spec.fuzzyOffBelow ?? null, evasionOffWords: [...literal.keys()] },
         mode: 'word' as const, normalization: 'standard' as const,
         evasion: spec.evasion ? copy(spec.evasion) : null, fuzzy: spec.fuzzy ? copy(spec.fuzzy) : null,
         allowPhrases: commonFalsePositives, maxMatches: 10_000, onMaxMatches: 'throw' as const,

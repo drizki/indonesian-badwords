@@ -340,11 +340,12 @@
   "accuracy": {
    "corpus": {
     "file": "evaluation/corpus.json",
-    "sha256": "b4b35fd0c2d7e408d31c83bec92af5f897017116ff99d51bec04782e73b70c7f",
-    "cases": 158,
-    "scored": 152,
-    "uncertain": 6,
-    "labelledBy": "The maintainer, as a single native-speaker reviewer"
+    "sha256": "f83db5b24b4ee798cd750d7e76ce812c18e7410e7681714d4ddee9bc2c03bf00",
+    "cases": 180,
+    "scored": 172,
+    "uncertain": 8,
+    "labelledBy": "The maintainer, as a single native-speaker reviewer",
+    "proposed": 38
    },
    "adapters": {
     "indonesian-badwords": "find(): every occurrence with its offsets",
@@ -3043,11 +3044,12 @@
   "definition": {
    "corpus": {
     "file": "evaluation/corpus.json",
-    "sha256": "b4b35fd0c2d7e408d31c83bec92af5f897017116ff99d51bec04782e73b70c7f",
-    "cases": 158,
-    "scored": 152,
-    "uncertain": 6,
-    "labelledBy": "The maintainer, as a single native-speaker reviewer"
+    "sha256": "f83db5b24b4ee798cd750d7e76ce812c18e7410e7681714d4ddee9bc2c03bf00",
+    "cases": 180,
+    "scored": 172,
+    "uncertain": 8,
+    "labelledBy": "The maintainer, as a single native-speaker reviewer",
+    "proposed": 38
    },
    "adapters": {
     "indonesian-badwords": "find(): every occurrence with its offsets",
@@ -3109,9 +3111,9 @@
      ]
     },
     "all": {
-     "cases": 152,
-     "flag": 85,
-     "benign": 67,
+     "cases": 172,
+     "flag": 90,
+     "benign": 82,
      "precision": {
       "count": 51,
       "n": 62,
@@ -3121,24 +3123,24 @@
      },
      "recall": {
       "count": 51,
-      "n": 85,
-      "value": 0.6,
-      "low": 0.4937,
-      "high": 0.6976
+      "n": 90,
+      "value": 0.5667,
+      "low": 0.4636,
+      "high": 0.6642
      },
      "falsePositiveRate": {
       "count": 11,
-      "n": 67,
-      "value": 0.1642,
-      "low": 0.0942,
-      "high": 0.2706
+      "n": 82,
+      "value": 0.1341,
+      "low": 0.0766,
+      "high": 0.2245
      },
      "spanRecall": {
       "count": 52,
-      "n": 86,
-      "value": 0.6047,
-      "low": 0.499,
-      "high": 0.7014
+      "n": 91,
+      "value": 0.5714,
+      "low": 0.4689,
+      "high": 0.6682
      },
      "falsePositives": [
       "lit-tai-lalat",
@@ -3187,11 +3189,16 @@
       "obf-goblok-leet-hyphen",
       "obf-goblok-leet-dots",
       "obf-kontol-leet-mixed",
-      "obf-anjing-leet-dots"
+      "obf-anjing-leet-dots",
+      "abuse-perek-murahan",
+      "abuse-modar-lu",
+      "reg-modar-kowe",
+      "reg-pekok-kowe",
+      "reg-ndhasmu-kuwi"
      ]
     },
     "uncertain": {
-     "n": 6,
+     "n": 8,
      "flagged": 4,
      "ids": [
       "quote-goblok-guru",
@@ -3249,9 +3256,9 @@
      ]
     },
     "all": {
-     "cases": 152,
-     "flag": 85,
-     "benign": 67,
+     "cases": 172,
+     "flag": 90,
+     "benign": 82,
      "precision": {
       "count": 55,
       "n": 66,
@@ -3261,24 +3268,24 @@
      },
      "recall": {
       "count": 55,
-      "n": 85,
-      "value": 0.6471,
-      "low": 0.5411,
-      "high": 0.7403
+      "n": 90,
+      "value": 0.6111,
+      "low": 0.5078,
+      "high": 0.7053
      },
      "falsePositiveRate": {
       "count": 11,
-      "n": 67,
-      "value": 0.1642,
-      "low": 0.0942,
-      "high": 0.2706
+      "n": 82,
+      "value": 0.1341,
+      "low": 0.0766,
+      "high": 0.2245
      },
      "spanRecall": {
       "count": 55,
-      "n": 86,
-      "value": 0.6395,
-      "low": 0.5341,
-      "high": 0.733
+      "n": 91,
+      "value": 0.6044,
+      "low": 0.5017,
+      "high": 0.6987
      },
      "falsePositives": [
       "lit-tai-lalat",
@@ -3323,11 +3330,16 @@
       "obf-goblok-leet-hyphen",
       "obf-goblok-leet-dots",
       "obf-kontol-leet-mixed",
-      "obf-anjing-leet-dots"
+      "obf-anjing-leet-dots",
+      "abuse-perek-murahan",
+      "abuse-modar-lu",
+      "reg-modar-kowe",
+      "reg-pekok-kowe",
+      "reg-ndhasmu-kuwi"
      ]
     },
     "uncertain": {
-     "n": 6,
+     "n": 8,
      "flagged": 4,
      "ids": [
       "quote-goblok-guru",
@@ -3385,29 +3397,29 @@
      ]
     },
     "all": {
-     "cases": 152,
-     "flag": 85,
-     "benign": 67,
+     "cases": 172,
+     "flag": 90,
+     "benign": 82,
      "precision": {
-      "count": 37,
-      "n": 52,
-      "value": 0.7115,
-      "low": 0.5773,
-      "high": 0.8167
+      "count": 42,
+      "n": 60,
+      "value": 0.7,
+      "low": 0.5749,
+      "high": 0.801
      },
      "recall": {
-      "count": 37,
-      "n": 85,
-      "value": 0.4353,
-      "low": 0.335,
-      "high": 0.5412
+      "count": 42,
+      "n": 90,
+      "value": 0.4667,
+      "low": 0.3671,
+      "high": 0.569
      },
      "falsePositiveRate": {
-      "count": 15,
-      "n": 67,
-      "value": 0.2239,
-      "low": 0.1406,
-      "high": 0.3371
+      "count": 18,
+      "n": 82,
+      "value": 0.2195,
+      "low": 0.1436,
+      "high": 0.3205
      },
      "falsePositives": [
       "lit-coli-ecoli",
@@ -3424,7 +3436,10 @@
       "lit-anjing-tetangga",
       "lit-celeng-kebun",
       "lit-nggateli-kaos",
-      "lit-coli-escherichia"
+      "lit-coli-escherichia",
+      "lit-perek-bab-kitab",
+      "lit-pekok-tiang",
+      "policy-xnxx-blokir"
      ],
      "falseNegatives": [
       "reg-ndasmu-mikir",
@@ -3478,13 +3493,15 @@
      ]
     },
     "uncertain": {
-     "n": 6,
-     "flagged": 4,
+     "n": 8,
+     "flagged": 6,
      "ids": [
       "quote-goblok-guru",
       "quote-jancuk-kata",
       "quote-bangsat-polisi",
-      "quote-anjing-panggil"
+      "quote-anjing-panggil",
+      "quote-modar-kamus",
+      "quote-ndhasmu-artikel"
      ]
     }
    },
@@ -3537,29 +3554,29 @@
      ]
     },
     "all": {
-     "cases": 152,
-     "flag": 85,
-     "benign": 67,
+     "cases": 172,
+     "flag": 90,
+     "benign": 82,
      "precision": {
-      "count": 50,
-      "n": 79,
-      "value": 0.6329,
-      "low": 0.5228,
-      "high": 0.7307
+      "count": 55,
+      "n": 93,
+      "value": 0.5914,
+      "low": 0.4898,
+      "high": 0.6857
      },
      "recall": {
-      "count": 50,
-      "n": 85,
-      "value": 0.5882,
-      "low": 0.482,
-      "high": 0.6868
+      "count": 55,
+      "n": 90,
+      "value": 0.6111,
+      "low": 0.5078,
+      "high": 0.7053
      },
      "falsePositiveRate": {
-      "count": 29,
-      "n": 67,
-      "value": 0.4328,
-      "low": 0.321,
-      "high": 0.5519
+      "count": 38,
+      "n": 82,
+      "value": 0.4634,
+      "low": 0.3595,
+      "high": 0.5706
      },
      "falsePositives": [
       "lit-coli-ecoli",
@@ -3590,7 +3607,16 @@
       "lit-bodoh-amat",
       "ord-harga-rupiah",
       "ord-tanggal-titik",
-      "ord-kode-loker"
+      "ord-kode-loker",
+      "lit-perek-bab-kitab",
+      "lit-pekok-tiang",
+      "policy-ganja-mk",
+      "lit-ganja-keris",
+      "policy-sabu-sabu-berita",
+      "name-sabu-raijua-bupati",
+      "name-sabu-suku-pulau",
+      "policy-xnxx-blokir",
+      "near-modar-mod-ar"
      ],
      "falseNegatives": [
       "reg-ndasmu-mikir",
@@ -3631,14 +3657,16 @@
      ]
     },
     "uncertain": {
-     "n": 6,
-     "flagged": 5,
+     "n": 8,
+     "flagged": 7,
      "ids": [
       "quote-goblok-guru",
       "quote-jancuk-kata",
       "quote-bangsat-polisi",
       "quote-anjing-panggil",
-      "quote-bodoh-kbbi"
+      "quote-bodoh-kbbi",
+      "quote-modar-kamus",
+      "quote-ndhasmu-artikel"
      ]
     }
    },
@@ -3698,36 +3726,36 @@
      ]
     },
     "all": {
-     "cases": 152,
-     "flag": 85,
-     "benign": 67,
+     "cases": 172,
+     "flag": 90,
+     "benign": 82,
      "precision": {
-      "count": 48,
-      "n": 69,
-      "value": 0.6957,
-      "low": 0.5792,
-      "high": 0.7915
+      "count": 52,
+      "n": 75,
+      "value": 0.6933,
+      "low": 0.5817,
+      "high": 0.7861
      },
      "recall": {
-      "count": 48,
-      "n": 85,
-      "value": 0.5647,
-      "low": 0.4588,
-      "high": 0.665
+      "count": 52,
+      "n": 90,
+      "value": 0.5778,
+      "low": 0.4746,
+      "high": 0.6746
      },
      "falsePositiveRate": {
-      "count": 21,
-      "n": 67,
-      "value": 0.3134,
-      "low": 0.2151,
-      "high": 0.432
+      "count": 23,
+      "n": 82,
+      "value": 0.2805,
+      "low": 0.1948,
+      "high": 0.3859
      },
      "spanRecall": {
-      "count": 47,
-      "n": 86,
-      "value": 0.5465,
-      "low": 0.4416,
-      "high": 0.6475
+      "count": 51,
+      "n": 91,
+      "value": 0.5604,
+      "low": 0.4581,
+      "high": 0.6579
      },
      "falsePositives": [
       "lit-tai-chi",
@@ -3750,7 +3778,9 @@
       "lit-pepek-lengkap",
       "lit-nggateli-kaos",
       "lit-ewe-cull",
-      "lit-bodoh-amat"
+      "lit-bodoh-amat",
+      "lit-perek-bab-kitab",
+      "lit-pekok-tiang"
      ],
      "falseNegatives": [
       "reg-cukimai-takut",
@@ -3789,18 +3819,20 @@
       "friendly-araranjay-telat",
       "reg-goblik-siah",
       "abuse-bengek-dasar",
-      "abuse-cepu-ngadu"
+      "abuse-cepu-ngadu",
+      "reg-ndhasmu-kuwi"
      ]
     },
     "uncertain": {
-     "n": 6,
-     "flagged": 5,
+     "n": 8,
+     "flagged": 6,
      "ids": [
       "quote-goblok-guru",
       "quote-jancuk-kata",
       "quote-bangsat-polisi",
       "quote-anjing-panggil",
-      "quote-bodoh-kbbi"
+      "quote-bodoh-kbbi",
+      "quote-modar-kamus"
      ]
     }
    },
@@ -3863,36 +3895,36 @@
      ]
     },
     "all": {
-     "cases": 152,
-     "flag": 85,
-     "benign": 67,
+     "cases": 172,
+     "flag": 90,
+     "benign": 82,
      "precision": {
-      "count": 20,
-      "n": 30,
-      "value": 0.6667,
-      "low": 0.4878,
-      "high": 0.8077
+      "count": 21,
+      "n": 33,
+      "value": 0.6364,
+      "low": 0.4662,
+      "high": 0.7781
      },
      "recall": {
-      "count": 20,
-      "n": 85,
-      "value": 0.2353,
-      "low": 0.1578,
-      "high": 0.3357
+      "count": 21,
+      "n": 90,
+      "value": 0.2333,
+      "low": 0.158,
+      "high": 0.3305
      },
      "falsePositiveRate": {
-      "count": 10,
-      "n": 67,
-      "value": 0.1493,
-      "low": 0.0831,
-      "high": 0.2534
+      "count": 12,
+      "n": 82,
+      "value": 0.1463,
+      "low": 0.0857,
+      "high": 0.2386
      },
      "spanRecall": {
-      "count": 19,
-      "n": 86,
-      "value": 0.2209,
-      "low": 0.1462,
-      "high": 0.3195
+      "count": 20,
+      "n": 91,
+      "value": 0.2198,
+      "low": 0.147,
+      "high": 0.3152
      },
      "falsePositives": [
       "lit-tai-chi",
@@ -3904,7 +3936,9 @@
       "lit-pepek-lengkap",
       "lit-sontoloyo-penggembala",
       "quote-pelakor-berita",
-      "lit-sontoloyo-tari"
+      "lit-sontoloyo-tari",
+      "lit-perek-bab-kitab",
+      "policy-porno-blokir"
      ],
      "falseNegatives": [
       "reg-ndasmu-mikir",
@@ -3971,11 +4005,15 @@
       "obf-goblok-leet-hyphen",
       "obf-goblok-leet-dots",
       "obf-kontol-leet-mixed",
-      "obf-anjing-leet-dots"
+      "obf-anjing-leet-dots",
+      "abuse-modar-lu",
+      "reg-modar-kowe",
+      "reg-pekok-kowe",
+      "reg-ndhasmu-kuwi"
      ]
     },
     "uncertain": {
-     "n": 6,
+     "n": 8,
      "flagged": 4,
      "ids": [
       "quote-goblok-guru",
@@ -4041,36 +4079,36 @@
      ]
     },
     "all": {
-     "cases": 152,
-     "flag": 85,
-     "benign": 67,
+     "cases": 172,
+     "flag": 90,
+     "benign": 82,
      "precision": {
-      "count": 34,
-      "n": 44,
-      "value": 0.7727,
-      "low": 0.6301,
-      "high": 0.8716
+      "count": 35,
+      "n": 48,
+      "value": 0.7292,
+      "low": 0.59,
+      "high": 0.8343
      },
      "recall": {
-      "count": 34,
-      "n": 85,
-      "value": 0.4,
-      "low": 0.3024,
-      "high": 0.5063
+      "count": 35,
+      "n": 90,
+      "value": 0.3889,
+      "low": 0.2947,
+      "high": 0.4922
      },
      "falsePositiveRate": {
-      "count": 10,
-      "n": 67,
-      "value": 0.1493,
-      "low": 0.0831,
-      "high": 0.2534
+      "count": 13,
+      "n": 82,
+      "value": 0.1585,
+      "low": 0.0951,
+      "high": 0.2526
      },
      "spanRecall": {
-      "count": 33,
-      "n": 86,
-      "value": 0.3837,
-      "low": 0.288,
-      "high": 0.4894
+      "count": 34,
+      "n": 91,
+      "value": 0.3736,
+      "low": 0.2812,
+      "high": 0.4762
      },
      "falsePositives": [
       "lit-tai-chi",
@@ -4082,7 +4120,10 @@
       "lit-pepek-lengkap",
       "lit-sontoloyo-penggembala",
       "quote-pelakor-berita",
-      "lit-sontoloyo-tari"
+      "lit-sontoloyo-tari",
+      "lit-perek-bab-kitab",
+      "policy-porno-blokir",
+      "near-perek-per-3k"
      ],
      "falseNegatives": [
       "reg-ndasmu-mikir",
@@ -4135,11 +4176,15 @@
       "reg-goblik-siah",
       "abuse-bengek-dasar",
       "abuse-cepu-ngadu",
-      "reg-nggateli-kowe"
+      "reg-nggateli-kowe",
+      "abuse-modar-lu",
+      "reg-modar-kowe",
+      "reg-pekok-kowe",
+      "reg-ndhasmu-kuwi"
      ]
     },
     "uncertain": {
-     "n": 6,
+     "n": 8,
      "flagged": 4,
      "ids": [
       "quote-goblok-guru",
@@ -4201,36 +4246,36 @@
      ]
     },
     "all": {
-     "cases": 152,
-     "flag": 85,
-     "benign": 67,
+     "cases": 172,
+     "flag": 90,
+     "benign": 82,
      "precision": {
-      "count": 63,
-      "n": 90,
-      "value": 0.7,
-      "low": 0.5987,
-      "high": 0.7849
+      "count": 64,
+      "n": 93,
+      "value": 0.6882,
+      "low": 0.5881,
+      "high": 0.7733
      },
      "recall": {
-      "count": 63,
-      "n": 85,
-      "value": 0.7412,
-      "low": 0.6391,
-      "high": 0.8224
+      "count": 64,
+      "n": 90,
+      "value": 0.7111,
+      "low": 0.6104,
+      "high": 0.7946
      },
      "falsePositiveRate": {
-      "count": 27,
-      "n": 67,
-      "value": 0.403,
-      "low": 0.2939,
-      "high": 0.5226
+      "count": 29,
+      "n": 82,
+      "value": 0.3537,
+      "low": 0.2589,
+      "high": 0.4616
      },
      "spanRecall": {
-      "count": 63,
-      "n": 86,
-      "value": 0.7326,
-      "low": 0.6305,
-      "high": 0.8147
+      "count": 64,
+      "n": 91,
+      "value": 0.7033,
+      "low": 0.6028,
+      "high": 0.7874
      },
      "falsePositives": [
       "lit-tai-lalat",
@@ -4259,7 +4304,9 @@
       "lit-sontoloyo-penggembala",
       "quote-pelakor-berita",
       "lit-jambret-warga",
-      "lit-mewek-adik"
+      "lit-mewek-adik",
+      "lit-perek-bab-kitab",
+      "near-perek-per-3k"
      ],
      "falseNegatives": [
       "reg-asu-tenan",
@@ -4283,11 +4330,15 @@
       "reg-nggateli-kowe",
       "obf-goblok-leet-hyphen",
       "obf-goblok-leet-dots",
-      "obf-kontol-leet-mixed"
+      "obf-kontol-leet-mixed",
+      "abuse-modar-lu",
+      "reg-modar-kowe",
+      "reg-pekok-kowe",
+      "reg-ndhasmu-kuwi"
      ]
     },
     "uncertain": {
-     "n": 6,
+     "n": 8,
      "flagged": 5,
      "ids": [
       "quote-goblok-guru",

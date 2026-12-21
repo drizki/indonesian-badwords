@@ -13609,7 +13609,7 @@
       "id": "ibw-1027",
       "canonical": "ndas",
       "canonicalNote": "Editorial sense label, not an additional matching pattern.",
-      "explanation": "Javanese head-reference family used in taunts; ndasmu is the directly attested possessive form in this packet.",
+      "explanation": "Javanese head-reference family used in taunts; ndasmu is the directly attested possessive form in this packet, and ndhasmu is its dh spelling attested in a separate article.",
       "variants": [
         {
           "id": "ibw-1027-v01",
@@ -13724,6 +13724,99 @@
             "basis": "Explicit editorial analysis; not an asserted historical derivation.",
             "exactSurfaceAttested": false
           },
+          "recommendation": null,
+          "recommendationStatus": null,
+          "recommendationReview": null,
+          "guards": [],
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
+        },
+        {
+          "id": "ibw-1027-v03",
+          "senseId": "ibw-1027",
+          "surface": "ndhasmu",
+          "categories": [
+            "insult"
+          ],
+          "severity": 2,
+          "attestation": "attested",
+          "registerEvidence": "attested",
+          "abusiveRegionIds": [
+            "javanese"
+          ],
+          "profiles": [
+            "reviewed-contextual"
+          ],
+          "explanation": "The dh spelling of the attested possessive ndasmu, itself attested in an article on rough Javanese words.",
+          "presetReason": "Included in reviewed-contextual for explicit opt-in matching because interpretation depends on the sense or context of the occurrence. Inclusion is a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review.",
+          "severityRationale": "Editorial level 2 applies only to the coarse sense supported for ndhasmu by the cited evidence; literal, quoted, friendly or unrelated homonymous uses do not inherit it. The level is a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review, not a cited source. Not a toxicity probability or a rating of hostile intent.",
+          "literalUseRisks": [
+            "The source example is a literal question about the addressee's head. A literal body reference, a quotation or linguistic discussion is possible without a present attack."
+          ],
+          "literalUseRiskCoverage": "Empty risk arrays mean no risk documented in this review, not proof that benign names, compounds, senses or quotations do not exist.",
+          "registerRationale": "The attached exact-form claims document coarse use or an offensive label; this does not assess a new message.",
+          "notes": [
+            "Selection, categories and severity are a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review. Added to the existing ndasmu sense as its dh spelling; level 2 matches ndasmu. The cited article supports the coarse register only: it separates rough words from swearwords, so the insult category is inferred from ndasmu."
+          ],
+          "literalRiskEvidence": [],
+          "evidence": [
+            {
+              "sourceId": "wijana-2008-humaniora",
+              "url": "https://journal.ugm.ac.id/jurnal-humaniora/article/download/941/788",
+              "locator": "Printed p.254 (PDF p.6), example (30)",
+              "supports": [
+                "surface",
+                "sense",
+                "register",
+                "regional-use"
+              ],
+              "statement": "The article on rough Javanese words discusses head words that speakers use when annoyed and gives ndhasmu with the dh spelling in an example sentence. The example itself asks what is on the addressee's head.",
+              "verification": "read",
+              "subjectForms": [
+                "ndhasmu"
+              ],
+              "subjectSense": "coarse head reference with possessive, dh spelling",
+              "usageScope": "coarse-use",
+              "scope": "exact-surface",
+              "method": "elicited examples from two native informants"
+            }
+          ],
+          "literalSenseEvidence": [],
+          "abusiveRegions": [
+            {
+              "id": "javanese",
+              "sourceLabels": [
+                "Javanese"
+              ],
+              "evidence": [
+                {
+                  "sourceId": "wijana-2008-humaniora",
+                  "url": "https://journal.ugm.ac.id/jurnal-humaniora/article/download/941/788",
+                  "locator": "Printed p.254 (PDF p.6), example (30)",
+                  "supports": [
+                    "surface",
+                    "sense",
+                    "register",
+                    "regional-use"
+                  ],
+                  "statement": "The article on rough Javanese words discusses head words that speakers use when annoyed and gives ndhasmu with the dh spelling in an example sentence. The example itself asks what is on the addressee's head.",
+                  "verification": "read",
+                  "subjectForms": [
+                    "ndhasmu"
+                  ],
+                  "subjectSense": "coarse head reference with possessive, dh spelling",
+                  "usageScope": "coarse-use",
+                  "scope": "exact-surface",
+                  "method": "elicited examples from two native informants"
+                }
+              ]
+            }
+          ],
+          "literalSenseRegions": [],
+          "lexicalSenseRegions": [],
+          "unverifiedRegionLeads": [],
+          "derivation": null,
           "recommendation": null,
           "recommendationStatus": null,
           "recommendationReview": null,
@@ -31994,6 +32087,1386 @@
           "guardReview": null
         }
       ]
+    },
+    {
+      "id": "ibw-3059",
+      "canonical": "perek",
+      "canonicalNote": "Editorial sense label, not an additional matching pattern.",
+      "explanation": "The acronym perek is a dictionary entry for a woman engaged in commercial sex; two further sources document it as an offensive or insulting word for women.",
+      "variants": [
+        {
+          "id": "ibw-3059-v1",
+          "senseId": "ibw-3059",
+          "surface": "perek",
+          "categories": [
+            "insult",
+            "sexual-vulgarity"
+          ],
+          "severity": 3,
+          "attestation": "attested",
+          "registerEvidence": "attested",
+          "abusiveRegionIds": [],
+          "profiles": [
+            "reviewed-core"
+          ],
+          "explanation": "Exact documented form, with an offensive-labelled dictionary sense and attested insult use.",
+          "presetReason": "Included in reviewed-core for the coarse use documented by the scoped claims. A lexical match does not determine intent. Inclusion is a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review.",
+          "severityRationale": "Editorial level 3 applies only to the coarse sense supported for perek by the cited evidence; literal, quoted, friendly or unrelated homonymous uses do not inherit it. The level is a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review, not a cited source. Not a toxicity probability or a rating of hostile intent.",
+          "literalUseRisks": [
+            "A separate English entry (Judaism) on the same page documents perek as a chapter of a religious text; quotation of the offensive sense in discussion of language or law is also possible without a present attack."
+          ],
+          "literalUseRiskCoverage": "Empty risk arrays mean no risk documented in this review, not proof that benign names, compounds, senses or quotations do not exist.",
+          "registerRationale": "The attached exact-form claims document coarse use or an offensive label; this does not assess a new message.",
+          "notes": [
+            "Selection, categories and severity are a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review. Level 3 matches the other profession-referring and sexual insults of the catalog; no cited source rates it."
+          ],
+          "literalRiskEvidence": [
+            {
+              "riskIndex": 0,
+              "claims": [
+                {
+                  "sourceId": "wiktionary-en-perek",
+                  "url": "https://en.wiktionary.org/wiki/perek",
+                  "locator": "English section, perek (Judaism)",
+                  "supports": [
+                    "surface",
+                    "literal-use"
+                  ],
+                  "statement": "A separate entry on the same page gives perek as a chapter of a religious text in Judaism; this harmless sense shares the exact spelling.",
+                  "verification": "read",
+                  "subjectForms": [
+                    "perek"
+                  ],
+                  "subjectSense": "chapter of a religious text",
+                  "usageScope": "literal-use",
+                  "scope": "exact-surface",
+                  "method": "crowd-sourced dictionary entry"
+                }
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "sourceId": "kbbi-perek",
+              "url": "https://kbbi.kemendikdasmen.go.id/entri/perek",
+              "locator": "Entry perek (acronym noun)",
+              "supports": [
+                "surface",
+                "sense"
+              ],
+              "statement": "The government dictionary lists perek as an acronym noun for a woman engaged in commercial sex. It carries no coarse label of its own.",
+              "verification": "read",
+              "subjectForms": [
+                "perek"
+              ],
+              "subjectSense": "acronym for a woman engaged in commercial sex",
+              "usageScope": "lexical-sense",
+              "scope": "exact-surface",
+              "method": "government dictionary lexical entry"
+            },
+            {
+              "sourceId": "wiktionary-en-perek",
+              "url": "https://en.wiktionary.org/wiki/perek",
+              "locator": "Indonesian section, perek",
+              "supports": [
+                "surface",
+                "sense",
+                "register"
+              ],
+              "statement": "The Indonesian section marks two senses as offensive: a somewhat dated word for a sex worker and a highly offensive, often sexist word for a sexually promiscuous woman.",
+              "verification": "read",
+              "subjectForms": [
+                "perek"
+              ],
+              "subjectSense": "offensive word for a sex worker or a woman judged promiscuous",
+              "usageScope": "coarse-use",
+              "scope": "exact-surface",
+              "method": "crowd-sourced dictionary usage label"
+            },
+            {
+              "sourceId": "sanubarianto-2023",
+              "url": "https://penerbit.brin.go.id/press/catalog/download/737/875/20055?inline=1",
+              "locator": "Table 8.1, printed p.141 (profession row); Table 8.2, printed p.146",
+              "supports": [
+                "surface",
+                "sense",
+                "register"
+              ],
+              "statement": "The study of insults recorded in 2021 court decisions on KUHP arts. 310 and 315 lists perek among the profession-referring insults, alongside lonte, and shows it directed at women by both women and men.",
+              "verification": "read",
+              "subjectForms": [
+                "perek"
+              ],
+              "subjectSense": "profession-referring insult directed at women",
+              "usageScope": "coarse-use",
+              "scope": "exact-surface",
+              "method": "analysis of insults recorded in court decisions"
+            }
+          ],
+          "literalSenseEvidence": [
+            {
+              "sourceId": "wiktionary-en-perek",
+              "url": "https://en.wiktionary.org/wiki/perek",
+              "locator": "English section, perek (Judaism)",
+              "supports": [
+                "surface",
+                "literal-use"
+              ],
+              "statement": "A separate entry on the same page gives perek as a chapter of a religious text in Judaism; this harmless sense shares the exact spelling.",
+              "verification": "read",
+              "subjectForms": [
+                "perek"
+              ],
+              "subjectSense": "chapter of a religious text",
+              "usageScope": "literal-use",
+              "scope": "exact-surface",
+              "method": "crowd-sourced dictionary entry"
+            }
+          ],
+          "abusiveRegions": [],
+          "literalSenseRegions": [],
+          "lexicalSenseRegions": [],
+          "unverifiedRegionLeads": [],
+          "derivation": null,
+          "recommendation": null,
+          "recommendationStatus": null,
+          "recommendationReview": null,
+          "guards": [],
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
+        }
+      ]
+    },
+    {
+      "id": "ibw-3060",
+      "canonical": "modar",
+      "canonicalNote": "Editorial sense label, not an additional matching pattern.",
+      "explanation": "Coarse verb for dying, attested as a coarse-labelled Javanese lemma and as Sundanese coarse vocabulary, used as an imprecation.",
+      "variants": [
+        {
+          "id": "ibw-3060-v1",
+          "senseId": "ibw-3060",
+          "surface": "modar",
+          "categories": [
+            "coarse-exclamation"
+          ],
+          "severity": 2,
+          "attestation": "attested",
+          "registerEvidence": "attested",
+          "abusiveRegionIds": [
+            "javanese",
+            "sundanese"
+          ],
+          "profiles": [
+            "reviewed-core"
+          ],
+          "explanation": "Exact documented form with coarse-labelled dictionary entries and a Sundanese coarse-vocabulary explainer.",
+          "presetReason": "Included in reviewed-core for the coarse use documented by the scoped claims. A lexical match does not determine intent. Inclusion is a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review.",
+          "severityRationale": "Editorial level 2 applies only to the coarse sense supported for modar by the cited evidence; literal, quoted, friendly or unrelated homonymous uses do not inherit it. The level is a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review, not a cited source. Not a toxicity probability or a rating of hostile intent.",
+          "literalUseRisks": [
+            "Quoted or reported speech, and self-directed or game-related exclamations, can contain the word without an attack on a person. No harmless sense other than the literal one to die was found in the sources read."
+          ],
+          "literalUseRiskCoverage": "Empty risk arrays mean no risk documented in this review, not proof that benign names, compounds, senses or quotations do not exist.",
+          "registerRationale": "The attached exact-form claims document coarse use or an offensive label; this does not assess a new message.",
+          "notes": [
+            "Selection, categories and severity are a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review. The coarse label is a register label on a verb meaning to die; the Javanese and Sundanese regions rest on the exact-surface claims attached to each region."
+          ],
+          "literalRiskEvidence": [],
+          "evidence": [
+            {
+              "sourceId": "kbji-modar",
+              "url": "https://kbji.kemendikdasmen.go.id/kata/modar",
+              "locator": "Entry modar (register label ks, expanded on the page as kasar)",
+              "supports": [
+                "surface",
+                "sense",
+                "register",
+                "regional-use"
+              ],
+              "statement": "The Javanese-Indonesian dictionary lists modar with the coarse (kasar) register label and glosses it as to die.",
+              "verification": "read",
+              "subjectForms": [
+                "modar"
+              ],
+              "subjectSense": "coarse word for dying",
+              "usageScope": "coarse-use",
+              "scope": "exact-surface",
+              "method": "government dictionary register label"
+            },
+            {
+              "sourceId": "js-detik-sunda-2022",
+              "url": "https://www.detik.com/jabar/jabar-gaskeun/d-6326647/20-kosakata-kasar-dalam-bahasa-sunda-jangan-sembarangan-ucapkan",
+              "locator": "List item 7, Modar",
+              "supports": [
+                "surface",
+                "sense",
+                "register",
+                "regional-use"
+              ],
+              "statement": "The Sundanese explainer lists modar among its coarse vocabulary: literally to die, later used as an imprecation.",
+              "verification": "read",
+              "subjectForms": [
+                "modar"
+              ],
+              "subjectSense": "imprecation derived from the verb to die",
+              "usageScope": "coarse-use",
+              "scope": "exact-surface",
+              "method": "authored language explainer; not field dialogue"
+            },
+            {
+              "sourceId": "wiktionary-id-modar",
+              "url": "https://id.wiktionary.org/wiki/modar",
+              "locator": "Indonesian section, modar",
+              "supports": [
+                "surface",
+                "sense",
+                "register"
+              ],
+              "statement": "The Indonesian section labels modar as coarse (kasar) for to die; the page flags this entry as an unconfirmed import from KBBI.",
+              "verification": "read",
+              "subjectForms": [
+                "modar"
+              ],
+              "subjectSense": "coarse word for dying",
+              "usageScope": "coarse-use",
+              "scope": "exact-surface",
+              "method": "crowd-sourced dictionary register label"
+            },
+            {
+              "sourceId": "wiktionary-id-modar",
+              "url": "https://id.wiktionary.org/wiki/modar",
+              "locator": "Sundanese section, speech levels",
+              "supports": [
+                "surface",
+                "regional-use",
+                "register"
+              ],
+              "statement": "The Sundanese section places modar in the coarse (cohag) speech level for to die; the page flags its Indonesian entry as an unconfirmed import from KBBI.",
+              "verification": "read",
+              "subjectForms": [
+                "modar"
+              ],
+              "subjectSense": "coarse-level verb for dying",
+              "usageScope": "coarse-use",
+              "scope": "exact-surface",
+              "method": "crowd-sourced dictionary register label"
+            },
+            {
+              "sourceId": "angelica-2024-stilistika",
+              "url": "https://journal.um-surabaya.ac.id/Stilistika/article/download/21041/7342/53479",
+              "locator": "Printed p.19 (PDF p.9); table, printed p.23 (PDF p.13)",
+              "supports": [
+                "sense",
+                "register"
+              ],
+              "statement": "The film-dialogue study records the suffixed imprecation modara, derived from modar, as a pisuhan said in anger. It does not attest bare modar.",
+              "verification": "read",
+              "subjectForms": [
+                "modara"
+              ],
+              "subjectSense": "imprecation matilah, from modar plus -a",
+              "usageScope": "coarse-use",
+              "scope": "related-form",
+              "method": "film dialogue analysis"
+            }
+          ],
+          "literalSenseEvidence": [],
+          "abusiveRegions": [
+            {
+              "id": "javanese",
+              "sourceLabels": [
+                "Javanese"
+              ],
+              "evidence": [
+                {
+                  "sourceId": "kbji-modar",
+                  "url": "https://kbji.kemendikdasmen.go.id/kata/modar",
+                  "locator": "Entry modar (register label ks, expanded on the page as kasar)",
+                  "supports": [
+                    "surface",
+                    "sense",
+                    "register",
+                    "regional-use"
+                  ],
+                  "statement": "The Javanese-Indonesian dictionary lists modar with the coarse (kasar) register label and glosses it as to die.",
+                  "verification": "read",
+                  "subjectForms": [
+                    "modar"
+                  ],
+                  "subjectSense": "coarse word for dying",
+                  "usageScope": "coarse-use",
+                  "scope": "exact-surface",
+                  "method": "government dictionary register label"
+                }
+              ]
+            },
+            {
+              "id": "sundanese",
+              "sourceLabels": [
+                "Sundanese (cohag level)"
+              ],
+              "evidence": [
+                {
+                  "sourceId": "js-detik-sunda-2022",
+                  "url": "https://www.detik.com/jabar/jabar-gaskeun/d-6326647/20-kosakata-kasar-dalam-bahasa-sunda-jangan-sembarangan-ucapkan",
+                  "locator": "List item 7, Modar",
+                  "supports": [
+                    "surface",
+                    "sense",
+                    "register",
+                    "regional-use"
+                  ],
+                  "statement": "The Sundanese explainer lists modar among its coarse vocabulary: literally to die, later used as an imprecation.",
+                  "verification": "read",
+                  "subjectForms": [
+                    "modar"
+                  ],
+                  "subjectSense": "imprecation derived from the verb to die",
+                  "usageScope": "coarse-use",
+                  "scope": "exact-surface",
+                  "method": "authored language explainer; not field dialogue"
+                },
+                {
+                  "sourceId": "wiktionary-id-modar",
+                  "url": "https://id.wiktionary.org/wiki/modar",
+                  "locator": "Sundanese section, speech levels",
+                  "supports": [
+                    "surface",
+                    "regional-use",
+                    "register"
+                  ],
+                  "statement": "The Sundanese section places modar in the coarse (cohag) speech level for to die; the page flags its Indonesian entry as an unconfirmed import from KBBI.",
+                  "verification": "read",
+                  "subjectForms": [
+                    "modar"
+                  ],
+                  "subjectSense": "coarse-level verb for dying",
+                  "usageScope": "coarse-use",
+                  "scope": "exact-surface",
+                  "method": "crowd-sourced dictionary register label"
+                }
+              ]
+            }
+          ],
+          "literalSenseRegions": [],
+          "lexicalSenseRegions": [],
+          "unverifiedRegionLeads": [],
+          "derivation": null,
+          "recommendation": null,
+          "recommendationStatus": null,
+          "recommendationReview": null,
+          "guards": [],
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
+        }
+      ]
+    },
+    {
+      "id": "ibw-3061",
+      "canonical": "pekok",
+      "canonicalNote": "Editorial sense label, not an additional matching pattern.",
+      "explanation": "Javanese coarse word for very foolish, documented as a mild insult; an unrelated homonym means bent.",
+      "variants": [
+        {
+          "id": "ibw-3061-v1",
+          "senseId": "ibw-3061",
+          "surface": "pekok",
+          "categories": [
+            "insult"
+          ],
+          "severity": 1,
+          "attestation": "attested",
+          "registerEvidence": "attested",
+          "abusiveRegionIds": [
+            "javanese"
+          ],
+          "profiles": [
+            "reviewed-contextual"
+          ],
+          "explanation": "Exact documented form with a coarse-labelled sense and a separate harmless homonym.",
+          "presetReason": "Included in reviewed-contextual for explicit opt-in matching because interpretation depends on the sense or context of the occurrence. Inclusion is a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review.",
+          "severityRationale": "Editorial level 1 applies only to the coarse sense supported for pekok by the cited evidence; literal, quoted, friendly or unrelated homonymous uses do not inherit it. The level is a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review, not a cited source. Not a toxicity probability or a rating of hostile intent.",
+          "literalUseRisks": [
+            "An unrelated homonym of the same spelling means curved or bent, as in a bent pole.",
+            "The deaf sense of the coarse-labelled homonym also exists, in a coarse register."
+          ],
+          "literalUseRiskCoverage": "Empty risk arrays mean no risk documented in this review, not proof that benign names, compounds, senses or quotations do not exist.",
+          "registerRationale": "The attached exact-form claims document coarse use or an offensive label; this does not assess a new message.",
+          "notes": [
+            "Selection, categories and severity are a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review. Level 1 follows the survey ranking of pekok below the harsher insults; no cited source rates it."
+          ],
+          "literalRiskEvidence": [
+            {
+              "riskIndex": 0,
+              "claims": [
+                {
+                  "sourceId": "kbji-pekok",
+                  "url": "https://kbji.kemendikdasmen.go.id/kata/pekok",
+                  "locator": "Homonym 2 (label dl, with the Kromo Ngoko label KN)",
+                  "supports": [
+                    "surface",
+                    "literal-use"
+                  ],
+                  "statement": "A second, unrelated homonym of the same spelling is a dialect word for curved or bent.",
+                  "verification": "read",
+                  "subjectForms": [
+                    "pekok"
+                  ],
+                  "subjectSense": "curved or bent",
+                  "usageScope": "literal-use",
+                  "scope": "exact-surface",
+                  "method": "government dictionary homonym"
+                }
+              ]
+            },
+            {
+              "riskIndex": 1,
+              "claims": [
+                {
+                  "sourceId": "kbji-pekok",
+                  "url": "https://kbji.kemendikdasmen.go.id/kata/pekok",
+                  "locator": "Homonym 1 (label ks, expanded on the page as kasar)",
+                  "supports": [
+                    "surface",
+                    "sense",
+                    "register",
+                    "regional-use"
+                  ],
+                  "statement": "The Javanese-Indonesian dictionary lists pekok with the coarse (kasar) label, glossed as deaf and as very foolish.",
+                  "verification": "read",
+                  "subjectForms": [
+                    "pekok"
+                  ],
+                  "subjectSense": "coarse word for very foolish or deaf",
+                  "usageScope": "coarse-use",
+                  "scope": "exact-surface",
+                  "method": "government dictionary register label"
+                }
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "sourceId": "kbji-pekok",
+              "url": "https://kbji.kemendikdasmen.go.id/kata/pekok",
+              "locator": "Homonym 1 (label ks, expanded on the page as kasar)",
+              "supports": [
+                "surface",
+                "sense",
+                "register",
+                "regional-use"
+              ],
+              "statement": "The Javanese-Indonesian dictionary lists pekok with the coarse (kasar) label, glossed as deaf and as very foolish.",
+              "verification": "read",
+              "subjectForms": [
+                "pekok"
+              ],
+              "subjectSense": "coarse word for very foolish or deaf",
+              "usageScope": "coarse-use",
+              "scope": "exact-surface",
+              "method": "government dictionary register label"
+            },
+            {
+              "sourceId": "anggraeni-2019-deskripsi-bahasa",
+              "url": "https://journal.ugm.ac.id/v3/DB/article/download/345/98",
+              "locator": "Printed p.70 (PDF p.3), list of insults by rudeness; abstract, printed p.68",
+              "supports": [
+                "surface",
+                "sense",
+                "register",
+                "regional-use"
+              ],
+              "statement": "The East Java survey ranks pekok in a graded list of insults for stupidity, below goblok and nggatheli, and reports that women prefer it to harsher words.",
+              "verification": "read",
+              "subjectForms": [
+                "pekok"
+              ],
+              "subjectSense": "mild insult for stupidity",
+              "usageScope": "coarse-use",
+              "scope": "exact-surface",
+              "method": "questionnaire survey"
+            },
+            {
+              "sourceId": "onoma-2026-semarang",
+              "url": "https://e-journal.my.id/onoma/article/download/9701/6238/51104",
+              "locator": "Table 1, printed p.3040 (PDF p.6)",
+              "supports": [
+                "surface",
+                "sense",
+                "register",
+                "regional-use"
+              ],
+              "statement": "In the Semarang questionnaire, 25 of 31 respondents recognised pekok as a possible swear; the question measured recognition, not frequency of use.",
+              "verification": "read",
+              "subjectForms": [
+                "pekok"
+              ],
+              "subjectSense": "insult about intelligence",
+              "usageScope": "coarse-use",
+              "scope": "exact-surface",
+              "method": "questionnaire survey"
+            }
+          ],
+          "literalSenseEvidence": [
+            {
+              "sourceId": "kbji-pekok",
+              "url": "https://kbji.kemendikdasmen.go.id/kata/pekok",
+              "locator": "Homonym 2 (label dl, with the Kromo Ngoko label KN)",
+              "supports": [
+                "surface",
+                "literal-use"
+              ],
+              "statement": "A second, unrelated homonym of the same spelling is a dialect word for curved or bent.",
+              "verification": "read",
+              "subjectForms": [
+                "pekok"
+              ],
+              "subjectSense": "curved or bent",
+              "usageScope": "literal-use",
+              "scope": "exact-surface",
+              "method": "government dictionary homonym"
+            }
+          ],
+          "abusiveRegions": [
+            {
+              "id": "javanese",
+              "sourceLabels": [
+                "Javanese",
+                "East Java Javanese",
+                "Semarang Javanese"
+              ],
+              "evidence": [
+                {
+                  "sourceId": "kbji-pekok",
+                  "url": "https://kbji.kemendikdasmen.go.id/kata/pekok",
+                  "locator": "Homonym 1 (label ks, expanded on the page as kasar)",
+                  "supports": [
+                    "surface",
+                    "sense",
+                    "register",
+                    "regional-use"
+                  ],
+                  "statement": "The Javanese-Indonesian dictionary lists pekok with the coarse (kasar) label, glossed as deaf and as very foolish.",
+                  "verification": "read",
+                  "subjectForms": [
+                    "pekok"
+                  ],
+                  "subjectSense": "coarse word for very foolish or deaf",
+                  "usageScope": "coarse-use",
+                  "scope": "exact-surface",
+                  "method": "government dictionary register label"
+                },
+                {
+                  "sourceId": "anggraeni-2019-deskripsi-bahasa",
+                  "url": "https://journal.ugm.ac.id/v3/DB/article/download/345/98",
+                  "locator": "Printed p.70 (PDF p.3), list of insults by rudeness; abstract, printed p.68",
+                  "supports": [
+                    "surface",
+                    "sense",
+                    "register",
+                    "regional-use"
+                  ],
+                  "statement": "The East Java survey ranks pekok in a graded list of insults for stupidity, below goblok and nggatheli, and reports that women prefer it to harsher words.",
+                  "verification": "read",
+                  "subjectForms": [
+                    "pekok"
+                  ],
+                  "subjectSense": "mild insult for stupidity",
+                  "usageScope": "coarse-use",
+                  "scope": "exact-surface",
+                  "method": "questionnaire survey"
+                },
+                {
+                  "sourceId": "onoma-2026-semarang",
+                  "url": "https://e-journal.my.id/onoma/article/download/9701/6238/51104",
+                  "locator": "Table 1, printed p.3040 (PDF p.6)",
+                  "supports": [
+                    "surface",
+                    "sense",
+                    "register",
+                    "regional-use"
+                  ],
+                  "statement": "In the Semarang questionnaire, 25 of 31 respondents recognised pekok as a possible swear; the question measured recognition, not frequency of use.",
+                  "verification": "read",
+                  "subjectForms": [
+                    "pekok"
+                  ],
+                  "subjectSense": "insult about intelligence",
+                  "usageScope": "coarse-use",
+                  "scope": "exact-surface",
+                  "method": "questionnaire survey"
+                }
+              ]
+            }
+          ],
+          "literalSenseRegions": [
+            {
+              "id": "javanese",
+              "sourceLabels": [
+                "Javanese"
+              ],
+              "evidence": [
+                {
+                  "sourceId": "kbji-pekok",
+                  "url": "https://kbji.kemendikdasmen.go.id/kata/pekok",
+                  "locator": "Homonym 2 (label dl, with the Kromo Ngoko label KN)",
+                  "supports": [
+                    "surface",
+                    "literal-use"
+                  ],
+                  "statement": "A second, unrelated homonym of the same spelling is a dialect word for curved or bent.",
+                  "verification": "read",
+                  "subjectForms": [
+                    "pekok"
+                  ],
+                  "subjectSense": "curved or bent",
+                  "usageScope": "literal-use",
+                  "scope": "exact-surface",
+                  "method": "government dictionary homonym"
+                }
+              ]
+            }
+          ],
+          "lexicalSenseRegions": [],
+          "unverifiedRegionLeads": [],
+          "derivation": null,
+          "recommendation": null,
+          "recommendationStatus": null,
+          "recommendationReview": null,
+          "guards": [],
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
+        }
+      ]
+    },
+    {
+      "id": "ibw-3062",
+      "canonical": "ganja",
+      "canonicalNote": "Editorial sense label, not an additional matching pattern.",
+      "explanation": "Cannabis, a content-policy drug term with harmless homonyms (keris and kujang parts) and common neutral news and medical use.",
+      "variants": [
+        {
+          "id": "ibw-3062-v1",
+          "senseId": "ibw-3062",
+          "surface": "ganja",
+          "categories": [
+            "drugs"
+          ],
+          "severity": null,
+          "attestation": "attested",
+          "registerEvidence": "unverified",
+          "abusiveRegionIds": [],
+          "profiles": [
+            "content-policy"
+          ],
+          "explanation": "Exact documented form naming the cannabis plant, plus unrelated harmless homonyms.",
+          "presetReason": "Included in content-policy only: it names a drug, which is a content-policy matter and not profanity. Never part of the default, reviewed, expanded or preset lists; only an explicit content-policy selection reaches it. Inclusion is a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review.",
+          "severityRationale": "No severity: ganja is a content-policy term and no coarse register is attested, so the severity stays null and classify() reports it as unrated. The decision to list it is a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review.",
+          "literalUseRisks": [
+            "Medical and legal news about cannabis uses the word neutrally.",
+            "Unrelated homonyms of the same spelling are a part of a keris blade or a kujang handle and a changing teenage voice."
+          ],
+          "literalUseRiskCoverage": "Empty risk arrays mean no risk documented in this review, not proof that benign names, compounds, senses or quotations do not exist.",
+          "registerRationale": "No coarse register is claimed or needed: the claims establish the spelling and the content-policy sense only.",
+          "notes": [
+            "Listing, category and the null severity are a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review. Matches are screening signals, not findings of abuse."
+          ],
+          "literalRiskEvidence": [
+            {
+              "riskIndex": 0,
+              "claims": [
+                {
+                  "sourceId": "detik-mk-ganja-2022",
+                  "url": "https://www.detik.com/sumut/berita/d-6189256/tok-mk-tolak-pelegalan-ganja-untuk-medis",
+                  "locator": "Whole article",
+                  "supports": [
+                    "surface",
+                    "literal-use"
+                  ],
+                  "statement": "A news report on a constitutional court ruling on legalising ganja for medical use uses the word in a neutral legal and medical context.",
+                  "verification": "read",
+                  "subjectForms": [
+                    "ganja"
+                  ],
+                  "subjectSense": "neutral news and legal reporting",
+                  "usageScope": "literal-use",
+                  "scope": "exact-surface",
+                  "method": "news article"
+                }
+              ]
+            },
+            {
+              "riskIndex": 1,
+              "claims": [
+                {
+                  "sourceId": "kbbi-ganja",
+                  "url": "https://kbbi.kemendikdasmen.go.id/entri/ganja",
+                  "locator": "Homonyms ganja 1 and ganja 3",
+                  "supports": [
+                    "surface",
+                    "literal-use"
+                  ],
+                  "statement": "Two further homonyms of the exact spelling are harmless: a part of a keris blade or the handle of a kujang, and an adjective for a teenager's voice that deepens.",
+                  "verification": "read",
+                  "subjectForms": [
+                    "ganja"
+                  ],
+                  "subjectSense": "keris and kujang part; changing voice",
+                  "usageScope": "literal-use",
+                  "scope": "exact-surface",
+                  "method": "government dictionary homonyms"
+                }
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "sourceId": "kbbi-ganja",
+              "url": "https://kbbi.kemendikdasmen.go.id/entri/ganja",
+              "locator": "Homonym ganja 2",
+              "supports": [
+                "surface",
+                "sense"
+              ],
+              "statement": "The government dictionary lists ganja as the cannabis plant, whose resin and leaves contain an active narcotic substance.",
+              "verification": "read",
+              "subjectForms": [
+                "ganja"
+              ],
+              "subjectSense": "cannabis plant",
+              "usageScope": "lexical-sense",
+              "scope": "exact-surface",
+              "method": "government dictionary lexical entry"
+            }
+          ],
+          "literalSenseEvidence": [
+            {
+              "sourceId": "kbbi-ganja",
+              "url": "https://kbbi.kemendikdasmen.go.id/entri/ganja",
+              "locator": "Homonyms ganja 1 and ganja 3",
+              "supports": [
+                "surface",
+                "literal-use"
+              ],
+              "statement": "Two further homonyms of the exact spelling are harmless: a part of a keris blade or the handle of a kujang, and an adjective for a teenager's voice that deepens.",
+              "verification": "read",
+              "subjectForms": [
+                "ganja"
+              ],
+              "subjectSense": "keris and kujang part; changing voice",
+              "usageScope": "literal-use",
+              "scope": "exact-surface",
+              "method": "government dictionary homonyms"
+            },
+            {
+              "sourceId": "detik-mk-ganja-2022",
+              "url": "https://www.detik.com/sumut/berita/d-6189256/tok-mk-tolak-pelegalan-ganja-untuk-medis",
+              "locator": "Whole article",
+              "supports": [
+                "surface",
+                "literal-use"
+              ],
+              "statement": "A news report on a constitutional court ruling on legalising ganja for medical use uses the word in a neutral legal and medical context.",
+              "verification": "read",
+              "subjectForms": [
+                "ganja"
+              ],
+              "subjectSense": "neutral news and legal reporting",
+              "usageScope": "literal-use",
+              "scope": "exact-surface",
+              "method": "news article"
+            }
+          ],
+          "abusiveRegions": [],
+          "literalSenseRegions": [],
+          "lexicalSenseRegions": [],
+          "unverifiedRegionLeads": [],
+          "derivation": null,
+          "recommendation": null,
+          "recommendationStatus": null,
+          "recommendationReview": null,
+          "guards": [],
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
+        }
+      ]
+    },
+    {
+      "id": "ibw-3063",
+      "canonical": "sabu-sabu",
+      "canonicalNote": "Editorial sense label, not an additional matching pattern.",
+      "explanation": "Methamphetamine street name, a content-policy drug term listed only as the hyphenated reduplicated form; the bare word names a people, an island and a regency.",
+      "variants": [
+        {
+          "id": "ibw-3063-v1",
+          "senseId": "ibw-3063",
+          "surface": "sabu-sabu",
+          "categories": [
+            "drugs"
+          ],
+          "severity": null,
+          "attestation": "attested",
+          "registerEvidence": "unverified",
+          "abusiveRegionIds": [],
+          "profiles": [
+            "content-policy"
+          ],
+          "explanation": "Exact documented hyphenated form. The bare spelling sabu is deliberately not listed because it names a people, an island and a regency.",
+          "presetReason": "Included in content-policy only: it names a drug, which is a content-policy matter and not profanity. Never part of the default, reviewed, expanded or preset lists; only an explicit content-policy selection reaches it. Inclusion is a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review.",
+          "severityRationale": "No severity: sabu-sabu is a content-policy term and no coarse register is attested, so the severity stays null and classify() reports it as unrated. The decision to list it is a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review.",
+          "literalUseRisks": [
+            "The bare spelling sabu is a people, language and island in East Nusa Tenggara; it is not a surface here, so text such as \"Suku Sabu\" is not matched.",
+            "The regency name Sabu Raijua is not matched by this hyphenated surface.",
+            "News and health education that name the drug are not profanity."
+          ],
+          "literalUseRiskCoverage": "Empty risk arrays mean no risk documented in this review, not proof that benign names, compounds, senses or quotations do not exist.",
+          "registerRationale": "No coarse register is claimed or needed: the claims establish the spelling and the content-policy sense only.",
+          "notes": [
+            "Listing, category and the null severity are a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review. Bare sabu was left out on purpose; the listing is the one hyphenated surface."
+          ],
+          "literalRiskEvidence": [
+            {
+              "riskIndex": 0,
+              "claims": [
+                {
+                  "sourceId": "kbbi-sabu",
+                  "url": "https://kbbi.kemendikdasmen.go.id/entri/sabu",
+                  "locator": "Homonym Sa.bu 2",
+                  "supports": [
+                    "literal-use"
+                  ],
+                  "statement": "The bare spelling sabu names a people, a language and an island in East Nusa Tenggara. The bare form is therefore deliberately not a surface of this catalog.",
+                  "verification": "read",
+                  "subjectForms": [
+                    "sabu"
+                  ],
+                  "subjectSense": "people, language and island",
+                  "usageScope": "literal-use",
+                  "scope": "related-form",
+                  "method": "government dictionary homonym"
+                }
+              ]
+            },
+            {
+              "riskIndex": 1,
+              "claims": [
+                {
+                  "sourceId": "wikipedia-id-sabu-raijua",
+                  "url": "https://id.wikipedia.org/wiki/Kabupaten_Sabu_Raijua",
+                  "locator": "Lead",
+                  "supports": [
+                    "literal-use"
+                  ],
+                  "statement": "Sabu Raijua is a regency in East Nusa Tenggara created in 2008, so news and official titles contain the word Sabu beside Raijua.",
+                  "verification": "read",
+                  "subjectForms": [
+                    "Sabu Raijua"
+                  ],
+                  "subjectSense": "regency name",
+                  "usageScope": "literal-use",
+                  "scope": "compound",
+                  "method": "open encyclopedia article"
+                }
+              ]
+            },
+            {
+              "riskIndex": 2,
+              "claims": [
+                {
+                  "sourceId": "bnn-surabaya-jenis-narkoba-2019",
+                  "url": "https://surabayakota.bnn.go.id/jenis-jenis-narkoba-dan-bahayanya/",
+                  "locator": "Section 9, Sabu-sabu",
+                  "supports": [
+                    "surface",
+                    "sense"
+                  ],
+                  "statement": "The anti-narcotics agency's health-education page lists sabu-sabu as a narcotic substance among its types of drugs.",
+                  "verification": "read",
+                  "subjectForms": [
+                    "sabu-sabu"
+                  ],
+                  "subjectSense": "narcotic substance",
+                  "usageScope": "lexical-sense",
+                  "scope": "exact-surface",
+                  "method": "government health-education page"
+                }
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "sourceId": "bnn-surabaya-jenis-narkoba-2019",
+              "url": "https://surabayakota.bnn.go.id/jenis-jenis-narkoba-dan-bahayanya/",
+              "locator": "Section 9, Sabu-sabu",
+              "supports": [
+                "surface",
+                "sense"
+              ],
+              "statement": "The anti-narcotics agency's health-education page lists sabu-sabu as a narcotic substance among its types of drugs.",
+              "verification": "read",
+              "subjectForms": [
+                "sabu-sabu"
+              ],
+              "subjectSense": "narcotic substance",
+              "usageScope": "lexical-sense",
+              "scope": "exact-surface",
+              "method": "government health-education page"
+            },
+            {
+              "sourceId": "kbbi-sabu",
+              "url": "https://kbbi.kemendikdasmen.go.id/entri/sabu",
+              "locator": "Homonym sa.bu 1 (cross-reference to sabu-sabu) and Sa.bu 2",
+              "supports": [
+                "variant-relation",
+                "sense"
+              ],
+              "statement": "The government dictionary treats the bare spelling sabu first as a cross-reference to sabu-sabu and separately as a proper noun for a people, a language and an island in East Nusa Tenggara.",
+              "verification": "read",
+              "subjectForms": [
+                "sabu",
+                "sabu-sabu"
+              ],
+              "subjectSense": "bare sabu: people, language and island; cross-reference to the drug term",
+              "usageScope": "form-relation",
+              "scope": "related-form",
+              "method": "government dictionary lexical entries"
+            }
+          ],
+          "literalSenseEvidence": [
+            {
+              "sourceId": "kbbi-sabu",
+              "url": "https://kbbi.kemendikdasmen.go.id/entri/sabu",
+              "locator": "Homonym Sa.bu 2",
+              "supports": [
+                "literal-use"
+              ],
+              "statement": "The bare spelling sabu names a people, a language and an island in East Nusa Tenggara. The bare form is therefore deliberately not a surface of this catalog.",
+              "verification": "read",
+              "subjectForms": [
+                "sabu"
+              ],
+              "subjectSense": "people, language and island",
+              "usageScope": "literal-use",
+              "scope": "related-form",
+              "method": "government dictionary homonym"
+            },
+            {
+              "sourceId": "wikipedia-id-sabu-raijua",
+              "url": "https://id.wikipedia.org/wiki/Kabupaten_Sabu_Raijua",
+              "locator": "Lead",
+              "supports": [
+                "literal-use"
+              ],
+              "statement": "Sabu Raijua is a regency in East Nusa Tenggara created in 2008, so news and official titles contain the word Sabu beside Raijua.",
+              "verification": "read",
+              "subjectForms": [
+                "Sabu Raijua"
+              ],
+              "subjectSense": "regency name",
+              "usageScope": "literal-use",
+              "scope": "compound",
+              "method": "open encyclopedia article"
+            }
+          ],
+          "abusiveRegions": [],
+          "literalSenseRegions": [],
+          "lexicalSenseRegions": [],
+          "unverifiedRegionLeads": [],
+          "derivation": null,
+          "recommendation": null,
+          "recommendationStatus": null,
+          "recommendationReview": null,
+          "guards": [],
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
+        }
+      ]
+    },
+    {
+      "id": "ibw-3064",
+      "canonical": "inex",
+      "canonicalNote": "Editorial sense label, not an additional matching pattern.",
+      "explanation": "Street name for ecstasy, a content-policy drug term.",
+      "variants": [
+        {
+          "id": "ibw-3064-v1",
+          "senseId": "ibw-3064",
+          "surface": "inex",
+          "categories": [
+            "drugs"
+          ],
+          "severity": null,
+          "attestation": "attested",
+          "registerEvidence": "unverified",
+          "abusiveRegionIds": [],
+          "profiles": [
+            "content-policy"
+          ],
+          "explanation": "Exact documented alternative name of a drug in a health-education page.",
+          "presetReason": "Included in content-policy only: it names a drug, which is a content-policy matter and not profanity. Never part of the default, reviewed, expanded or preset lists; only an explicit content-policy selection reaches it. Inclusion is a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review.",
+          "severityRationale": "No severity: inex is a content-policy term and no coarse register is attested, so the severity stays null and classify() reports it as unrated. The decision to list it is a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review.",
+          "literalUseRisks": [
+            "Health education and news that name the drug are not profanity. No harmless homonym was found in the sources read."
+          ],
+          "literalUseRiskCoverage": "Empty risk arrays mean no risk documented in this review, not proof that benign names, compounds, senses or quotations do not exist.",
+          "registerRationale": "No coarse register is claimed or needed: the claims establish the spelling and the content-policy sense only.",
+          "notes": [
+            "Listing, category and the null severity are a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review. One government source only; the evidence supports the spelling and sense, not a register."
+          ],
+          "literalRiskEvidence": [
+            {
+              "riskIndex": 0,
+              "claims": [
+                {
+                  "sourceId": "bnn-surabaya-jenis-narkoba-2019",
+                  "url": "https://surabayakota.bnn.go.id/jenis-jenis-narkoba-dan-bahayanya/",
+                  "locator": "Section 8, Ekstasi",
+                  "supports": [
+                    "surface",
+                    "sense"
+                  ],
+                  "statement": "The anti-narcotics agency's health-education page names inex as another name for ecstasy.",
+                  "verification": "read",
+                  "subjectForms": [
+                    "inex"
+                  ],
+                  "subjectSense": "other name for ecstasy",
+                  "usageScope": "lexical-sense",
+                  "scope": "exact-surface",
+                  "method": "government health-education page"
+                }
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "sourceId": "bnn-surabaya-jenis-narkoba-2019",
+              "url": "https://surabayakota.bnn.go.id/jenis-jenis-narkoba-dan-bahayanya/",
+              "locator": "Section 8, Ekstasi",
+              "supports": [
+                "surface",
+                "sense"
+              ],
+              "statement": "The anti-narcotics agency's health-education page names inex as another name for ecstasy.",
+              "verification": "read",
+              "subjectForms": [
+                "inex"
+              ],
+              "subjectSense": "other name for ecstasy",
+              "usageScope": "lexical-sense",
+              "scope": "exact-surface",
+              "method": "government health-education page"
+            }
+          ],
+          "literalSenseEvidence": [],
+          "abusiveRegions": [],
+          "literalSenseRegions": [],
+          "lexicalSenseRegions": [],
+          "unverifiedRegionLeads": [],
+          "derivation": null,
+          "recommendation": null,
+          "recommendationStatus": null,
+          "recommendationReview": null,
+          "guards": [],
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
+        }
+      ]
+    },
+    {
+      "id": "ibw-3065",
+      "canonical": "sakaw",
+      "canonicalNote": "Editorial sense label, not an additional matching pattern.",
+      "explanation": "Colloquial term for drug withdrawal, a content-policy drug term; the standard dictionary spelling is sakau.",
+      "variants": [
+        {
+          "id": "ibw-3065-v1",
+          "senseId": "ibw-3065",
+          "surface": "sakaw",
+          "categories": [
+            "drugs"
+          ],
+          "severity": null,
+          "attestation": "attested",
+          "registerEvidence": "unverified",
+          "abusiveRegionIds": [],
+          "profiles": [
+            "content-policy"
+          ],
+          "explanation": "Exact documented glossary spelling of a drug-withdrawal term; the dictionary spelling sakau is a separate, unlisted form.",
+          "presetReason": "Included in content-policy only: it names a drug-related state, which is a content-policy matter and not profanity. Never part of the default, reviewed, expanded or preset lists; only an explicit content-policy selection reaches it. Inclusion is a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review.",
+          "severityRationale": "No severity: sakaw is a content-policy term and no coarse register is attested, so the severity stays null and classify() reports it as unrated. The decision to list it is a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review.",
+          "literalUseRisks": [
+            "Medical, rehabilitation and health-education text uses the word neutrally."
+          ],
+          "literalUseRiskCoverage": "Empty risk arrays mean no risk documented in this review, not proof that benign names, compounds, senses or quotations do not exist.",
+          "registerRationale": "No coarse register is claimed or needed: the claims establish the spelling and the content-policy sense only.",
+          "notes": [
+            "Listing, category and the null severity are a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review. Only the glossary spelling sakaw is listed; sakau is not."
+          ],
+          "literalRiskEvidence": [
+            {
+              "riskIndex": 0,
+              "claims": [
+                {
+                  "sourceId": "bnn-bandung-istilah-2020",
+                  "url": "https://bandungkota.bnn.go.id/istilah-sandi-yang-digunakan-pengedar-dan-pemakai-narkoba/",
+                  "locator": "Glossary item 2, Sakaw",
+                  "supports": [
+                    "surface",
+                    "sense"
+                  ],
+                  "statement": "The anti-narcotics agency's glossary of drug-scene terms lists sakaw for a person in pain from withdrawal.",
+                  "verification": "read",
+                  "subjectForms": [
+                    "sakaw"
+                  ],
+                  "subjectSense": "withdrawal pain",
+                  "usageScope": "lexical-sense",
+                  "scope": "exact-surface",
+                  "method": "government health-education glossary"
+                }
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "sourceId": "bnn-bandung-istilah-2020",
+              "url": "https://bandungkota.bnn.go.id/istilah-sandi-yang-digunakan-pengedar-dan-pemakai-narkoba/",
+              "locator": "Glossary item 2, Sakaw",
+              "supports": [
+                "surface",
+                "sense"
+              ],
+              "statement": "The anti-narcotics agency's glossary of drug-scene terms lists sakaw for a person in pain from withdrawal.",
+              "verification": "read",
+              "subjectForms": [
+                "sakaw"
+              ],
+              "subjectSense": "withdrawal pain",
+              "usageScope": "lexical-sense",
+              "scope": "exact-surface",
+              "method": "government health-education glossary"
+            },
+            {
+              "sourceId": "kbbi-sakau",
+              "url": "https://kbbi.kemendikdasmen.go.id/entri/sakau",
+              "locator": "Entry sa.kau",
+              "supports": [
+                "variant-relation",
+                "sense"
+              ],
+              "statement": "The government dictionary spells the same colloquial word sakau, for a state of craving or addiction. The spelling sakau is not a surface of this catalog.",
+              "verification": "read",
+              "subjectForms": [
+                "sakau"
+              ],
+              "subjectSense": "colloquial spelling of the same word",
+              "usageScope": "form-relation",
+              "scope": "related-form",
+              "method": "government dictionary lexical entry"
+            }
+          ],
+          "literalSenseEvidence": [],
+          "abusiveRegions": [],
+          "literalSenseRegions": [],
+          "lexicalSenseRegions": [],
+          "unverifiedRegionLeads": [],
+          "derivation": null,
+          "recommendation": null,
+          "recommendationStatus": null,
+          "recommendationReview": null,
+          "guards": [],
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
+        }
+      ]
+    },
+    {
+      "id": "ibw-3066",
+      "canonical": "porno",
+      "canonicalNote": "Editorial sense label, not an additional matching pattern.",
+      "explanation": "Pornography or obscene, a content-policy adult-content term.",
+      "variants": [
+        {
+          "id": "ibw-3066-v1",
+          "senseId": "ibw-3066",
+          "surface": "porno",
+          "categories": [
+            "adult-content"
+          ],
+          "severity": null,
+          "attestation": "attested",
+          "registerEvidence": "unverified",
+          "abusiveRegionIds": [],
+          "profiles": [
+            "content-policy"
+          ],
+          "explanation": "Exact documented headword naming pornography.",
+          "presetReason": "Included in content-policy only: it names adult content, which is a content-policy matter and not profanity. Never part of the default, reviewed, expanded or preset lists; only an explicit content-policy selection reaches it. Inclusion is a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review.",
+          "severityRationale": "No severity: porno is a content-policy term and no coarse register is attested, so the severity stays null and classify() reports it as unrated. The decision to list it is a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review.",
+          "literalUseRisks": [
+            "News, legal discussion and media-literacy education use the word neutrally, for example reports on blocked sites. No harmless homonym was found in the sources read."
+          ],
+          "literalUseRiskCoverage": "Empty risk arrays mean no risk documented in this review, not proof that benign names, compounds, senses or quotations do not exist.",
+          "registerRationale": "No coarse register is claimed or needed: the claims establish the spelling and the content-policy sense only.",
+          "notes": [
+            "Listing, category and the null severity are a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review. One dictionary source; adequate for spelling and meaning."
+          ],
+          "literalRiskEvidence": [],
+          "evidence": [
+            {
+              "sourceId": "kbbi-porno",
+              "url": "https://kbbi.kemendikdasmen.go.id/entri/porno",
+              "locator": "Entry por.no",
+              "supports": [
+                "surface",
+                "sense"
+              ],
+              "statement": "The government dictionary lists porno as a noun for pornography and as an adjective for obscene.",
+              "verification": "read",
+              "subjectForms": [
+                "porno"
+              ],
+              "subjectSense": "pornography; obscene",
+              "usageScope": "lexical-sense",
+              "scope": "exact-surface",
+              "method": "government dictionary lexical entry"
+            }
+          ],
+          "literalSenseEvidence": [],
+          "abusiveRegions": [],
+          "literalSenseRegions": [],
+          "lexicalSenseRegions": [],
+          "unverifiedRegionLeads": [],
+          "derivation": null,
+          "recommendation": null,
+          "recommendationStatus": null,
+          "recommendationReview": null,
+          "guards": [],
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
+        }
+      ]
+    },
+    {
+      "id": "ibw-3067",
+      "canonical": "xnxx",
+      "canonicalNote": "Editorial sense label, not an additional matching pattern.",
+      "explanation": "Name of an adult website, a content-policy adult-content term.",
+      "variants": [
+        {
+          "id": "ibw-3067-v1",
+          "senseId": "ibw-3067",
+          "surface": "xnxx",
+          "categories": [
+            "adult-content"
+          ],
+          "severity": null,
+          "attestation": "attested",
+          "registerEvidence": "unverified",
+          "abusiveRegionIds": [],
+          "profiles": [
+            "content-policy"
+          ],
+          "explanation": "Exact documented name of an adult website.",
+          "presetReason": "Included in content-policy only: it names an adult website, which is a content-policy matter and not profanity. Never part of the default, reviewed, expanded or preset lists; only an explicit content-policy selection reaches it. Inclusion is a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review.",
+          "severityRationale": "No severity: xnxx is a content-policy term and no coarse register is attested, so the severity stays null and classify() reports it as unrated. The decision to list it is a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review.",
+          "literalUseRisks": [
+            "Technology and legal news about site blocking, and quoted block lists, name the site without being profanity."
+          ],
+          "literalUseRiskCoverage": "Empty risk arrays mean no risk documented in this review, not proof that benign names, compounds, senses or quotations do not exist.",
+          "registerRationale": "No coarse register is claimed or needed: the claims establish the spelling and the content-policy sense only.",
+          "notes": [
+            "Listing, category and the null severity are a supervisor decision delegated by the maintainer (2026-12-21); not a native-speaker review. Wikipedia only; whether the site is blocked in Indonesia was not established."
+          ],
+          "literalRiskEvidence": [
+            {
+              "riskIndex": 0,
+              "claims": [
+                {
+                  "sourceId": "wikipedia-xnxx",
+                  "url": "https://en.wikipedia.org/wiki/XNXX",
+                  "locator": "Section on blocking in India",
+                  "supports": [
+                    "surface",
+                    "literal-use"
+                  ],
+                  "statement": "The article reports that the Government of India blocked the website in 2018, which shows that news about site blocking names it neutrally. It says nothing about Indonesia.",
+                  "verification": "read",
+                  "subjectForms": [
+                    "XNXX"
+                  ],
+                  "subjectSense": "news about site blocking",
+                  "usageScope": "literal-use",
+                  "scope": "exact-surface",
+                  "method": "open encyclopedia article"
+                }
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "sourceId": "wikipedia-xnxx",
+              "url": "https://en.wikipedia.org/wiki/XNXX",
+              "locator": "Lead and infobox",
+              "supports": [
+                "surface",
+                "sense"
+              ],
+              "statement": "The encyclopedia article describes XNXX as a pornographic video-sharing website founded in 1997.",
+              "verification": "read",
+              "subjectForms": [
+                "XNXX"
+              ],
+              "subjectSense": "name of an adult website",
+              "usageScope": "lexical-sense",
+              "scope": "exact-surface",
+              "method": "open encyclopedia article"
+            }
+          ],
+          "literalSenseEvidence": [
+            {
+              "sourceId": "wikipedia-xnxx",
+              "url": "https://en.wikipedia.org/wiki/XNXX",
+              "locator": "Section on blocking in India",
+              "supports": [
+                "surface",
+                "literal-use"
+              ],
+              "statement": "The article reports that the Government of India blocked the website in 2018, which shows that news about site blocking names it neutrally. It says nothing about Indonesia.",
+              "verification": "read",
+              "subjectForms": [
+                "XNXX"
+              ],
+              "subjectSense": "news about site blocking",
+              "usageScope": "literal-use",
+              "scope": "exact-surface",
+              "method": "open encyclopedia article"
+            }
+          ],
+          "abusiveRegions": [],
+          "literalSenseRegions": [],
+          "lexicalSenseRegions": [],
+          "unverifiedRegionLeads": [],
+          "derivation": null,
+          "recommendation": null,
+          "recommendationStatus": null,
+          "recommendationReview": null,
+          "guards": [],
+          "guardEvidence": [],
+          "guardStatus": null,
+          "guardReview": null
+        }
+      ]
     }
   ],
   "sources": [
@@ -32938,6 +34411,177 @@
       "type": "open-dictionary",
       "license": "CC BY-SA 4.0",
       "rightsNote": "Only the exact phrase bodoh amat and the informal interjection gloss are cited as neutral lexical evidence; no page prose is imported. Isolated lexical facts, spellings, exact claim locators and original explanations only."
+    },
+    {
+      "id": "kbbi-perek",
+      "title": "KBBI Daring (Kemendikdasmen): perek entry",
+      "url": "https://kbbi.kemendikdasmen.go.id/entri/perek",
+      "alternateUrls": [],
+      "type": "government-online-dictionary",
+      "license": null,
+      "rightsNote": "Original paraphrases of isolated facts and bibliographic citations only; no source definitions, passages or tables imported. Source license is not inferred from hosting. Isolated lexical facts, spellings, exact claim locators and original explanations only; source availability is not treated as a redistribution grant."
+    },
+    {
+      "id": "wiktionary-en-perek",
+      "title": "Wiktionary, perek (Indonesian and English entries)",
+      "url": "https://en.wiktionary.org/wiki/perek",
+      "alternateUrls": [],
+      "type": "open-dictionary",
+      "license": "CC BY-SA 4.0",
+      "rightsNote": "Only isolated lexical facts and the exact spelling are cited; no page prose is imported. Isolated lexical facts, spellings, exact claim locators and original explanations only."
+    },
+    {
+      "id": "sanubarianto-2023",
+      "title": "Sanubarianto (2023), Lain ladang lain belalang, lain gender lain makian, in Hukum dalam Teroka Linguistik, Penerbit BRIN, pp. 137-150",
+      "url": "https://penerbit.brin.go.id/press/catalog/download/737/875/20055?inline=1",
+      "alternateUrls": [],
+      "type": "primary-linguistic-study",
+      "license": null,
+      "rightsNote": "Bibliographic references and isolated lexical facts only; explanations are original editorial writing. No source definitions, utterances, survey items or tables imported. No explicit reuse license verified. Isolated lexical facts, spellings, exact claim locators and original explanations only; source availability is not treated as a redistribution grant."
+    },
+    {
+      "id": "kbji-modar",
+      "title": "Balai Bahasa DIY, Kamus Bahasa Jawa-Indonesia: modar entry",
+      "url": "https://kbji.kemendikdasmen.go.id/kata/modar",
+      "alternateUrls": [],
+      "type": "government-dictionary",
+      "license": null,
+      "rightsNote": "Original paraphrases of isolated facts and bibliographic citations only; no source definitions, passages or tables imported. Source license is not inferred from hosting. Isolated lexical facts, spellings, exact claim locators and original explanations only; source availability is not treated as a redistribution grant."
+    },
+    {
+      "id": "angelica-2024-stilistika",
+      "title": "Angelica and Purnomo (2024), Konstruksi Keakraban Orang Mataraman: Kajian Sosiopragmatik Pisuhan pada Film Pendek Woko Channel, Stilistika 17(1):11-26",
+      "url": "https://journal.um-surabaya.ac.id/Stilistika/article/download/21041/7342/53479",
+      "alternateUrls": [],
+      "type": "primary-linguistic-study",
+      "license": null,
+      "rightsNote": "Bibliographic references and isolated lexical facts only; explanations are original editorial writing. No source definitions, utterances, survey items or tables imported. No explicit reuse license verified. Isolated lexical facts, spellings, exact claim locators and original explanations only; source availability is not treated as a redistribution grant."
+    },
+    {
+      "id": "wiktionary-id-modar",
+      "title": "Wikikamus bahasa Indonesia, modar",
+      "url": "https://id.wiktionary.org/wiki/modar",
+      "alternateUrls": [],
+      "type": "open-dictionary",
+      "license": "CC BY-SA 4.0",
+      "rightsNote": "Only isolated lexical facts and the exact spelling are cited; no page prose is imported. Isolated lexical facts, spellings, exact claim locators and original explanations only."
+    },
+    {
+      "id": "kbji-pekok",
+      "title": "Balai Bahasa DIY, Kamus Bahasa Jawa-Indonesia: pekok entry",
+      "url": "https://kbji.kemendikdasmen.go.id/kata/pekok",
+      "alternateUrls": [],
+      "type": "government-dictionary",
+      "license": null,
+      "rightsNote": "Original paraphrases of isolated facts and bibliographic citations only; no source definitions, passages or tables imported. Source license is not inferred from hosting. Isolated lexical facts, spellings, exact claim locators and original explanations only; source availability is not treated as a redistribution grant."
+    },
+    {
+      "id": "anggraeni-2019-deskripsi-bahasa",
+      "title": "Anggraeni (2019), Identitas Gender dalam Penggunaan Kata-Kata Tabu Bahasa Jawa di Jawa Timur, Deskripsi Bahasa 2(1):68-75",
+      "url": "https://journal.ugm.ac.id/v3/DB/article/download/345/98",
+      "alternateUrls": [],
+      "type": "primary-linguistic-study",
+      "license": null,
+      "rightsNote": "Bibliographic references and isolated lexical facts only; explanations are original editorial writing. No source definitions, utterances, survey items or tables imported. No explicit reuse license verified. Isolated lexical facts, spellings, exact claim locators and original explanations only; source availability is not treated as a redistribution grant."
+    },
+    {
+      "id": "onoma-2026-semarang",
+      "title": "Sari and Suryadi (2026), Bentuk, Makna Kontekstual, dan Fungsi Pragmatik Kata Makian dalam Bahasa Jawa Semarangan, Onoma 12(4)",
+      "url": "https://e-journal.my.id/onoma/article/download/9701/6238/51104",
+      "alternateUrls": [],
+      "type": "primary-linguistic-study",
+      "license": null,
+      "rightsNote": "Bibliographic references and isolated lexical facts only; explanations are original editorial writing. No source definitions, utterances, survey items or tables imported. No explicit reuse license verified. Isolated lexical facts, spellings, exact claim locators and original explanations only; source availability is not treated as a redistribution grant."
+    },
+    {
+      "id": "wijana-2008-humaniora",
+      "title": "Wijana (2008), Kata-Kata Kasar dalam Bahasa Jawa, Humaniora 20(3):249-256",
+      "url": "https://journal.ugm.ac.id/jurnal-humaniora/article/download/941/788",
+      "alternateUrls": [],
+      "type": "primary-linguistic-paper",
+      "license": null,
+      "rightsNote": "Bibliographic references and isolated lexical facts only; explanations are original editorial writing. No source definitions, utterances, survey items or tables imported. No explicit reuse license verified. Isolated lexical facts, spellings, exact claim locators and original explanations only; source availability is not treated as a redistribution grant."
+    },
+    {
+      "id": "kbbi-ganja",
+      "title": "KBBI Daring (Kemendikdasmen): ganja entries",
+      "url": "https://kbbi.kemendikdasmen.go.id/entri/ganja",
+      "alternateUrls": [],
+      "type": "government-online-dictionary",
+      "license": null,
+      "rightsNote": "Original paraphrases of isolated facts and bibliographic citations only; no source definitions, passages or tables imported. Source license is not inferred from hosting. Isolated lexical facts, spellings, exact claim locators and original explanations only; source availability is not treated as a redistribution grant."
+    },
+    {
+      "id": "detik-mk-ganja-2022",
+      "title": "detiksumut (2022), Tok! MK Tolak Pelegalan Ganja untuk Medis",
+      "url": "https://www.detik.com/sumut/berita/d-6189256/tok-mk-tolak-pelegalan-ganja-untuk-medis",
+      "alternateUrls": [],
+      "type": "news-article",
+      "license": null,
+      "rightsNote": "Publisher rights are not verified. A short isolated lexical fact is paraphrased; article text and examples are not imported. Isolated lexical facts, spellings, exact claim locators and original explanations only; source availability is not treated as a redistribution grant."
+    },
+    {
+      "id": "kbbi-sabu",
+      "title": "KBBI Daring (Kemendikdasmen): sabu entries",
+      "url": "https://kbbi.kemendikdasmen.go.id/entri/sabu",
+      "alternateUrls": [],
+      "type": "government-online-dictionary",
+      "license": null,
+      "rightsNote": "Original paraphrases of isolated facts and bibliographic citations only; no source definitions, passages or tables imported. Source license is not inferred from hosting. Isolated lexical facts, spellings, exact claim locators and original explanations only; source availability is not treated as a redistribution grant."
+    },
+    {
+      "id": "bnn-surabaya-jenis-narkoba-2019",
+      "title": "BNN Kota Surabaya (2019), Jenis-Jenis Narkoba dan Bahayanya",
+      "url": "https://surabayakota.bnn.go.id/jenis-jenis-narkoba-dan-bahayanya/",
+      "alternateUrls": [],
+      "type": "government-health-education",
+      "license": null,
+      "rightsNote": "Only isolated lexical facts (the listed names) are paraphrased; no page text is imported. Source license is not inferred from hosting. Isolated lexical facts, spellings, exact claim locators and original explanations only; source availability is not treated as a redistribution grant."
+    },
+    {
+      "id": "wikipedia-id-sabu-raijua",
+      "title": "Wikipedia (Indonesian), Kabupaten Sabu Raijua",
+      "url": "https://id.wikipedia.org/wiki/Kabupaten_Sabu_Raijua",
+      "alternateUrls": [],
+      "type": "open-encyclopedia",
+      "license": "CC BY-SA 4.0",
+      "rightsNote": "Only the exact name of the regency and the fact that it exists are used as neutral evidence; no article prose is imported. Isolated lexical facts, spellings, exact claim locators and original explanations only."
+    },
+    {
+      "id": "bnn-bandung-istilah-2020",
+      "title": "BNN Kota Bandung (2020), Istilah/Sandi yang digunakan Pengedar dan Pemakai Narkoba",
+      "url": "https://bandungkota.bnn.go.id/istilah-sandi-yang-digunakan-pengedar-dan-pemakai-narkoba/",
+      "alternateUrls": [],
+      "type": "government-health-education",
+      "license": null,
+      "rightsNote": "Only isolated lexical facts (the listed term and its sense) are paraphrased; no page text is imported. Source license is not inferred from hosting. Isolated lexical facts, spellings, exact claim locators and original explanations only; source availability is not treated as a redistribution grant."
+    },
+    {
+      "id": "kbbi-sakau",
+      "title": "KBBI Daring (Kemendikdasmen): sakau entry",
+      "url": "https://kbbi.kemendikdasmen.go.id/entri/sakau",
+      "alternateUrls": [],
+      "type": "government-online-dictionary",
+      "license": null,
+      "rightsNote": "Original paraphrases of isolated facts and bibliographic citations only; no source definitions, passages or tables imported. Source license is not inferred from hosting. Isolated lexical facts, spellings, exact claim locators and original explanations only; source availability is not treated as a redistribution grant."
+    },
+    {
+      "id": "kbbi-porno",
+      "title": "KBBI Daring (Kemendikdasmen): porno entry",
+      "url": "https://kbbi.kemendikdasmen.go.id/entri/porno",
+      "alternateUrls": [],
+      "type": "government-online-dictionary",
+      "license": null,
+      "rightsNote": "Original paraphrases of isolated facts and bibliographic citations only; no source definitions, passages or tables imported. Source license is not inferred from hosting. Isolated lexical facts, spellings, exact claim locators and original explanations only; source availability is not treated as a redistribution grant."
+    },
+    {
+      "id": "wikipedia-xnxx",
+      "title": "Wikipedia, XNXX",
+      "url": "https://en.wikipedia.org/wiki/XNXX",
+      "alternateUrls": [],
+      "type": "open-encyclopedia",
+      "license": "CC BY-SA 4.0",
+      "rightsNote": "Only the exact name of the website and neutral facts about it are used as evidence; no article prose is imported. Isolated lexical facts, spellings, exact claim locators and original explanations only."
     }
   ]
 }

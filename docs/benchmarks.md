@@ -383,7 +383,7 @@ the limits first; they decide how much the numbers can support.
   the intervals are not evidence that one package is better.
 
 <!-- benchmarks:begin accuracyCorpus -->
-Corpus: `evaluation/corpus.json`, SHA-256 `b4b35fd0c2d7e408d31c83bec92af5f897017116ff99d51bec04782e73b70c7f`: 158 cases, of which 152 are scored (flag or benign) and 6 are `uncertain` and never scored. Labels: The maintainer, as a single native-speaker reviewer.
+Corpus: `evaluation/corpus.json`, SHA-256 `f83db5b24b4ee798cd750d7e76ce812c18e7410e7681714d4ddee9bc2c03bf00`: 180 cases, of which 172 are scored (flag or benign) and 8 are `uncertain` and never scored. 142 labels were reviewed (The maintainer, as a single native-speaker reviewer); 38 are still `proposed`, drafted by an AI agent, so results that depend on them are provisional.
 <!-- benchmarks:end accuracyCorpus -->
 
 The corpus hash is stored in `benchmarks/comparison.json`; `npm run benchmark:compare --
@@ -415,18 +415,18 @@ Dev and holdout together. The protocol says changes to this package are designed
 against the dev split, so this figure is less independent of the package than the holdout.
 
 <!-- benchmarks:begin accuracyAll -->
-Scored cases: 85 flag, 67 benign.
+Scored cases: 90 flag, 82 benign.
 
 | Configuration | Precision | Recall | Benign false-positive rate | Span recall | Uncertain cases flagged |
 | --- | --- | --- | --- | --- | --- |
-| indonesian-badwords | 82% (71%–90%) 51/62 | 60% (49%–70%) 51/85 | 16% (9%–27%) 11/67 | 60% (50%–70%) 52/86 | 4 of 6 |
-| indonesian-badwords + evasion | 83% (73%–90%) 55/66 | 65% (54%–74%) 55/85 | 16% (9%–27%) 11/67 | 64% (53%–73%) 55/86 | 4 of 6 |
-| indonesian-badwords + README `tolerant` | 70% (60%–78%) 63/90 | 74% (64%–82%) 63/85 | 40% (29%–52%) 27/67 | 73% (63%–81%) 63/86 | 5 of 6 |
-| @sideid/id-profanity-filter | 71% (58%–82%) 37/52 | 44% (34%–54%) 37/85 | 22% (14%–34%) 15/67 | n/a | 4 of 6 |
-| @sideid/id-profanity-filter + split | 63% (52%–73%) 50/79 | 59% (48%–69%) 50/85 | 43% (32%–55%) 29/67 | n/a | 5 of 6 |
-| @fldx/sopan | 70% (58%–79%) 48/69 | 56% (46%–67%) 48/85 | 31% (22%–43%) 21/67 | 55% (44%–65%) 47/86 | 5 of 6 |
-| censorship-id | 67% (49%–81%) 20/30 | 24% (16%–34%) 20/85 | 15% (8%–25%) 10/67 | 22% (15%–32%) 19/86 | 4 of 6 |
-| censorship-id + smart | 77% (63%–87%) 34/44 | 40% (30%–51%) 34/85 | 15% (8%–25%) 10/67 | 38% (29%–49%) 33/86 | 4 of 6 |
+| indonesian-badwords | 82% (71%–90%) 51/62 | 57% (46%–66%) 51/90 | 13% (8%–22%) 11/82 | 57% (47%–67%) 52/91 | 4 of 8 |
+| indonesian-badwords + evasion | 83% (73%–90%) 55/66 | 61% (51%–71%) 55/90 | 13% (8%–22%) 11/82 | 60% (50%–70%) 55/91 | 4 of 8 |
+| indonesian-badwords + README `tolerant` | 69% (59%–77%) 64/93 | 71% (61%–79%) 64/90 | 35% (26%–46%) 29/82 | 70% (60%–79%) 64/91 | 5 of 8 |
+| @sideid/id-profanity-filter | 70% (57%–80%) 42/60 | 47% (37%–57%) 42/90 | 22% (14%–32%) 18/82 | n/a | 6 of 8 |
+| @sideid/id-profanity-filter + split | 59% (49%–69%) 55/93 | 61% (51%–71%) 55/90 | 46% (36%–57%) 38/82 | n/a | 7 of 8 |
+| @fldx/sopan | 69% (58%–79%) 52/75 | 58% (47%–67%) 52/90 | 28% (19%–39%) 23/82 | 56% (46%–66%) 51/91 | 6 of 8 |
+| censorship-id | 64% (47%–78%) 21/33 | 23% (16%–33%) 21/90 | 15% (9%–24%) 12/82 | 22% (15%–32%) 20/91 | 4 of 8 |
+| censorship-id + smart | 73% (59%–83%) 35/48 | 39% (29%–49%) 35/90 | 16% (10%–25%) 13/82 | 37% (28%–48%) 34/91 | 4 of 8 |
 <!-- benchmarks:end accuracyAll -->
 
 ### Where another configuration does better
@@ -437,10 +437,10 @@ the intervals shown are within the noise of this small corpus.
 <!-- benchmarks:begin accuracyBetter -->
 | Split | Configuration | Better than this package's default on |
 | --- | --- | --- |
-| all cases | indonesian-badwords + evasion | higher recall (65% against 60%); higher precision (83% against 82%) |
-| all cases | indonesian-badwords + README `tolerant` | higher recall (74% against 60%) |
-| all cases | censorship-id | lower benign false-positive rate (15% against 16%) |
-| all cases | censorship-id + smart | lower benign false-positive rate (15% against 16%) |
+| all cases | indonesian-badwords + evasion | higher recall (61% against 57%); higher precision (83% against 82%) |
+| all cases | indonesian-badwords + README `tolerant` | higher recall (71% against 57%) |
+| all cases | @sideid/id-profanity-filter + split | higher recall (61% against 57%) |
+| all cases | @fldx/sopan | higher recall (58% against 57%) |
 <!-- benchmarks:end accuracyBetter -->
 
 ## Bundle size

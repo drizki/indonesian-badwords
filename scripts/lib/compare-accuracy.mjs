@@ -18,7 +18,7 @@ export function accuracyDefinition() {
     return {
         corpus: { file: 'evaluation/corpus.json', sha256: createHash('sha256').update(readFileSync(corpusUrl)).digest('hex'), cases: corpus.cases.length,
             scored: corpus.cases.filter((item) => item.label !== 'uncertain').length, uncertain: corpus.cases.filter((item) => item.label === 'uncertain').length,
-            labelledBy: corpus.review.labelledBy },
+            labelledBy: corpus.review.labelledBy, proposed: corpus.cases.filter((item) => item.labelStatus === 'proposed').length },
         adapters: {
             'indonesian-badwords': 'find(): every occurrence with its offsets',
             '@fldx/sopan': 'findProfanity(): offsets from `index` and the length of `raw`',
@@ -58,7 +58,7 @@ const cell = (rate) => (rate.n === 0 ? 'n/a' : `${pct(rate.value)} (${pct(rate.l
 export function renderAccuracy(data, titles, order) {
     const sections = {};
     const info = data.accuracy.definition.corpus;
-    sections.accuracyCorpus = `Corpus: \`${info.file}\`, SHA-256 \`${info.sha256}\`: ${info.cases} cases, of which ${info.scored} are scored (flag or benign) and ${info.uncertain} are \`uncertain\` and never scored. Labels: ${info.labelledBy}.`;
+    sections.accuracyCorpus = `Corpus: \`${info.file}\`, SHA-256 \`${info.sha256}\`: ${info.cases} cases, of which ${info.scored} are scored (flag or benign) and ${info.uncertain} are \`uncertain\` and never scored. ${info.cases - info.proposed} labels were reviewed (${info.labelledBy}); ${info.proposed} are still \`proposed\`, drafted by an AI agent, so results that depend on them are provisional.`;
     const table = (name) => {
         const first = data.accuracy.results[order[0]][name];
         return [`Scored cases: ${first.flag} flag, ${first.benign} benign.\n`,
