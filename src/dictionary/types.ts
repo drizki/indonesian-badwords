@@ -19,7 +19,7 @@ export interface VariantMetadata {
 }
 
 export interface DictionarySelection {
-    /** Omitted: reviewed-core. Supply both IDs for reviewed expanded coverage. */
+    /** Omitted: reviewed-core. Add reviewed-contextual for reviewed expanded coverage; content-policy is opt-in vocabulary, not profanity. */
     readonly profiles?: readonly ReviewedProfileId[];
     readonly categories?: readonly CategoryId[];
     /** Only documented coarse/abusive usage labels, never literal homonyms. */

@@ -8,6 +8,7 @@ import { metadata, categoryIds, profileIds, usageRegions, selectDictionary,
 import { catalog, sources, catalogReview, severityRubric, getCatalogEntry, getSource } from '../dist/esm/catalog.js';
 import { loadCatalog, registrySource, validateCatalog } from '../scripts/catalog-data.mjs';
 
+const reviewedProfiles = ['reviewed-core', 'reviewed-contextual'];
 function frozen(value) {
     if (value !== null && typeof value === 'object') {
         assert.ok(Object.isFrozen(value));
@@ -118,7 +119,7 @@ test('selectors combine OR within dimensions and AND across dimensions against t
         assert.equal(new Set(result).size, result.length);
     }
     assert.deepEqual(reviewedDictionary, oracle());
-    assert.deepEqual(reviewedExpandedDictionary, oracle({ profiles: profileIds }));
+    assert.deepEqual(reviewedExpandedDictionary, oracle({ profiles: reviewedProfiles }));
     const options = { profiles: ['reviewed-core'], categories: ['insult'] };
     const snapshot = selectDictionary(options);
     options.profiles.length = 0;
@@ -132,7 +133,8 @@ test('selectors combine OR within dimensions and AND across dimensions against t
 
 test('unknown severity, unresolved forms, and literal-only regions never silently become coarse evidence', () => {
     for (const entry of metadata) {
-        if (entry.attestation === 'unresolved' || entry.registerEvidence === 'unverified') assert.deepEqual(entry.profiles, []);
+        if (entry.attestation === 'unresolved') assert.deepEqual(entry.profiles, []);
+        if (entry.registerEvidence === 'unverified') assert.ok(entry.profiles.every(id => id === 'content-policy'), entry.surface);
         if (entry.severity === null) for (const minSeverity of [1, 2, 3, 4]) {
             assert.ok(!selectDictionary({ profiles: profileIds, minSeverity }).includes(entry.surface));
         }
@@ -292,7 +294,7 @@ test('attestation validation preserves accents, bare-form scope, compound bounda
 
 test('entriesFor applies one rule to the selectDictionary words, in order, frozen', () => {
     const rule = { mode: 'substring', evasion: false };
-    for (const selection of [{}, { profiles: profileIds }, { categories: ['insult'], minSeverity: 2 }, { profiles: [] }, { regions: ['javanese'] }]) {
+    for (const selection of [{}, { profiles: reviewedProfiles }, { categories: ['insult'], minSeverity: 2 }, { profiles: [] }, { regions: ['javanese'] }]) {
         const entries = entriesFor(selection, rule);
         assert.deepEqual(entries.map(entry => entry.word), selectDictionary(selection));
         assert.ok(Object.isFrozen(entries));
@@ -301,13 +303,13 @@ test('entriesFor applies one rule to the selectDictionary words, in order, froze
             assert.deepEqual({ ...entry }, { word: entry.word, ...rule });
         }
     }
-    assert.deepEqual(entriesFor({ profiles: profileIds, minSeverity: 4 }, {}).map(entry => entry.word), selectDictionary({ profiles: profileIds, minSeverity: 4 }));
-    assert.ok(entriesFor({ profiles: profileIds }, {}).length > entriesFor({}, {}).length);
+    assert.deepEqual(entriesFor({ profiles: reviewedProfiles, minSeverity: 4 }, {}).map(entry => entry.word), selectDictionary({ profiles: reviewedProfiles, minSeverity: 4 }));
+    assert.ok(entriesFor({ profiles: reviewedProfiles }, {}).length > entriesFor({}, {}).length);
 });
 
 test('entriesFor filters by minSeverity exactly like selectDictionary, for every threshold', () => {
     for (const minSeverity of [1, 2, 3, 4]) {
-        const selection = { profiles: profileIds, minSeverity };
+        const selection = { profiles: reviewedProfiles, minSeverity };
         assert.deepEqual(entriesFor(selection, {}).map(entry => entry.word), selectDictionary(selection));
     }
     assert.throws(() => entriesFor({ minSeverity: 5 }, {}), RangeError);
@@ -328,11 +330,11 @@ test('entriesFrom wraps any word list and validates its input', () => {
 });
 
 test('entriesFor output is accepted by Badwords and carries the rule', () => {
-    const checker = new Badwords({ dictionary: entriesFor({ profiles: profileIds }, { mode: 'substring' }) });
+    const checker = new Badwords({ dictionary: entriesFor({ profiles: reviewedProfiles }, { mode: 'substring' }) });
     assert.equal(checker.flag('dasar kontol'), true);
     assert.equal(checker.flag('halo apa kabar'), false);
     assert.ok(checker.entries.every(entry => entry.mode === 'substring'));
-    assert.deepEqual(checker.entries.map(entry => entry.word), selectDictionary({ profiles: profileIds }));
+    assert.deepEqual(checker.entries.map(entry => entry.word), selectDictionary({ profiles: reviewedProfiles }));
     const mixed = new Badwords({ dictionary: [...entriesFor({}, { evasion: false }), ...entriesFrom(['anjing'], { mode: 'word' })] });
     assert.equal(mixed.flag('anjing'), true);
 });

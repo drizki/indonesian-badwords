@@ -158,7 +158,7 @@ checker.flag('Dasar goooblok'); // => false
 
 | Setting | Value |
 | --- | --- |
-| Dictionary | `reviewedExpandedDictionary`: 265 words, including the contextual words `anjing`, `babi` and `monyet` that are also ordinary nouns |
+| Dictionary | `reviewedExpandedDictionary` (never `content-policy` terms): 265 words, including the contextual words `anjing`, `babi` and `monyet` that are also ordinary nouns |
 | Normalization | `standard` |
 | Matching | Whole words |
 | Evasion, fuzzy | None |

@@ -24,6 +24,14 @@
     {
       "id": "blasphemy",
       "label": "Blasphemy"
+    },
+    {
+      "id": "drugs",
+      "label": "Drugs"
+    },
+    {
+      "id": "adult-content",
+      "label": "Adult content"
     }
   ],
   "regions": [
@@ -138,6 +146,11 @@
       "id": "reviewed-contextual",
       "label": "Reviewed contextual",
       "description": "Opt-in spellings with common literal uses. A match does not establish sense or intent."
+    },
+    {
+      "id": "content-policy",
+      "label": "Content policy",
+      "description": "Opt-in terms about drugs or adult content, listed for content-policy screening. Not profanity: never in the default, reviewed or preset lists."
     }
   ],
   "regionPolicy": "IDs identify source-backed language/variety or explicitly observed setting. Literal-only observations may share these IDs but never contribute abusiveRegionIds. Presence in this registry does not assert profanity coverage for that language/setting. Displayed source labels and localities remain in rich claims; no exclusive origin, frequency or speaker identity is inferred.",

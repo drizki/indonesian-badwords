@@ -7,6 +7,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+- `indonesian-badwords/metadata` and `/catalog` gain machinery for opt-in vocabulary that describes content policy rather than profanity; no words are added yet. `categoryIds` gains `drugs` and `adult-content`, `profileIds` gains `content-policy`, and `classify().summary.byCategory` gains the two category keys. `selectDictionary({ profiles: ['content-policy'], categories: ['drugs'] })` selects them and returns an empty list until words exist. Content-policy words never enter the default, reviewed or preset lists: `reviewedExpandedDictionary` is pinned to `reviewed-core` plus `reviewed-contextual`. Callers who pass `profiles: profileIds` will receive content-policy words once they are added; pass `['reviewed-core', 'reviewed-contextual']` to keep the reviewed set. The catalog validator enforces that a `content-policy` variant has only `drugs` or `adult-content` categories, that such a variant is in no other profile, and that a variant is in at most one profile; a `content-policy` variant may keep an `unverified` register, always with a `null` severity. `CategoryId` and `ReviewedProfileId` grow, so an exhaustive `Record<CategoryId, ...>` in your own TypeScript needs the two new keys.
+
 ## [2.8.2] - 2026-12-11
 
 - Maintenance release with no runtime, API, dictionary or type change: the published files differ from 2.8.1 only in the version. The example apps type-check with `vue-tsc` 3.4.1 (#76).
