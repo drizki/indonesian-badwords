@@ -344,7 +344,8 @@
     "cases": 177,
     "scored": 169,
     "uncertain": 8,
-    "labelledBy": "The maintainer, as a single native-speaker reviewer"
+    "labelledBy": "The maintainer, as a single native-speaker reviewer",
+    "proposed": 35
    },
    "adapters": {
     "indonesian-badwords": "find(): every occurrence with its offsets",
@@ -3047,7 +3048,8 @@
     "cases": 177,
     "scored": 169,
     "uncertain": 8,
-    "labelledBy": "The maintainer, as a single native-speaker reviewer"
+    "labelledBy": "The maintainer, as a single native-speaker reviewer",
+    "proposed": 35
    },
    "adapters": {
     "indonesian-badwords": "find(): every occurrence with its offsets",

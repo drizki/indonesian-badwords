@@ -383,7 +383,7 @@ the limits first; they decide how much the numbers can support.
   the intervals are not evidence that one package is better.
 
 <!-- benchmarks:begin accuracyCorpus -->
-Corpus: `evaluation/corpus.json`, SHA-256 `09dfee4b452ce57aece04a932e263cefeb42fc9498e1ff1d032a4d17e77fdf25`: 177 cases, of which 169 are scored (flag or benign) and 8 are `uncertain` and never scored. Labels: The maintainer, as a single native-speaker reviewer.
+Corpus: `evaluation/corpus.json`, SHA-256 `09dfee4b452ce57aece04a932e263cefeb42fc9498e1ff1d032a4d17e77fdf25`: 177 cases, of which 169 are scored (flag or benign) and 8 are `uncertain` and never scored. 142 labels were reviewed (The maintainer, as a single native-speaker reviewer); 35 are still `proposed`, drafted by an AI agent, so results that depend on them are provisional.
 <!-- benchmarks:end accuracyCorpus -->
 
 The corpus hash is stored in `benchmarks/comparison.json`; `npm run benchmark:compare --
