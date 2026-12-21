@@ -199,7 +199,7 @@ export function validateCatalog(data, registry) {
                 `A drugs/adult-content variant may be in no profile but content-policy: ${variant.surface}`);
             if (variant.profiles.length) {
                 assert.notEqual(variant.attestation, 'unresolved', 'Unresolved variants cannot enter reviewed profiles');
-                assert.notEqual(variant.registerEvidence, 'unverified', 'Unverified coarse register cannot enter reviewed profiles');
+                if (!variant.profiles.includes('content-policy')) assert.notEqual(variant.registerEvidence, 'unverified', 'Unverified coarse register cannot enter reviewed profiles');
             }
             if (variant.registerEvidence === 'unverified') assert.equal(variant.severity, null,
                 `Unverified coarse register must retain unknown severity: ${variant.surface}`);

@@ -23,15 +23,21 @@ test('registry declares the content-policy categories and profile after the exis
 
 test('validator accepts a content-policy variant and rejects each rule violation', async () => {
     const { data, registry } = await loadCatalog();
-    const attempt = (categories, profiles) => {
+    const attempt = (categories, profiles, extra) => {
         const copy = structuredClone(data);
-        Object.assign(copy.entries[0].variants[0], { categories, profiles });
+        Object.assign(copy.entries[0].variants[0], { categories, profiles, ...extra });
         return () => validateCatalog(copy, registry);
     };
     assert.doesNotThrow(attempt(['drugs'], ['content-policy']));
     assert.doesNotThrow(attempt(['adult-content'], ['content-policy']));
     assert.doesNotThrow(attempt(['drugs', 'adult-content'], ['content-policy']));
     assert.doesNotThrow(attempt(['drugs'], []));
+    // Policy terms need no coarse register; reviewed ones do. Unverified register always means a null severity.
+    const unverified = { registerEvidence: 'unverified', severity: null };
+    assert.doesNotThrow(attempt(['drugs'], ['content-policy'], unverified));
+    assert.throws(attempt(['insult'], ['reviewed-core'], unverified), /Unverified coarse register cannot enter/);
+    assert.throws(attempt(['drugs'], ['content-policy'], { registerEvidence: 'unverified', severity: 2 }), /must retain unknown severity/);
+    assert.throws(attempt(['drugs'], ['content-policy'], { attestation: 'unresolved' }), /Unresolved variants cannot enter/);
     assert.doesNotThrow(attempt(['insult'], ['reviewed-core']));
     assert.throws(attempt(['insult'], ['content-policy']), /content-policy variant has only/);
     assert.throws(attempt(['drugs', 'insult'], ['content-policy']), /content-policy variant has only/);

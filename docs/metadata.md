@@ -222,6 +222,9 @@ currently returns an empty list.
 - A `content-policy` variant has only `drugs` or `adult-content` categories, and
   a variant with either category is in no profile other than `content-policy`.
   A variant is in at most one profile. The catalog validator enforces this.
+- A `content-policy` variant needs an attested or explained spelling, but no
+  evidence of coarse register. Without that evidence its `registerEvidence` is
+  `unverified` and its severity is `null`, so `classify()` reports it as `unrated`.
 - The profile is never part of the default list, `reviewedDictionary`,
   `reviewedExpandedDictionary`, the root lists or any preset. Only an explicit
   `profiles` selection reaches it.
