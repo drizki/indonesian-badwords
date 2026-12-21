@@ -65,7 +65,7 @@ const fuzzyOffBelow = 7;
 const reviewedSelection: DictionarySelection = { profiles: ['reviewed-core'] };
 const expandedSelection: DictionarySelection = { profiles: ['reviewed-core', 'reviewed-contextual'] };
 /** In reviewed-core but not in the default list: left out where the policy must be no broader than the default. */
-const narrower = ['nggatheli'] as const;
+const narrower = ['nggatheli', 'perek', 'modar'] as const;
 
 interface Spec {
     readonly summary: string;

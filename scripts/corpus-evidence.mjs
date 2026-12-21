@@ -174,15 +174,15 @@ export function renderEvidence(baseline, corpus) {
   const table = (head, rows) => [`| ${head.join(' | ')} |`, `| ${head.map(() => '---').join(' | ')} |`, ...rows.map(r => `| ${r.join(' | ')} |`)].join('\n');
   const out = [];
   const split = (prev, name) => prev.splits[name];
-  out.push(`### Before and after (${version} to 2.8.0)\n\nThe four setups that exist in both versions, scored on the same cases. \`fixed\` and \`broken\` come from [\`compare()\`](api.md#evaluating-a-checker): a case that was wrong and is now right, and the reverse. The ${version} column was computed once from the unpacked ${version} package and is committed in \`evaluation/baseline.json\`; \`--check\` verifies it against the current results but cannot recompute it without that package. Each cell: rate (95% Wilson interval) count/n.\n\n${table(
-    ['Recipe', 'Split', `${version} benign false-positive rate`, '2.8.0 benign false-positive rate', `${version} recall`, '2.8.0 recall', 'Fixed', 'Broken'],
+  out.push(`### Before and after (${version} to 2.9.0)\n\nThe four setups that exist in both versions, scored on the same cases. \`fixed\` and \`broken\` come from [\`compare()\`](api.md#evaluating-a-checker): a case that was wrong and is now right, and the reverse. The ${version} column was computed once from the unpacked ${version} package and is committed in \`evaluation/baseline.json\`; \`--check\` verifies it against the current results but cannot recompute it without that package. Each cell: rate (95% Wilson interval) count/n.\n\n${table(
+    ['Recipe', 'Split', `${version} benign false-positive rate`, '2.9.0 benign false-positive rate', `${version} recall`, '2.9.0 recall', 'Fixed', 'Broken'],
     report.recipes.flatMap(r => ['holdout', 'dev'].map(name => {
       const b = split(r.prev, name);
       const a = r.recipe.splits[name];
       const inSplit = id => corpus.cases.find(c => c.id === id).split === name;
       return [r.recipe.label, name, figure('fp', b.falsePositiveRate.count, b.falsePositiveRate.n), figure('fp', a.falsePositiveRate.count, a.falsePositiveRate.n), figure('recall', b.recall.count, b.recall.n), figure('recall', a.recall.count, a.recall.n), ids(r.fixed.filter(inSplit)), ids(r.broken.filter(inSplit))];
     })))}`);
-  out.push(`### Thresholds for the 2.8.0 change\n\n${table(['Threshold', 'Result', 'Evidence'], [
+  out.push(`### Thresholds for the 2.9.0 change\n\n${table(['Threshold', 'Result', 'Evidence'], [
     ['T1 no newly flagged benign case in the holdout', report.passes.T1 ? 'pass' : 'FAIL', `Newly flagged benign cases: ${ids(report.recipes.flatMap(r => r.newBenign.map(c => `${r.id}:${c.id}`)))}. Holdout strata with a higher false-positive count: ${ids(report.recipes.flatMap(r => r.strata.filter(s => s.metric === 'false-positive rate' && s.worse).map(s => `${r.id}:${s.name}`)))}.`],
     ['T2 recall drops listed, holdout ones approved', report.passes.T2 ? (report.recipes.some(r => r.lost.some(c => c.split === 'holdout' && !c.approved)) ? 'listed; holdout losses await the maintainer' : 'pass') : 'FAIL', 'Every flag case that stopped being flagged is in the next table with its reason.'],
     ['T3 strata not pooled', 'reported', 'The holdout strata that changed are in the T3 table, each with n and its interval.'],
@@ -195,7 +195,7 @@ export function renderEvidence(baseline, corpus) {
   const lost = report.recipes.flatMap(r => r.lost.map(c => [r.recipe.label, `\`${c.id}\``, c.split, c.reason ?? 'NO REASON RECORDED', c.split === 'holdout' ? (c.approved ? 'approved' : 'awaiting the maintainer') : 'not needed (dev)']));
   out.push(`### T2: flag cases that are no longer flagged\n\n${lost.length ? table(['Recipe', 'Case', 'Split', 'Reason', 'Maintainer approval'], lost) : 'None.'}\n\nHoldout recall after the listed drops, (caught − listed drops) / F: ${report.recipes.map(r => `${r.recipe.label} ${figure('recall', r.recipe.splits.holdout.recall.count, r.recipe.splits.holdout.recall.n)}`).join('; ')}.`);
   const strata = report.recipes.flatMap(r => r.strata.map(s => [r.recipe.label, `${s.key} ${s.name}`, s.metric, `${figure(s.metric === 'recall' ? 'recall' : 'fp', s.before, s.n)}`, `${figure(s.metric === 'recall' ? 'recall' : 'fp', s.after, s.n)}`, s.worse ? 'worse' : 'better', ids(s.causes)]));
-  out.push(`### T3: holdout strata that changed\n\n${strata.length ? table(['Recipe', 'Stratum', 'Metric', `${version}`, '2.8.0', 'Direction', 'Cases behind the change'], strata) : 'None.'}\n\nA worse stratum passes only when every case behind it is a listed (and, in the holdout, approved) drop in the T2 table. † marks n below ${QUALIFIED_FLOOR}.`);
+  out.push(`### T3: holdout strata that changed\n\n${strata.length ? table(['Recipe', 'Stratum', 'Metric', `${version}`, '2.9.0', 'Direction', 'Cases behind the change'], strata) : 'None.'}\n\nA worse stratum passes only when every case behind it is a listed (and, in the holdout, approved) drop in the T2 table. † marks n below ${QUALIFIED_FLOOR}.`);
   const prov = report.recipes.flatMap(r => [...r.fixed, ...r.broken].filter(id => corpus.cases.find(c => c.id === id).labelStatus === 'proposed').map(id => `${r.id}:${id}`));
   out.push(`### T6: provisional cases\n\nFixed or broken cases whose label is still \`proposed\` (drafted by an AI agent, not yet reviewed): ${ids(prov)}. A claim that rests on them is provisional.`);
   out.push(`### Presets against the default (T7)

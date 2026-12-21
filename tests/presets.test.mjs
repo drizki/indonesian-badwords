@@ -174,11 +174,11 @@ test('dictionary selection per policy, and why a preset is no broader than the d
     const reviewed = new Set(wordsOf('reviewed'));
     for (const name of ['conservative', 'reviewed']) {
         for (const word of wordsOf(name)) assert.ok(defaults.has(word), `${name}: ${word} is not in the default list`);
-        assert.deepEqual(describePreset(name).dictionary.excluded, ['nggatheli']);
+        assert.deepEqual(describePreset(name).dictionary.excluded, ['nggatheli', 'perek', 'modar']);
         assert.equal(describePreset(name).evasion, null);
         assert.equal(describePreset(name).fuzzy, null);
     }
-    assert.deepEqual(wordsOf('reviewed'), reviewedDictionary.filter((word) => word !== 'nggatheli'));
+    assert.deepEqual(wordsOf('reviewed'), reviewedDictionary.filter((word) => !['nggatheli', 'perek', 'modar'].includes(word)));
     for (const word of wordsOf('conservative')) assert.ok(reviewed.has(word));
     const severity = new Map(catalog.flatMap((entry) => entry.variants).map((variant) => [variant.surface, variant.severity]));
     for (const word of wordsOf('conservative')) assert.ok(severity.get(word) >= 2, `conservative: ${word} has no severity of 2 or more`);

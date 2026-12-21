@@ -252,10 +252,10 @@ Generated from the corpus (salt 831):
 
 |  | Flag | Benign | Uncertain |
 | --- | --- | --- | --- |
-| Dev | 64 | 53 | 6 |
-| Holdout | 26 | 26 | 2 |
+| Dev | 64 | 59 | 6 |
+| Holdout | 26 | 20 | 2 |
 
-- Let F = 26 (scored holdout flag cases) and B = 26 (scored holdout benign cases). One extra holdout false positive moves the holdout false-positive rate by 100/B = 3.8 points. One holdout flag case that stops being flagged moves holdout recall by 100/F = 3.8 points.
+- Let F = 26 (scored holdout flag cases) and B = 20 (scored holdout benign cases). One extra holdout false positive moves the holdout false-positive rate by 100/B = 5.0 points. One holdout flag case that stops being flagged moves holdout recall by 100/F = 3.8 points.
 - The qualification floor is 10. At n = 10 the 95% Wilson interval for 0 of 10 still runs up to 28%.
 - Every phenomenon with two or more families appears in both splits at salt 831.
 

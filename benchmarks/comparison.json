@@ -340,7 +340,7 @@
   "accuracy": {
    "corpus": {
     "file": "evaluation/corpus.json",
-    "sha256": "517db4743884da0c09cbccef846a7a42fb307456d9a47d949c1d3fa982101e8c",
+    "sha256": "09dfee4b452ce57aece04a932e263cefeb42fc9498e1ff1d032a4d17e77fdf25",
     "cases": 177,
     "scored": 169,
     "uncertain": 8,
@@ -3043,7 +3043,7 @@
   "definition": {
    "corpus": {
     "file": "evaluation/corpus.json",
-    "sha256": "517db4743884da0c09cbccef846a7a42fb307456d9a47d949c1d3fa982101e8c",
+    "sha256": "09dfee4b452ce57aece04a932e263cefeb42fc9498e1ff1d032a4d17e77fdf25",
     "cases": 177,
     "scored": 169,
     "uncertain": 8,
@@ -3064,9 +3064,9 @@
    "ours": {
     "locates": true,
     "holdout": {
-     "cases": 52,
+     "cases": 46,
      "flag": 26,
-     "benign": 26,
+     "benign": 20,
      "precision": {
       "count": 19,
       "n": 20,
@@ -3083,10 +3083,10 @@
      },
      "falsePositiveRate": {
       "count": 1,
-      "n": 26,
-      "value": 0.0385,
-      "low": 0.0068,
-      "high": 0.1889
+      "n": 20,
+      "value": 0.05,
+      "low": 0.0089,
+      "high": 0.2361
      },
      "spanRecall": {
       "count": 20,
@@ -3209,9 +3209,9 @@
    "ours-evasion": {
     "locates": true,
     "holdout": {
-     "cases": 52,
+     "cases": 46,
      "flag": 26,
-     "benign": 26,
+     "benign": 20,
      "precision": {
       "count": 19,
       "n": 20,
@@ -3228,10 +3228,10 @@
      },
      "falsePositiveRate": {
       "count": 1,
-      "n": 26,
-      "value": 0.0385,
-      "low": 0.0068,
-      "high": 0.1889
+      "n": 20,
+      "value": 0.05,
+      "low": 0.0089,
+      "high": 0.2361
      },
      "spanRecall": {
       "count": 20,
@@ -3350,15 +3350,15 @@
    "sideid": {
     "locates": false,
     "holdout": {
-     "cases": 52,
+     "cases": 46,
      "flag": 26,
-     "benign": 26,
+     "benign": 20,
      "precision": {
       "count": 14,
-      "n": 18,
-      "value": 0.7778,
-      "low": 0.5478,
-      "high": 0.91
+      "n": 17,
+      "value": 0.8235,
+      "low": 0.5897,
+      "high": 0.9381
      },
      "recall": {
       "count": 14,
@@ -3368,17 +3368,16 @@
       "high": 0.7124
      },
      "falsePositiveRate": {
-      "count": 4,
-      "n": 26,
-      "value": 0.1538,
-      "low": 0.0615,
-      "high": 0.3353
+      "count": 3,
+      "n": 20,
+      "value": 0.15,
+      "low": 0.0524,
+      "high": 0.3604
      },
      "falsePositives": [
       "lit-coli-ecoli",
       "lit-bangsat-kutu",
-      "lit-coli-escherichia",
-      "policy-xnxx-blokir"
+      "lit-coli-escherichia"
      ],
      "falseNegatives": [
       "reg-cukimai-takut",
@@ -3507,15 +3506,15 @@
    "sideid-split": {
     "locates": false,
     "holdout": {
-     "cases": 52,
+     "cases": 46,
      "flag": 26,
-     "benign": 26,
+     "benign": 20,
      "precision": {
       "count": 17,
-      "n": 30,
-      "value": 0.5667,
-      "low": 0.392,
-      "high": 0.7262
+      "n": 24,
+      "value": 0.7083,
+      "low": 0.5083,
+      "high": 0.8509
      },
      "recall": {
       "count": 17,
@@ -3525,11 +3524,11 @@
       "high": 0.8059
      },
      "falsePositiveRate": {
-      "count": 13,
-      "n": 26,
-      "value": 0.5,
-      "low": 0.3206,
-      "high": 0.6794
+      "count": 7,
+      "n": 20,
+      "value": 0.35,
+      "low": 0.1812,
+      "high": 0.5671
      },
      "falsePositives": [
       "lit-coli-ecoli",
@@ -3538,13 +3537,7 @@
       "ord-kirim-surel",
       "lit-coli-escherichia",
       "ord-harga-rupiah",
-      "ord-kode-loker",
-      "policy-ganja-mk",
-      "lit-ganja-keris",
-      "policy-sabu-sabu-berita",
-      "name-sabu-raijua-bupati",
-      "name-sabu-suku-pulau",
-      "policy-xnxx-blokir"
+      "ord-kode-loker"
      ],
      "falseNegatives": [
       "reg-naskeleng-cai",
@@ -3677,9 +3670,9 @@
    "sopan": {
     "locates": true,
     "holdout": {
-     "cases": 52,
+     "cases": 46,
      "flag": 26,
-     "benign": 26,
+     "benign": 20,
      "precision": {
       "count": 12,
       "n": 14,
@@ -3696,10 +3689,10 @@
      },
      "falsePositiveRate": {
       "count": 2,
-      "n": 26,
-      "value": 0.0769,
-      "low": 0.0214,
-      "high": 0.2414
+      "n": 20,
+      "value": 0.1,
+      "low": 0.0279,
+      "high": 0.301
      },
      "spanRecall": {
       "count": 12,
@@ -3843,9 +3836,9 @@
    "censorship": {
     "locates": true,
     "holdout": {
-     "cases": 52,
+     "cases": 46,
      "flag": 26,
-     "benign": 26,
+     "benign": 20,
      "precision": {
       "count": 8,
       "n": 9,
@@ -3862,10 +3855,10 @@
      },
      "falsePositiveRate": {
       "count": 1,
-      "n": 26,
-      "value": 0.0385,
-      "low": 0.0068,
-      "high": 0.1889
+      "n": 20,
+      "value": 0.05,
+      "low": 0.0089,
+      "high": 0.2361
      },
      "spanRecall": {
       "count": 8,
@@ -4030,9 +4023,9 @@
    "censorship-smart": {
     "locates": true,
     "holdout": {
-     "cases": 52,
+     "cases": 46,
      "flag": 26,
-     "benign": 26,
+     "benign": 20,
      "precision": {
       "count": 11,
       "n": 12,
@@ -4049,10 +4042,10 @@
      },
      "falsePositiveRate": {
       "count": 1,
-      "n": 26,
-      "value": 0.0385,
-      "low": 0.0068,
-      "high": 0.1889
+      "n": 20,
+      "value": 0.05,
+      "low": 0.0089,
+      "high": 0.2361
      },
      "spanRecall": {
       "count": 11,
@@ -4200,9 +4193,9 @@
    "ours-tolerant": {
     "locates": true,
     "holdout": {
-     "cases": 52,
+     "cases": 46,
      "flag": 26,
-     "benign": 26,
+     "benign": 20,
      "precision": {
       "count": 19,
       "n": 24,
@@ -4219,10 +4212,10 @@
      },
      "falsePositiveRate": {
       "count": 5,
-      "n": 26,
-      "value": 0.1923,
-      "low": 0.0851,
-      "high": 0.3788
+      "n": 20,
+      "value": 0.25,
+      "low": 0.1119,
+      "high": 0.4687
      },
      "spanRecall": {
       "count": 20,

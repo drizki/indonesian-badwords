@@ -86,13 +86,13 @@ const checker = new Badwords({
 checker.flag('kontol'); // => true
 ```
 
-`reviewedDictionary` contains 172 core spellings; `reviewedExpandedDictionary`
-adds 93 contextual spellings. Reviewed profiles do not change the root lists.
+`reviewedDictionary` contains 174 core spellings; `reviewedExpandedDictionary`
+adds 95 contextual spellings. Reviewed profiles do not change the root lists.
 The separate opt-in `content-policy` profile (categories `drugs` and
 `adult-content`) is for terms that describe content policy rather than profanity.
-It is not in any list above and has no words yet; once it does, only
-`profiles: ['content-policy']` selects them, and `profiles: profileIds` will
-include them. See [content-policy vocabulary](../metadata.md#content-policy-vocabulary).
+It holds six terms (`ganja`, `sabu-sabu`, `inex`, `sakaw`, `porno`, `xnxx`),
+is not in any list above, and only `profiles: ['content-policy']` selects them;
+`profiles: profileIds` includes them too. See [content-policy vocabulary](../metadata.md#content-policy-vocabulary).
 A selector can narrow by documented abusive-use region too. Values within one
 array are alternatives; different selectors must all match. Empty arrays
 select nothing. Unknown values throw instead of broadening the policy.

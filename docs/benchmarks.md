@@ -383,7 +383,7 @@ the limits first; they decide how much the numbers can support.
   the intervals are not evidence that one package is better.
 
 <!-- benchmarks:begin accuracyCorpus -->
-Corpus: `evaluation/corpus.json`, SHA-256 `517db4743884da0c09cbccef846a7a42fb307456d9a47d949c1d3fa982101e8c`: 177 cases, of which 169 are scored (flag or benign) and 8 are `uncertain` and never scored. Labels: The maintainer, as a single native-speaker reviewer.
+Corpus: `evaluation/corpus.json`, SHA-256 `09dfee4b452ce57aece04a932e263cefeb42fc9498e1ff1d032a4d17e77fdf25`: 177 cases, of which 169 are scored (flag or benign) and 8 are `uncertain` and never scored. Labels: The maintainer, as a single native-speaker reviewer.
 <!-- benchmarks:end accuracyCorpus -->
 
 The corpus hash is stored in `benchmarks/comparison.json`; `npm run benchmark:compare --
@@ -395,18 +395,18 @@ The holdout is 30% of the case families, chosen by a pinned, salted hash; the pr
 tuning on it (rule T8), so it is the figure to read first.
 
 <!-- benchmarks:begin accuracyHoldout -->
-Scored cases: 26 flag, 26 benign.
+Scored cases: 26 flag, 20 benign.
 
 | Configuration | Precision | Recall | Benign false-positive rate | Span recall |
 | --- | --- | --- | --- | --- |
-| indonesian-badwords | 95% (76%–99%) 19/20 | 73% (54%–86%) 19/26 | 4% (1%–19%) 1/26 | 74% (55%–87%) 20/27 |
-| indonesian-badwords + evasion | 95% (76%–99%) 19/20 | 73% (54%–86%) 19/26 | 4% (1%–19%) 1/26 | 74% (55%–87%) 20/27 |
-| indonesian-badwords + README `tolerant` | 79% (60%–91%) 19/24 | 73% (54%–86%) 19/26 | 19% (9%–38%) 5/26 | 74% (55%–87%) 20/27 |
-| @sideid/id-profanity-filter | 78% (55%–91%) 14/18 | 54% (35%–71%) 14/26 | 15% (6%–34%) 4/26 | n/a |
-| @sideid/id-profanity-filter + split | 57% (39%–73%) 17/30 | 65% (46%–81%) 17/26 | 50% (32%–68%) 13/26 | n/a |
-| @fldx/sopan | 86% (60%–96%) 12/14 | 46% (29%–65%) 12/26 | 8% (2%–24%) 2/26 | 44% (28%–63%) 12/27 |
-| censorship-id | 89% (56%–98%) 8/9 † | 31% (17%–50%) 8/26 | 4% (1%–19%) 1/26 | 30% (16%–48%) 8/27 |
-| censorship-id + smart | 92% (65%–99%) 11/12 | 42% (26%–61%) 11/26 | 4% (1%–19%) 1/26 | 41% (25%–59%) 11/27 |
+| indonesian-badwords | 95% (76%–99%) 19/20 | 73% (54%–86%) 19/26 | 5% (1%–24%) 1/20 | 74% (55%–87%) 20/27 |
+| indonesian-badwords + evasion | 95% (76%–99%) 19/20 | 73% (54%–86%) 19/26 | 5% (1%–24%) 1/20 | 74% (55%–87%) 20/27 |
+| indonesian-badwords + README `tolerant` | 79% (60%–91%) 19/24 | 73% (54%–86%) 19/26 | 25% (11%–47%) 5/20 | 74% (55%–87%) 20/27 |
+| @sideid/id-profanity-filter | 82% (59%–94%) 14/17 | 54% (35%–71%) 14/26 | 15% (5%–36%) 3/20 | n/a |
+| @sideid/id-profanity-filter + split | 71% (51%–85%) 17/24 | 65% (46%–81%) 17/26 | 35% (18%–57%) 7/20 | n/a |
+| @fldx/sopan | 86% (60%–96%) 12/14 | 46% (29%–65%) 12/26 | 10% (3%–30%) 2/20 | 44% (28%–63%) 12/27 |
+| censorship-id | 89% (56%–98%) 8/9 † | 31% (17%–50%) 8/26 | 5% (1%–24%) 1/20 | 30% (16%–48%) 8/27 |
+| censorship-id + smart | 92% (65%–99%) 11/12 | 42% (26%–61%) 11/26 | 5% (1%–24%) 1/20 | 41% (25%–59%) 11/27 |
 <!-- benchmarks:end accuracyHoldout -->
 
 ### All scored cases

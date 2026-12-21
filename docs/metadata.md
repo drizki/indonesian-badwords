@@ -214,10 +214,22 @@ needsReview; // => true
 
 The `content-policy` profile and the `drugs` and `adult-content` categories are
 machinery for opt-in vocabulary that describes content policy rather than
-profanity: a term can name a drug or adult content without being abusive. The
-catalog does not contain such words yet, so
-`selectDictionary({ profiles: ['content-policy'], categories: ['drugs'] })`
-currently returns an empty list.
+profanity: a term can name a drug or adult content without being abusive. Since
+2.9.0 the catalog holds six such terms: `ganja`, `sabu-sabu`, `inex` and `sakaw`
+(`drugs`), `porno` and `xnxx` (`adult-content`). Each has `severity: null`,
+`registerEvidence: 'unverified'` and the single profile `content-policy`.
+
+```ts
+import { selectDictionary } from 'indonesian-badwords/metadata';
+
+selectDictionary({ profiles: ['content-policy'], categories: ['drugs'] }); // => ['ganja', 'sabu-sabu', 'inex', 'sakaw']
+selectDictionary({ profiles: ['content-policy'], categories: ['adult-content'] }); // => ['porno', 'xnxx']
+```
+
+The bare spelling `sabu` is deliberately not listed: it names a people, an island
+and, in `Sabu Raijua`, a regency. The hyphenated `sabu-sabu` is one surface, so
+`Sabu Raijua` and `Suku Sabu` are not matched. `sakaw` is the spelling of a
+government glossary; the dictionary spelling `sakau` is not listed.
 
 - A `content-policy` variant has only `drugs` or `adult-content` categories, and
   a variant with either category is in no profile other than `content-policy`.
@@ -233,7 +245,7 @@ currently returns an empty list.
   `profiles` selection reaches it.
 - `reviewedExpandedDictionary` is pinned to `reviewed-core` plus
   `reviewed-contextual`. A caller who passes `profiles: profileIds` selects every
-  profile, so it will receive content-policy words once they are added; list
+  profile, so it receives the six content-policy words; list
   `['reviewed-core', 'reviewed-contextual']` to keep the reviewed set.
 - `categoryIds` gains `drugs` and `adult-content`, and `profileIds` gains
   `content-policy`. `classify().summary.byCategory` therefore has two more keys,
@@ -370,8 +382,16 @@ a supervisor decision delegated by the maintainer (2026-12-07), recorded in
 `guardReview`; that is not a native-speaker review. `guardStatus` is `phrases`
 for a guarded term with phrases and `none-verified` for a decided guard with no
 verified harmless phrase yet (such a term stays flagged, as in 2.7.0), and null
-for every other variant. Source evidence can support one claim without establishing another,
-and lexical matches do not determine intent, hostility, or whole-message safety.
+for every other variant.
+
+The ten surfaces added in 2.9.0 (`perek`, `modar`, `pekok`, `ndhasmu` and the six
+content-policy terms) were not reviewed word by word by the maintainer. On 2026-12-21
+the maintainer delegated the choice of these words, categories and severities to the
+supervising agent. Each variant's notes and rationales say so (a supervisor decision
+delegated by the maintainer (2026-12-21); not a native-speaker review), and none of
+them starts with the 2026-10-29 coverage note. Source evidence can support one claim
+without establishing another, and lexical matches do not determine intent, hostility,
+or whole-message safety.
 
 ## CommonJS
 
