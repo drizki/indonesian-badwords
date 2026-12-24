@@ -19,20 +19,20 @@
     "indonesian-badwords": "2.7.0"
   },
   "devDependencies": {
-    "vite": "8.4.1",
+    "vite": "8.4.4",
     "@vitejs/plugin-react": "6.3.1",
-    "@vitejs/plugin-vue": "6.1.1",
+    "@vitejs/plugin-vue": "6.1.2",
     "@sveltejs/vite-plugin-svelte": "7.3.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "vue": "3.5.47",
-    "svelte": "5.60.2",
-    "vue-tsc": "3.4.1",
-    "svelte-check": "4.7.9",
-    "@playwright/test": "1.65.2",
+    "vue": "3.5.48",
+    "svelte": "5.63.0",
+    "vue-tsc": "3.4.4",
+    "svelte-check": "4.8.1",
+    "@playwright/test": "1.66.1",
     "typescript": "6.0.3",
-    "@types/node": "26.6.11"
+    "@types/node": "26.6.12"
   }
 }
